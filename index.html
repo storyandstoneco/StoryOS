@@ -1987,11 +1987,11 @@ function demoBuild() {
       'Exact Buyer Title to Target': 'Head of Employee Experience', 'Why This Title (Not HR Head)': '', 'LinkedIn Sales Nav Search Query': '', 'Alt Search (Apollo / Lusha)': '',
       "Why They'd Buy": 'Personalised work-anniversary gifts', Status: s, 'Follow-up Due': iso(-3 - i), Notes: '' }));
   const team = DEMO_TEAM_PEOPLE.map(p => ({ Name: p.name, Role: p.role, Responsibilities: p.resp }));
-  const tasks = [['Review the automation draft for #SS1038 and send it to Neha', 'Today', 'No'], ['Approve 3 wedding-planner emails in B2B', 'Today', 'No'],
-    ['Call Velvet Vows about 40 save-the-date newspapers', 'Today', 'No'], ['Follow up on unpaid orders', 'Today', 'No'],
+  const tasks = [['Review the automation draft for #SS1038 and send it to Neha', 'Urgent', 'No'], ['Approve 3 wedding-planner emails in B2B', 'Urgent', 'No'],
+    ['Call Velvet Vows about 40 save-the-date newspapers', 'Urgent', 'No'], ['Follow up on unpaid orders', 'Urgent', 'No'],
     ['Order 50 magazine boxes', 'This Week', 'No'], ['Shoot unboxing reel for the couple magazine', 'This Week', 'No'],
-    ['Reprint #SS1029 (damaged in transit)', 'This Week', 'No'], ['Plan the Valentine’s Day collection', 'Later', 'No'],
-    ['Update price list for wedding season', 'Later', 'No'], ['Dispatch #SS1033 and #SS1034', 'Today', 'Yes']]
+    ['Reprint #SS1029 (damaged in transit)', 'This Week', 'No'], ['Plan the Valentine’s Day collection', 'This Week', 'No'],
+    ['Update price list for wedding season', 'This Week', 'No'], ['Dispatch #SS1033 and #SS1034', 'Urgent', 'Yes']]
     .map(([t, c, d], i) => ({ ID: 'demo-t' + i, Text: t, Category: c, Done: d }));
   const ts = (h) => 't' + (now - h * 36e5);
   const activityLog = [[30, 'Kabir Mehta', 'Orders', 'Kabir Mehta marked order #SS1031 as Delivered'], [20, 'Ananya Kapoor', 'Orders', 'Ananya Kapoor sent the draft for order #SS1036'],
@@ -3477,6 +3477,7 @@ function userCan(mod) { return !currentUser || currentUser.isAdmin || currentUse
 // Order changes the chat assistant was asked to make — saved by StoryOS itself
 // (with the signed-in person's permissions), so n8n never writes order data directly.
 async function executeOrderAction(op, payload) {
+  if (op === 'add') return addOrderFromChat(payload);
   if (op !== 'update' || !userCan('orders')) return;
   const all = store.orders || [], key = v => String(v || '').trim().toLowerCase();
   // One order (orderId), a list (orderIds), or every order (allOrders) minus excludeOrderIds
@@ -3510,6 +3511,32 @@ async function executeOrderAction(op, payload) {
   renderAll();
   logActivity('Orders', actorName() + ` (via chat) updated ${done} order${done === 1 ? '' : 's'}: ${describe}`);
   appendChatBubble(`Done — updated ${done} order${done === 1 ? '' : 's'}.` + (failed ? ` ${failed} couldn't be saved.` : '') + (missing ? ` ${missing} order ID${missing === 1 ? ' wasn\'t' : 's weren\'t'} found.` : ''), 'bot');
+}
+// New order from the chat assistant (e.g. "add a new order for Anuj Shah, couple magazine").
+async function addOrderFromChat(p) {
+  if (!userCan('orders')) return;
+  const customer = String(p.customer || p.name || '').trim(), product = String(p.product || '').trim();
+  if (!customer || !product) { appendChatBubble('I need at least the customer name and the product to add an order.', 'bot'); return; }
+  const all = store.orders || [];
+  const nums = all.map(o => (String(o['Order ID'] || '').match(/^SS(\d{1,5})$/) || [])[1]).filter(Boolean).map(Number);
+  const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+  const id = nums.length ? 'SS' + (Math.max(...nums) + 1) : 'SS' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const qty = Math.max(1, parseInt(p.qty, 10) || 1);
+  const amount = Number(String(p.amount || '').replace(/[^\d.]/g, '')) || 0;
+  const pay = String(p.paymentStatus || 'Unpaid');
+  const adv = /^paid$/i.test(pay) ? amount : (Number(String(p.advancePaid || '').replace(/[^\d.]/g, '')) || 0);
+  const fields = { 'Order ID': id, 'Order Date': pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(), 'Customer Name': customer,
+    'Phone': String(p.phone || ''), 'Source': String(p.source || 'WhatsApp'), 'Product Type': product, 'Variant': String(p.variant || ''), 'Qty': String(qty),
+    'Total Amount': String(amount), 'Advance Paid': String(adv), 'Balance': String(Math.max(0, amount - adv)), 'Payment Status': pay,
+    'Content Received': 'No', 'Draft Sent': 'No', 'Final Approval': 'No', 'Order Status': 'Pending', 'Notes': String(p.notes || '') };
+  const result = await postToSheet({ action: 'addRow', sheet: ordersSheetName(), fields });
+  if (!result.ok) { appendChatBubble('Sorry, I couldn\'t save that order. Please try again.', 'bot'); return; }
+  if (!store.orders) store.orders = [];
+  if (!demoMode) store.orders.push(fields);   // demo mode already added it to the sample data
+  else store.orders = demoGet('orders');
+  renderAll();
+  logActivity('Orders', actorName() + ` (via chat) added order ${id} for ${customer} (${product})`);
+  appendChatBubble(`Added order ${id} for ${customer}: ${product}, ${amount ? '₹' + amount.toLocaleString('en-IN') : 'amount not set'}, ${pay}.`, 'bot');
 }
 // New wedding-planner lead from the chat assistant — Status "New Lead" so the outreach automation picks it up.
 async function executeB2BAction(op, payload) {
