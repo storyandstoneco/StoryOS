@@ -3665,6 +3665,7 @@ async function sendChatMessage() {
   if (!canSee('team'))    restrictedModules.push('Team');
   if (!canSee('social'))  restrictedModules.push('Social Calendar');
   if (!canSee('b2b'))     restrictedModules.push('B2B (Wedding Planners & Corporates)');
+  if (!canSee('documents')) restrictedModules.push('Documents');
 
   try {
     const res = await fetch(CHAT_WEBHOOK_URL, {
