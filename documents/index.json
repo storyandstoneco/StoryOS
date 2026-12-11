@@ -88,7 +88,7 @@
       "category": "StoryOS",
       "description": "What every StoryOS module does (including Pebble Gifts: live orders, approvals, ads and social posts), where the data lives (Supabase, read-only sheet copy), the AI assistant and its document search, and how to use Demo Mode to show StoryOS without real data.",
       "updated": "11 Dec 2026",
-      "pages": 3
+      "pages": 4
     },
     {
       "file": "sops/SOP-Pebble-Order-Review.pdf",
@@ -103,6 +103,22 @@
       "title": "Pebble – Products & Policies",
       "category": "Pebble",
       "description": "The 8 Pebble gift-website designs with prices and photo limits, the 48-hour delivery and 12-month link promises, fixes, swaps, refunds and privacy, and the short version of every policy page on pebblegifts.in.",
+      "updated": "11 Dec 2026",
+      "pages": 4
+    },
+    {
+      "file": "pebble/Pebble-30-Day-Launch-Plan.pdf",
+      "title": "Pebble – 30-Day Launch Plan",
+      "category": "Pebble",
+      "description": "Pebble's 55-task go-live plan from Mon 14 Dec 2026: week by week and day by day with the owner (Saloni, Claude or both) and category of every task, from domain and Razorpay KYC to organic launch, Meta ads, influencers, international payments and the month-1 review.",
+      "updated": "11 Dec 2026",
+      "pages": 6
+    },
+    {
+      "file": "pebble/Pebble-Policy-Review-Checklist.pdf",
+      "title": "Pebble – Policy Review Checklist",
+      "category": "Pebble",
+      "description": "A tick-box checklist for every Pebble policy page before launch: placeholders still to fill, cancellation cutoff and exchange fee, refund cases and timelines, delivery, privacy and data retention, grievance officer, consistency with checkout and emails, and international clauses to add later.",
       "updated": "11 Dec 2026",
       "pages": 4
     }
