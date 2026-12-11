@@ -6040,6 +6040,7 @@ const PB_PRODUCTS = [                                // fallback if the products
   { id: 'birthday', name: 'Birthday Surprise', price_inr: 299 }, { id: 'anniversary', name: 'Couple Scrapbook', price_inr: 299 },
   { id: 'proposal', name: 'Proposal Story', price_inr: 399 }, { id: 'sorry', name: 'Sorry Note', price_inr: 249 },
   { id: 'game', name: 'Level Up', price_inr: 449 }, { id: 'reel', name: 'Reel of Us', price_inr: 699 }, { id: 'date', name: 'Date Night, Anywhere', price_inr: 499 },
+  { id: 'newyear', name: 'New Year, Us', price_inr: 349 },
 ];
 const PB_STATUS = {
   draft:    { label: 'Unpaid draft', cls: 'badge-grey' },
@@ -6844,6 +6845,8 @@ function pbDemoOrder(i, status, hoursAgo, pid, to, from, rnd) {
     reel: { seriesTitle: `${to} & ${from}: The Series`, occasion: 'anniversary', tagline: 'Two strangers, one auto ride, and a story still streaming.', seasons: [{ title: 'Season 1: The Situationship', desc: 'Two strangers, one shared playlist.' }, { title: 'Season 2: Long Distance', desc: 'Video calls at 2 am, worth every minute.' }], closing: 'To be continued... forever.' },
     date: { looks: { you: { skin: 's2', hair: 'h1', outfit: 'o4', style: 'short' }, them: { skin: 's3', hair: 'h2', outfit: 'o2', style: 'long' } }, occasion: 'Just because', cafeName: 'Cafe Two Spoons',
       notes: { pickup: 'You look ridiculously good. Okay, let\'s go.', arcade: 'You still owe me a rematch', stars: 'Same sky, different cities. Not for long.' }, letter: `Date night, ${to}. Same time next week? ${from}` },
+    newyear: { relationship: 'partner', year: 2027, highlights: [{ label: 'Chai dates', value: '112' }, { label: 'Trips', value: '4' }], vision: { title: 'Our 2027', items: [{ category: 'travel', text: 'Goa again, but this time we actually rest' }, { category: 'home', text: 'A balcony with real plants' }] },
+      promises: ['More sunsets, fewer screens', 'Sunday chai, no phones'], letter: `Happy New Year, ${to}. Here's to another year of us. ${from}`, closingLine: 'Here\'s to us, 2027.' },
   };
   const caps = ['Goa, 2023', 'First selfie', 'That wedding', 'Sunday chai', 'Manali trip', 'Birthday cake fail', 'Us, obviously', 'Concert night'];
   const nPh = 3 + (i % 4);
@@ -6874,7 +6877,7 @@ function pbDemoData() {
   const plan = [['paid', 3], ['paid', 9], ['paid', 26], ['paid', 39], ['on_hold', 21], ['on_hold', 33], ['draft', 1], ['draft', 30], ['draft', 150],
     ['live', 52], ['live', 70], ['live', 96], ['live', 125], ['live', 160], ['live', 200], ['live', 245], ['live', 290], ['live', 340], ['live', 400], ['live', 455], ['live', 510],
     ['live', 575], ['live', 640], ['live', 700], ['refunded', 310]];
-  const prods = ['birthday', 'birthday', 'game', 'anniversary', 'reel', 'birthday', 'sorry', 'proposal', 'date', 'anniversary', 'birthday', 'game', 'reel', 'birthday', 'anniversary',
+  const prods = ['birthday', 'newyear', 'game', 'anniversary', 'reel', 'birthday', 'sorry', 'proposal', 'date', 'anniversary', 'birthday', 'game', 'reel', 'birthday', 'anniversary',
     'date', 'sorry', 'birthday', 'game', 'reel', 'birthday', 'anniversary', 'proposal', 'birthday', 'game'];
   const orders = plan.map(([st, h], i) => pbDemoOrder(i, st, h, prods[i], people[i][0], people[i][1], rnd));
   const iso = d => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10), t = h => new Date(Date.now() - h * 36e5).toISOString();
