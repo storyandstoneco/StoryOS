@@ -121,6 +121,14 @@
       "description": "A tick-box checklist for every Pebble policy page before launch: placeholders still to fill, cancellation cutoff and exchange fee, refund cases and timelines, delivery, privacy and data retention, grievance officer, consistency with checkout and emails, and international clauses to add later.",
       "updated": "11 Dec 2026",
       "pages": 4
+    },
+    {
+      "file": "sops/SOP-Pebble-Content-Engine.pdf",
+      "title": "Pebble – Content Engine SOP",
+      "category": "SOPs",
+      "description": "How Pebble Reels and carousels are generated from the gift demos, the Monday ideas workflow, scheduling in Meta Business Suite, adding trending audio, daily replies, logging post results in StoryOS, and ASCI disclosure rules.",
+      "updated": "11 Dec 2026",
+      "pages": 2
     }
   ]
 }
