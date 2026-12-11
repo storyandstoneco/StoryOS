@@ -1004,6 +1004,131 @@
     .home-table tr.click { cursor: pointer; } .home-table tr.click:hover td { background: color-mix(in srgb, var(--terra) 5%, transparent); }
     .home-table .num { text-align: right; }
     @media (max-width: 768px) { .home-recent-row { grid-template-columns: 1fr; } .hb-row { grid-template-columns: minmax(0, 110px) 1fr auto; } }
+
+    /* ── PEBBLE GIFTS (sister brand: gift websites at pebblegifts.in) ── */
+    .nav-btn[data-tab="pebble"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E"); }
+    .pb-tabs { overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
+    .pb-tabs::-webkit-scrollbar { display: none; }
+    .pb-tabs .sub-tab { flex-shrink: 0; }
+    .pb-tab-n { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 6px; border-radius: 99px; background: var(--terra); color: #fff; font-size: 10px; letter-spacing: 0; line-height: 17px; text-align: center; }
+    .pb-intro { font-size: 13px; color: var(--text-mid); margin-bottom: 16px; line-height: 1.6; }
+    .pb-intro b { color: var(--text); font-weight: 600; }
+    .badge-terra { background: var(--tint-2); color: var(--terra); }
+    .pb-ad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .pb-urgent { color: var(--red) !important; font-weight: 600; }
+    .pb-dim { color: var(--text-dim); }
+    .pb-review-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .pb-review-row:last-child { border-bottom: none; }
+    .pb-review-row:hover .rr-name { color: var(--terra); }
+    .pb-review-main { flex: 1; min-width: 0; }
+    .pb-review-side { text-align: right; flex-shrink: 0; font-size: 12px; }
+    .pb-review-side .rr-amt { margin-bottom: 3px; }
+    .pb-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .pb-filters .task-input { flex: 1 1 220px; min-width: 0; }
+    .pb-inl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-mid); white-space: nowrap; }
+    .pb-inl input[type="checkbox"] { accent-color: var(--terra); width: 15px; height: 15px; }
+    .pb-chip-n { margin-left: 5px; opacity: .65; }
+    .filter-btn.active .pb-chip-n { opacity: .85; }
+    .pb-fresh td { background: color-mix(in srgb, var(--amber) 12%, #fff); }
+    .pb-fresh td:first-child { box-shadow: inset 3px 0 0 var(--amber); }
+    .pb-card.pb-fresh { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, #fff); }
+    .pb-slug { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--terra); }
+    .pb-cards { display: none; }
+    .pb-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow-sm); cursor: pointer; }
+    .pb-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pb-card-meta { font-size: 12px; color: var(--text-mid); margin-top: 4px; }
+    @media (max-width: 768px) { .pb-table-wrap { display: none; } .pb-cards { display: grid; gap: 10px; } }
+    .pb-total td { font-weight: 600; background: #FBF9F7; }
+    .orders-table td.num, .orders-table th.num { text-align: right; }
+    .pb-note-line { font-size: 12px; color: var(--text-mid); background: var(--tint); border-radius: var(--r-sm); padding: 10px 14px; margin-bottom: 16px; line-height: 1.55; }
+    .pb-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pb-toolbar .filter-bar { margin-bottom: 0; }
+    /* order drawer */
+    .pb-drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(43,20,6,.38); z-index: 260; }
+    .pb-drawer-overlay.show { display: block; }
+    .pb-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(640px, 100vw); background: var(--cream); z-index: 270; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); transform: translateX(100%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+    .pb-drawer.show { transform: none; visibility: visible; transition: transform .25s ease; }
+    body.pb-lock { overflow: hidden; }
+    .pb-drawer-head { display: flex; align-items: flex-start; gap: 12px; padding: 18px 22px 16px; background: #fff; border-bottom: 1px solid var(--border); }
+    .pb-drawer-title { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.25; color: var(--text); margin-top: 3px; overflow-wrap: anywhere; }
+    .pb-drawer-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 13px; color: var(--text-mid); }
+    .pb-drawer-close { flex-shrink: 0; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-strong); background: #fff; color: var(--terra); font-size: 15px; cursor: pointer; }
+    .pb-drawer-close:hover { background: var(--terra); color: #fff; border-color: var(--terra); }
+    .pb-drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px 48px; }
+    .pb-due { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-radius: var(--r-sm); background: var(--amber-bg); color: var(--amber); font-size: 13px; margin-bottom: 14px; }
+    .pb-due.urgent { background: var(--red-bg); color: var(--red); }
+    .pb-due b { font-weight: 600; }
+    .pb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pb-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); font-size: 12.5px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; transition: all .15s; }
+    .pb-btn:hover { border-color: var(--terra); color: var(--terra); background: var(--tint); }
+    .pb-btn.primary { background: var(--terra); border-color: var(--terra); color: #fff; box-shadow: 0 8px 16px -10px rgba(114,48,10,.7); }
+    .pb-btn.primary:hover { background: var(--terra-dark); color: #fff; }
+    .pb-btn.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--border)); }
+    .pb-btn.danger:hover { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+    .pb-btn.sm { padding: 5px 11px; font-size: 11.5px; }
+    .pb-sec { margin-top: 22px; }
+    .pb-sec-title { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-mid); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .pb-sec-title span { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-dim); font-size: 11.5px; }
+    .pb-drawer .detail-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+    .pb-drawer .detail-value { font-size: 14px; }
+    .pb-drawer .detail-value.small { font-family: 'Jost', sans-serif; font-size: 12.5px; font-weight: 500; }
+    .pb-words { background: #fff; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px 16px; }
+    .pb-dl { display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr); gap: 8px 14px; margin: 0; }
+    .pb-dl dt { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-mid); padding-top: 2px; }
+    .pb-dl dd { margin: 0; min-width: 0; font-size: 13.5px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pb-dl .pb-dl { grid-template-columns: minmax(70px, 120px) minmax(0, 1fr); gap: 4px 10px; }
+    .pb-ol { margin: 0; padding-left: 18px; white-space: normal; }
+    .pb-ol li { margin-bottom: 3px; }
+    .pb-sub { display: flex; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; background: #FBF9F7; white-space: normal; }
+    .pb-sub-n { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--tint-2); color: var(--terra); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    .pb-sub > .pb-dl { flex: 1; min-width: 0; }
+    @media (max-width: 480px) { .pb-dl, .pb-dl .pb-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .pb-dl dd { margin-bottom: 6px; } }
+    .pb-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .pb-photo { position: relative; aspect-ratio: 1; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--tint); cursor: zoom-in; }
+    .pb-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pb-photo span { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 6px 4px; font-size: 10px; color: #fff; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+    .pb-photo i { position: absolute; top: 4px; left: 4px; font-style: normal; font-size: 10px; font-weight: 600; color: #fff; background: rgba(0,0,0,.45); border-radius: 99px; padding: 0 6px; }
+    .pb-lightbox { display: none; position: fixed; inset: 0; z-index: 340; background: rgba(20,10,4,.92); align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px; cursor: zoom-out; }
+    .pb-lightbox.show { display: flex; }
+    .pb-lightbox img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 8px; object-fit: contain; }
+    .pb-lightbox div { color: #fff; font-size: 14px; text-align: center; }
+    .pb-note { background: #fff; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 14px; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pb-warn { background: var(--amber-bg); color: var(--amber); border-radius: var(--r-sm); padding: 10px 14px; font-size: 12.5px; line-height: 1.55; margin-top: 8px; }
+    .pb-warn b { font-weight: 600; }
+    .pb-song { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+    .pb-song a { color: var(--terra); overflow-wrap: anywhere; }
+    .pb-notes-box textarea { width: 100%; min-height: 80px; }
+    .pb-notes-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-dim); }
+    /* modals over the drawer */
+    #pb-modal { z-index: 320; }
+    #pb-confirm { z-index: 330; }
+    .pb-confirm-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+    .pb-confirm-body b { color: var(--text); font-weight: 600; }
+    .pb-confirm-body .pb-warn { margin-top: 12px; }
+    .pb-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .pb-form-grid .full { grid-column: 1 / -1; }
+    .pb-form-grid .form-input { padding: 10px 12px; font-size: 13.5px; }
+    .pb-form-sec { grid-column: 1 / -1; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--terra); margin: 8px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .pb-form-hint { font-size: 11.5px; color: var(--text-dim); margin-top: 4px; }
+    .pb-modal-msg { font-size: 12.5px; margin-top: 10px; }
+    .pb-modal-msg.err { color: var(--red); }
+    @media (max-width: 560px) { .pb-form-grid { grid-template-columns: 1fr; } .modal { padding: 24px 18px; } }
+    /* social board + calendar */
+    .pb-board .order-kan-col-wrap { flex: 0 0 230px; }
+    .pb-board .order-kan-col { max-height: 620px; }
+    .pb-post-card .pb-post-plat { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--terra); }
+    .pb-post-card .pb-post-stats { font-size: 11px; color: var(--text-mid); margin-top: 4px; }
+    .pb-cal .cal-weekdays, .pb-cal .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .pb-cal .cal-post-chip { cursor: pointer; }
+    .pb-cal .cal-post-chip.posted { border-left-color: var(--green); }
+    @media (max-width: 768px) {
+      .pb-cal .cal-cell { min-height: 64px; padding: 4px; }
+      .pb-cal .cal-post-chip { font-size: 9px; padding: 1px 3px; }
+      .pb-cal.cal-grid-wrap { padding: 14px 10px; }
+      .pb-drawer-head { padding: 14px 16px; }
+      .pb-drawer-body { padding: 16px 16px 40px; }
+    }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
@@ -1093,6 +1218,9 @@
           <button class="nav-btn"        data-tab="orders"  onclick="showTab('orders',this)">Orders</button>
           <button class="nav-btn"        data-tab="revenue" onclick="showTab('revenue',this)">Revenue</button>
           <button class="nav-btn"        data-tab="products"onclick="showTab('products',this)">Products</button>
+        </div>
+        <div class="nav-group"><div class="nav-group-label">Pebble</div>
+          <button class="nav-btn"        data-tab="pebble"  onclick="showTab('pebble',this)">Pebble Gifts<span class="nav-badge" id="pebble-badge"></span></button>
         </div>
         <div class="nav-group"><div class="nav-group-label">Sales &amp; Marketing</div>
           <button class="nav-btn"        data-tab="b2b"     onclick="showTab('b2b',this)">B2B</button>
@@ -1720,6 +1848,78 @@
           <div id="notif-list"></div>
         </div>
 
+        <!-- ── PEBBLE GIFTS (sister brand: gift websites, pebblegifts.in) ── -->
+        <div class="tab-pane" id="tab-pebble">
+          <div class="sub-tabs pb-tabs" id="pb-tabs">
+            <button class="sub-tab active" data-v="overview" onclick="pbSetView('overview')">Overview</button>
+            <button class="sub-tab" data-v="orders" onclick="pbSetView('orders')">Orders<span class="pb-tab-n" id="pb-tab-n" style="display:none"></span></button>
+            <button class="sub-tab" data-v="ads" onclick="pbSetView('ads')">Ad campaigns</button>
+            <button class="sub-tab" data-v="posts" onclick="pbSetView('posts')">Social posts</button>
+          </div>
+          <div id="pb-state"></div>
+
+          <div class="pb-view" id="pb-v-overview">
+            <div class="card">
+              <div class="card-title">Needs your review</div>
+              <div class="home-card-sub">Paid gifts waiting for you. We promise every gift within 48 hours of payment: check the preview, then approve (the customer gets their link by email).</div>
+              <div id="pb-review"></div>
+            </div>
+            <div class="stats-row" id="pb-stats"></div>
+            <div class="pb-ad-stats" id="pb-ad-stats"></div>
+            <div class="chart-card">
+              <div class="card-title">Orders by day</div><div class="home-card-sub">Last 30 days · bars are revenue, the line is orders (unpaid drafts and refunds left out)</div>
+              <div class="chart-wrap"><canvas id="pb-day-canvas"></canvas></div>
+            </div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-title">Orders by product</div><div class="home-card-sub">Last 30 days · revenue and number of orders</div>
+                <div class="home-hbar" id="pb-by-product"></div>
+              </div>
+              <div class="card">
+                <div class="card-title">Gifts by status</div><div class="home-card-sub">Right now · click a status to see its orders</div>
+                <div class="home-stages" id="pb-stages"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-view" id="pb-v-orders" style="display:none">
+            <div class="filter-bar" id="pb-chips"></div>
+            <div class="pb-filters">
+              <input type="search" class="task-input" id="pb-q" placeholder="Search name, email, phone or order ref" oninput="pb.f.q=this.value;pbRenderOrders()">
+              <select class="task-select" id="pb-prod" onchange="pb.f.product=this.value;pbRenderOrders()"></select>
+              <label class="pb-inl">From <input type="date" class="task-select" id="pb-from" onchange="pb.f.from=this.value;pbRenderOrders()"></label>
+              <label class="pb-inl">To <input type="date" class="task-select" id="pb-to" onchange="pb.f.to=this.value;pbRenderOrders()"></label>
+              <label class="pb-inl"><input type="checkbox" id="pb-drafts" onchange="pb.f.drafts=this.checked;if(!this.checked&&pb.f.status==='draft')pb.f.status='all';pbRenderOrders()"> Show unpaid drafts</label>
+            </div>
+            <div id="pb-orders-list"></div>
+          </div>
+
+          <div class="pb-view" id="pb-v-ads" style="display:none">
+            <div class="pb-note-line">Numbers are entered by hand for now: update spend, clicks and purchases from Meta Ads Manager (or the influencer's report) every few days. Automatic Meta Ads sync can come later through n8n.</div>
+            <div class="pb-toolbar">
+              <div class="filter-bar" id="pb-ad-chips"></div>
+              <button class="btn-add" onclick="pbOpenAd(null)">+ Add campaign</button>
+            </div>
+            <div id="pb-ads-list"></div>
+            <div class="chart-card" style="margin-top:18px">
+              <div class="card-title">Spend vs revenue</div><div class="home-card-sub">Per campaign, for the campaigns shown above</div>
+              <div class="chart-wrap chart-wrap-sm"><canvas id="pb-ad-canvas"></canvas></div>
+            </div>
+          </div>
+
+          <div class="pb-view" id="pb-v-posts" style="display:none">
+            <div class="pb-toolbar">
+              <div class="view-switcher" id="pb-post-switch">
+                <button class="view-switch-btn" data-pv="board" onclick="pbSetPostView('board')">Board</button>
+                <button class="view-switch-btn" data-pv="calendar" onclick="pbSetPostView('calendar')">Calendar</button>
+                <button class="view-switch-btn" data-pv="list" onclick="pbSetPostView('list')">List</button>
+              </div>
+              <button class="btn-add" onclick="pbOpenPost(null)">+ Add post</button>
+            </div>
+            <div id="pb-posts-body"></div>
+          </div>
+        </div>
+
         <!-- ── TEAM ACCESS (admin only) ── -->
         <div class="tab-pane" id="tab-team-access">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
@@ -1857,6 +2057,34 @@
     </div>
   </div>
 </div>
+
+<!-- ════════════════════════════════════════════
+     PEBBLE GIFTS: order drawer, form modal, in-page confirm, photo viewer
+════════════════════════════════════════════ -->
+<div class="pb-drawer-overlay" id="pb-drawer-overlay" onclick="pbCloseDrawer()"></div>
+<aside class="pb-drawer" id="pb-drawer" aria-hidden="true" role="dialog" aria-label="Pebble order">
+  <div class="pb-drawer-head" id="pb-drawer-head"></div>
+  <div class="pb-drawer-body" id="pb-drawer-body"></div>
+</aside>
+<div class="modal-overlay" id="pb-modal">
+  <div class="modal" id="pb-modal-box" style="max-width:640px">
+    <h2 class="modal-title" id="pb-modal-title"></h2>
+    <div id="pb-modal-body"></div>
+    <div class="pb-modal-msg" id="pb-modal-msg"></div>
+    <div class="modal-footer" id="pb-modal-foot"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="pb-confirm">
+  <div class="modal" style="max-width:460px">
+    <h2 class="modal-title" id="pb-confirm-title"></h2>
+    <div class="pb-confirm-body" id="pb-confirm-body"></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="pbConfirmDone(false)">Cancel</button>
+      <button class="btn-primary" id="pb-confirm-ok" style="flex:1;margin-top:0" onclick="pbConfirmDone(true)">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="pb-lightbox" id="pb-lightbox" onclick="pbCloseLightbox()"><img id="pb-lightbox-img" alt=""><div id="pb-lightbox-cap"></div></div>
 
 <!-- ════════════════════════════════════════════
      FOUNDER CHAT
@@ -2042,7 +2270,7 @@ function demoStartChat() {
 }
 
 // ── TEAM ACCESS / SIGN-IN ──────────────────────
-const ALL_MODULES = ['home','orders','revenue','products','b2b','social','tasks','team','social-insights','website','conversations','notifications','documents'];
+const ALL_MODULES = ['home','orders','revenue','products','b2b','social','tasks','team','social-insights','website','conversations','notifications','documents','pebble'];
 let currentUser = null; // { email, name, isAdmin, modules: Set<string> }
 
 // n8n webhook that powers the "Ask StoryOS" chat — see workflows/founder-chat-agent.json
@@ -2090,7 +2318,7 @@ const TAB_TITLES = {
   tasks:'Tasks', social:'Social Media Calendar',
   products:'Products', b2b:'B2B Outreach', team:'Team',
   'social-insights':'Social Insights', website:'Website Analytics', conversations:'Conversations',
-  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat',
+  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat', pebble:'Pebble Gifts',
 };
 
 // ── CLOCK ─────────────────────────────────────
@@ -2310,6 +2538,7 @@ function bootApp() {
   renderTeam();
   syncAll();
   tcStart();
+  pbStart();   // Pebble Gifts: loads in the background so new-order pop-ups work on every tab
 }
 
 function showSetupErr(msg) {
@@ -2340,6 +2569,7 @@ function showTab(id, btn) {
   if (id === 'notifications') renderNotifications();
   if (id === 'documents') renderDocuments();
   if (id === 'website') renderWebsite();
+  if (id === 'pebble') pbOnOpen();
   document.body.classList.toggle('tc-active', id === 'chat');
   if (id === 'chat') tcOnOpen();
   // placeholder: social-insights and conversations have no async init needed
@@ -5452,7 +5682,7 @@ const MODULE_LABELS = {
   home: 'Home', orders: 'Orders', revenue: 'Revenue & P&L', products: 'Products',
   b2b: 'B2B Outreach', social: 'Social Calendar', tasks: 'Tasks', team: 'Team',
   'social-insights': 'Social Insights', website: 'Website Analytics', conversations: 'Conversations',
-  notifications: 'Notifications', documents: 'Documents',
+  notifications: 'Notifications', documents: 'Documents', pebble: 'Pebble Gifts',
 };
 
 async function renderTeamAccessList() {
@@ -5782,6 +6012,917 @@ Share → "Anyone with the link" → Viewer
 Tip: In Credentials, restrict the key to
 "Google Sheets API" only for safety.`);
 }
+
+// ════════════════════════════════════════════
+// PEBBLE GIFTS: sister brand (pebblegifts.in), personalised gift websites
+// ════════════════════════════════════════════
+// Orders, ad campaigns and social posts for Pebble, live from Supabase (same project as StoryOS):
+// gift_orders, products, pebble_ad_campaigns, pebble_social_posts and rpc pebble_dashboard(), all created by
+// tools/supabase/08-pebble.sql (= digital-stories/supabase/sql/01-pebble-schema.sql). Only admins and people with
+// the 'pebble' module see them (RLS: is_member() and has_module('pebble')); anyone else simply gets no rows.
+// New paid orders arrive through Supabase Realtime. Going live (approve + email the customer) is done by n8n:
+// StoryOS opens the approve link in a new tab after an in-page confirmation, and realtime updates the status here.
+// From StoryOS only these columns may be changed: to_name, from_name, unlock_at, data, status, customer_note,
+// admin_notes, and only these status moves: paid -> on_hold, on_hold -> paid, any -> refunded, live -> expired.
+
+// n8n's public address: the approve / hold links point here. Today n8n runs on the Story & Stone Mac behind ngrok;
+// when it moves to its own server, change this ONE line to 'https://n8n.pebblegifts.in'.
+// (Settings can override it per browser: localStorage 'sos_pebble_n8n'.)
+const PB_N8N_DEFAULT_URL = 'https://substance-botany-overdrive.ngrok-free.dev';
+function pbN8nBase() { let u = ''; try { u = localStorage.getItem('sos_pebble_n8n') || ''; } catch (e) {} return (u || PB_N8N_DEFAULT_URL).replace(/\/+$/, ''); }
+const PB_APPROVE_PATH = '/webhook/pebble-approve';   // approves, sets the gift live and emails the customer straight away
+// (n8n also has /webhook/pebble-hold for the Telegram alert's Hold button. StoryOS doesn't need it: the database
+//  lets Pebble members move paid <-> on_hold directly, which is instant and needs no extra tab.)
+const PB_SITE = 'https://pebblegifts.in';
+const PB_MEDIA_URL = SB_URL + '/storage/v1/object/public/gift-media/';
+const PB_DUE_HOURS = 48;                             // our promise: every gift within 48 hours of payment
+const PB_PRODUCTS = [                                // fallback if the products table can't be read (and for Demo Mode)
+  { id: 'birthday', name: 'Birthday Surprise', price_inr: 299 }, { id: 'anniversary', name: 'Couple Scrapbook', price_inr: 299 },
+  { id: 'proposal', name: 'Proposal Story', price_inr: 399 }, { id: 'sorry', name: 'Sorry Note', price_inr: 249 },
+  { id: 'game', name: 'Level Up', price_inr: 449 }, { id: 'reel', name: 'Reel of Us', price_inr: 699 }, { id: 'date', name: 'Date Night, Anywhere', price_inr: 499 },
+];
+const PB_STATUS = {
+  draft:    { label: 'Unpaid draft', cls: 'badge-grey' },
+  paid:     { label: 'To review',    cls: 'badge-terra' },
+  on_hold:  { label: 'On hold',      cls: 'badge-amber' },
+  live:     { label: 'Live',         cls: 'badge-green' },
+  refunded: { label: 'Refunded',     cls: 'badge-red' },
+  expired:  { label: 'Expired',      cls: 'badge-grey' },
+};
+const PB_AD_PLATFORMS = { instagram: 'Instagram', facebook: 'Facebook', meta: 'Meta (FB + IG)', google: 'Google', youtube: 'YouTube', influencer: 'Influencer', other: 'Other' };
+const PB_AD_STATUS = { planned: ['Planned', 'badge-grey'], live: ['Live', 'badge-green'], paused: ['Paused', 'badge-amber'], ended: ['Ended', 'badge-blue'] };
+const PB_POST_PLATFORMS = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook', whatsapp: 'WhatsApp', other: 'Other' };
+const PB_POST_FORMATS = { reel: 'Reel', post: 'Post', carousel: 'Carousel', story: 'Story', short: 'Short', other: 'Other' };
+const PB_POST_STATUS = [['idea', 'Idea', '#9C8F86'], ['scripting', 'Scripting', '#C98A2E'], ['shooting', 'Shooting', '#A0522D'],
+  ['editing', 'Editing', '#36597D'], ['scheduled', 'Scheduled', '#72300A'], ['posted', 'Posted', '#2F6B4F']];
+const PB_ORDER_COLS = ['to_name', 'from_name', 'unlock_at', 'data', 'status', 'customer_note', 'admin_notes'];   // the only columns StoryOS may change
+
+const pb = { started: false, loaded: false, loading: false, missing: false, error: '', orders: [], campaigns: [], posts: [], products: [], dash: null,
+  sub: null, reconnect: false, fresh: new Set(), openId: null, charts: {}, renderT: 0, dashT: 0, demoPinged: false, dragId: null,
+  view: (function () { try { return localStorage.getItem('sos_pb_view') || 'overview'; } catch (e) { return 'overview'; } })(),
+  f: { status: 'all', product: '', from: '', to: '', q: '', drafts: false }, adStatus: 'all',
+  postView: (function () { try { return localStorage.getItem('sos_pb_postview') || 'board'; } catch (e) { return 'board'; } })(), calOffset: 0 };
+
+// ── small helpers ──
+function pbEl(id) { return document.getElementById(id); }
+function pbProducts() { return pb.products.length ? pb.products : PB_PRODUCTS; }
+function pbProductName(id) { const p = pbProducts().find(x => x.id === id) || PB_PRODUCTS.find(x => x.id === id); return p ? p.name : (id || '—'); }
+function pbFind(list, id) { return list.find(x => String(x.id) === String(id)); }
+function pbWhen(o) { return new Date(o.paid_at || o.created_at).getTime(); }
+function pbKept(o) { return ['paid', 'on_hold', 'live', 'expired'].includes(o.status); }   // money received and kept
+function pbPill(s) { const m = PB_STATUS[s] || { label: s || '—', cls: 'badge-grey' }; return `<span class="badge ${m.cls}">${esc(m.label)}</span>`; }
+function pbFmt(ts, year) {
+  if (!ts) return '—'; const d = new Date(ts); if (isNaN(d)) return '—';
+  return d.toLocaleString('en-IN', Object.assign({ day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }, year ? { year: 'numeric' } : {}));
+}
+function pbDate(ts) { if (!ts) return '—'; const d = new Date(String(ts).length === 10 ? ts + 'T00:00' : ts); return isNaN(d) ? '—' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function pbHrs(h) { h = Math.abs(h); if (h < 1) return Math.max(1, Math.round(h * 60)) + 'm'; const d = Math.floor(h / 24); return d ? d + 'd ' + Math.floor(h % 24) + 'h' : Math.floor(h) + 'h ' + Math.floor((h % 1) * 60) + 'm'; }
+function pbDue(o) {
+  if (!o.paid_at || !['paid', 'on_hold'].includes(o.status)) return null;
+  const due = new Date(o.paid_at).getTime() + PB_DUE_HOURS * 36e5, h = (due - Date.now()) / 36e5;
+  return { due, h, urgent: h < 12, text: h < 0 ? 'overdue by ' + pbHrs(h) : pbHrs(h) + ' left' };
+}
+function pbGiftUrl(o) { return PB_SITE + '/g/' + encodeURIComponent(o.slug || ''); }
+function pbPreviewUrl(o) { return pbGiftUrl(o) + '?preview=' + encodeURIComponent(o.preview_token || ''); }
+function pbPhotoUrl(p) {
+  const path = (p && p.path) || '';
+  if (/^demo:/.test(path)) return pbDemoPhoto(+path.slice(5));
+  if (/^https?:\/\//.test(path)) return path;
+  return PB_MEDIA_URL + path.split('/').map(encodeURIComponent).join('/');
+}
+function pbNum(v) { return v == null || v === '' ? null : num(v); }
+function pbInt(n) { return Math.round(num(n)).toLocaleString('en-IN'); }
+function pbIsMissing(err) { return !!err && (err.code === '42P01' || err.code === 'PGRST205' || err.code === 'PGRST202' || /does not exist|could not find the (table|function)|schema cache/i.test(err.message || '')); }
+function pbErrText(err) { return (err && (err.message || err.error_description)) || String(err || 'Something went wrong'); }
+function pbToast(title, text, onclick, kind) {
+  let box = pbEl('tc-toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'tc-toasts'; document.body.appendChild(box); }
+  const el = document.createElement('button');
+  el.className = 'tc-toast';
+  if (kind === 'err') el.style.borderLeftColor = 'var(--red)';
+  el.innerHTML = `<div class="tc-av ch">${kind === 'err' ? '!' : 'P'}</div><div class="tc-toast-body"><div class="tc-toast-top"><b>${esc(title)}</b></div>${text ? `<div class="tc-toast-text">${esc(text)}</div>` : ''}</div>`;
+  el.onclick = () => { el.remove(); if (onclick) onclick(); };
+  box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, kind === 'err' ? 9000 : 6500);
+}
+
+// ── load + realtime ──
+function pbStart() {
+  if (pb.started || !currentUser || !userCan('pebble')) return;
+  pb.started = true;
+  pbLoad();
+  setInterval(() => { if (pb.loaded) { pbUpdateBadge(); if (pbActive() && pb.view === 'overview') pbRenderOverview(); if (pb.openId) pbRenderDue(); } }, 60000);
+}
+function pbOnOpen() { if (!pb.started) pbStart(); pbRender(); }
+function pbActive() { const p = pbEl('tab-pebble'); return !!p && p.classList.contains('active'); }
+async function pbSelectAll(tbl, orderCol) {
+  const all = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from(tbl).select('*').order(orderCol, { ascending: false }).range(from, from + 999);
+    if (error) throw error;
+    all.push(...data);
+    if (data.length < 1000) return all;
+  }
+}
+async function pbLoad() {
+  if (pb.loading) return;
+  pb.loading = true; pb.error = '';
+  if (pbActive()) pbRender();
+  try {
+    if (demoMode) {   // Demo Mode: sample data only, nothing is read from or written to the network
+      Object.assign(pb, pbDemoData(), { missing: false, loaded: true });
+      pbDemoPing();
+    } else if (!sb) {
+      pb.error = 'The database connection could not load. Check your internet connection and refresh.';
+    } else {
+      const [orders, campaigns, posts] = await Promise.all([pbSelectAll('gift_orders', 'created_at'), pbSelectAll('pebble_ad_campaigns', 'created_at'), pbSelectAll('pebble_social_posts', 'created_at')]);
+      const prods = await sb.from('products').select('id, name, price_inr, max_photos, min_photos, active').order('price_inr');
+      Object.assign(pb, { orders, campaigns, posts, missing: false, loaded: true });
+      if (!prods.error && prods.data && prods.data.length) pb.products = prods.data;
+      pbSubscribe();
+      pbFetchDash();
+    }
+  } catch (e) {
+    if (pbIsMissing(e)) pb.missing = true;
+    else pb.error = pbErrText(e);
+  }
+  pb.loading = false;
+  pbRender();
+}
+function pbReload() { pb.loaded = false; pbLoad(); }
+async function pbFetchDash() {
+  if (demoMode || !sb) return;
+  try { const { data, error } = await sb.rpc('pebble_dashboard'); pb.dash = error ? null : data; } catch (e) { pb.dash = null; }
+  if (pbActive() && pb.view === 'overview') pbRenderOverview();
+}
+function pbSubscribe() {
+  if (pb.sub || !sb || demoMode) return;
+  const on = (ch, table, key) => ch.on('postgres_changes', { event: '*', schema: 'public', table }, p => pbIngest(key, p));
+  let ch = sb.channel('storyos-pebble');
+  ch = on(ch, 'gift_orders', 'orders'); ch = on(ch, 'pebble_ad_campaigns', 'campaigns'); ch = on(ch, 'pebble_social_posts', 'posts');
+  pb.sub = ch.subscribe(st => {
+    if (st === 'SUBSCRIBED') { if (pb.reconnect) { pb.reconnect = false; pbReload(); } }
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') pb.reconnect = true;
+  });
+}
+// Realtime: INSERT/UPDATE carry the full new row; DELETE only the id.
+function pbIngest(key, p) {
+  const list = pb[key];
+  if (p.eventType === 'DELETE') {
+    const id = p.old && p.old.id;
+    pb[key] = list.filter(x => String(x.id) !== String(id));
+  } else if (p.new && p.new.id != null) {
+    const row = p.new, i = list.findIndex(x => String(x.id) === String(row.id)), prev = i >= 0 ? list[i] : null;
+    if (i >= 0) list[i] = row; else list.unshift(row);
+    if (key === 'orders' && row.status === 'paid' && (!prev || prev.status === 'draft')) pbNewOrder(row);
+    if (key === 'orders' && prev && prev.status !== row.status && row.status === 'live' && pb.openId === row.id) pbToast('Gift is live', 'For ' + (row.to_name || '') + '. The customer has been emailed their link.');
+  }
+  pbScheduleRender();
+  if (key !== 'posts') { clearTimeout(pb.dashT); pb.dashT = setTimeout(pbFetchDash, 1500); }
+}
+function pbNewOrder(o) {
+  pb.fresh.add(o.id);
+  setTimeout(() => { pb.fresh.delete(o.id); pbScheduleRender(); }, 20000);
+  pbToast('New Pebble order: ' + pbProductName(o.product_id) + ' for ' + (o.to_name || 'someone') + ' · ' + rupees(num(o.amount_inr)), 'Tap to review it', () => {
+    showTab('pebble', document.querySelector('.nav-btn[data-tab="pebble"]')); pbSetView('orders'); pbOpenOrder(o.id);
+  });
+  if (!demoMode && tc.myStatus !== 'dnd') tcChime();
+}
+function pbScheduleRender() { clearTimeout(pb.renderT); pb.renderT = setTimeout(pbRender, 120); }
+
+// ── render ──
+function pbUpdateBadge() {
+  const n = pb.orders.filter(o => o.status === 'paid').length;
+  const b = pbEl('pebble-badge'); if (b) { b.textContent = n; b.style.display = n ? 'inline-block' : 'none'; }
+  const t = pbEl('pb-tab-n'); if (t) { t.textContent = n; t.style.display = n ? '' : 'none'; }
+}
+function pbRender() {
+  pbUpdateBadge();
+  if (!pbActive()) return;
+  document.querySelectorAll('#pb-tabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.v === pb.view));
+  const state = pbEl('pb-state');
+  let msg = '';
+  if (pb.missing) msg = `<div class="empty-state"><div class="empty-icon">🪨</div><div class="empty-title">Pebble Gifts isn't switched on yet</div>
+      <div class="empty-desc">Run 08-pebble.sql in Supabase to switch this on (Supabase → SQL Editor → paste the file → Run). Then come back here.</div>
+      <div class="code-tag">tools/supabase/08-pebble.sql</div><div style="margin-top:16px"><button class="btn-add" onclick="pbReload()">Check again</button></div></div>`;
+  else if (pb.error) msg = `<div class="empty-state"><div class="empty-icon">⚠️</div><div class="empty-title">Couldn't load Pebble Gifts</div><div class="empty-desc">${esc(pb.error)}</div>
+      <div style="margin-top:16px"><button class="btn-add" onclick="pbReload()">Try again</button></div></div>`;
+  else if (!pb.loaded) msg = '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:40px">Loading Pebble Gifts…</div>';
+  state.innerHTML = msg;
+  ['overview', 'orders', 'ads', 'posts'].forEach(v => { pbEl('pb-v-' + v).style.display = !msg && pb.view === v ? '' : 'none'; });
+  if (msg) return;
+  if (pb.view === 'overview') pbRenderOverview();
+  else if (pb.view === 'orders') pbRenderOrders();
+  else if (pb.view === 'ads') pbRenderAds();
+  else pbRenderPosts();
+  if (pb.openId) pbRenderDrawer();
+}
+function pbSetView(v) {
+  pb.view = v;
+  try { localStorage.setItem('sos_pb_view', v); } catch (e) {}
+  pbRender();
+}
+function pbGoOrders(status) {
+  pb.f.status = status;
+  if (status === 'draft') { pb.f.drafts = true; const d = pbEl('pb-drafts'); if (d) d.checked = true; }
+  pbSetView('orders');
+}
+// A friendly line when nothing is visible: either no orders yet, or this person lacks the Pebble module / Google sign-in.
+function pbNoRowsHint() {
+  return demoMode ? '' : `<div class="pb-note-line">No Pebble orders are visible yet. That's normal before the first sale. If you expected some, check that you're signed in with Google and that Team Access gives you <b>Pebble Gifts</b> (admins always see it).</div>`;
+}
+
+// ── 1. Overview ──
+function pbStats() {
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const mEnd = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
+  const kept = pb.orders.filter(pbKept), today = kept.filter(o => pbWhen(o) >= t0), mtd = kept.filter(o => pbWhen(o) >= m0);
+  const pending = pb.orders.filter(o => o.status === 'paid' || o.status === 'on_hold');
+  const oldest = pending.filter(o => o.paid_at).sort((a, b) => new Date(a.paid_at) - new Date(b.paid_at))[0];
+  const camps = pb.campaigns.filter(c => {   // campaigns running this month (spend is entered per campaign, not per day)
+    const s = c.start_date ? new Date(c.start_date + 'T00:00').getTime() : 0, e = c.end_date ? new Date(c.end_date + 'T23:59').getTime() : Infinity;
+    return s < mEnd && e >= m0;
+  });
+  const spend = sum(camps, 'spend_inr'), buys = sum(camps, 'purchases'), adRev = sum(camps, 'revenue_inr');
+  const s = { today_orders: today.length, today_revenue_inr: sum(today, 'amount_inr'), mtd_orders: mtd.length, mtd_revenue_inr: sum(mtd, 'amount_inr'),
+    pending_review: pending.length, oldest_pending_paid_at: oldest ? oldest.paid_at : null, live_count: pb.orders.filter(o => o.status === 'live').length,
+    mtd_ad_spend_inr: spend, mtd_ad_purchases: buys, mtd_ad_revenue_inr: adRev, cpa_inr: buys ? spend / buys : null, roas: spend ? adRev / spend : null };
+  // pebble_dashboard() is the source of truth when it's available (IST days, by paid_at, refunds left out)
+  if (!demoMode && pb.dash && typeof pb.dash === 'object') Object.keys(s).forEach(k => { if (k in pb.dash) s[k] = pb.dash[k]; });
+  return s;
+}
+function pbRenderOverview() {
+  const s = pbStats(), monthName = new Date().toLocaleDateString('en-IN', { month: 'long' });
+  const oldestDue = s.oldest_pending_paid_at ? pbDue({ paid_at: s.oldest_pending_paid_at, status: 'paid' }) : null;
+  const card = (label, value, sub) => `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`;
+  pbEl('pb-stats').innerHTML =
+    card('Today', pbInt(s.today_orders), rupees(num(s.today_revenue_inr)) + ' in paid orders') +
+    card('Month to date', pbInt(s.mtd_orders), rupees(num(s.mtd_revenue_inr)) + ' in ' + esc(monthName)) +
+    card('Pending review', pbInt(s.pending_review), oldestDue ? `<span class="${oldestDue.urgent ? 'pb-urgent' : ''}">Oldest: ${esc(oldestDue.text)} of 48h</span>` : 'Nothing waiting') +
+    card('Live gifts', pbInt(s.live_count), 'Links working right now');
+  pbEl('pb-ad-stats').innerHTML =
+    card('Ad spend · month to date', rupees(num(s.mtd_ad_spend_inr)), pbInt(s.mtd_ad_purchases) + ' purchases from ads') +
+    card('Cost per purchase (CPA)', s.cpa_inr == null ? '—' : rupees(num(s.cpa_inr)), 'Ad spend ÷ purchases') +
+    card('Return on ad spend', s.roas == null ? '—' : num(s.roas).toFixed(2) + '×', 'Ad revenue ÷ ad spend');
+
+  // needs review
+  const pend = pb.orders.filter(o => o.status === 'paid' || o.status === 'on_hold').sort((a, b) => new Date(a.paid_at || a.created_at) - new Date(b.paid_at || b.created_at));
+  pbEl('pb-review').innerHTML = !pend.length
+    ? (pb.orders.length ? '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:16px">All caught up. Every paid gift has been approved.</div>' : pbNoRowsHint() || '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:16px">No orders yet.</div>')
+    : pend.map(o => { const d = pbDue(o); return `
+      <div class="pb-review-row${pb.fresh.has(o.id) ? ' pb-fresh' : ''}" onclick="pbOpenOrder('${esc(o.id)}')">
+        <div class="pb-review-main"><div class="rr-name">${esc(pbProductName(o.product_id))} for ${esc(o.to_name || '—')}</div>
+          <div class="rr-sub">From ${esc(o.from_name || '—')} · paid ${esc(pbFmt(o.paid_at))} · <span class="pb-slug">${esc(o.slug || '')}</span></div></div>
+        <div class="pb-review-side"><div class="rr-amt">${rupees(num(o.amount_inr))}</div>${pbPill(o.status)}
+          ${d ? `<div class="${d.urgent ? 'pb-urgent' : ''}" style="margin-top:4px">${esc(d.text)}</div>` : ''}</div>
+      </div>`; }).join('');
+
+  // orders by day (last 30 days)
+  const now = new Date(), days = [];
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    days.push({ from: d.getTime(), to: new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(), label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), rev: 0, n: 0 });
+  }
+  const kept30 = pb.orders.filter(o => pbKept(o) && pbWhen(o) >= days[0].from);
+  kept30.forEach(o => { const t = pbWhen(o), b = days.find(x => t >= x.from && t < x.to); if (b) { b.rev += num(o.amount_inr); b.n++; } });
+  if (window.Chart) pb.charts.day = renderChart('pb-day-canvas', pb.charts.day, {
+    type: 'bar',
+    data: { labels: days.map(d => d.label), datasets: [
+      { type: 'bar', label: 'Revenue', data: days.map(d => d.rev), backgroundColor: 'rgba(114,48,10,0.45)', hoverBackgroundColor: CHART_COLORS[0], borderRadius: 4, yAxisID: 'y', order: 2 },
+      { type: 'line', label: 'Orders', data: days.map(d => d.n), borderColor: CHART_COLORS[1], backgroundColor: CHART_COLORS[1], borderWidth: 2, tension: .3, pointRadius: 2, yAxisID: 'y1', order: 1 }] },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } },
+        tooltip: { callbacks: { label: it => it.dataset.label === 'Revenue' ? ' Revenue: ' + rupees(it.raw) : ' Orders: ' + it.raw } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => rupees(v) } }, y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { precision: 0 } },
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } } } },
+  });
+  const by = {};
+  kept30.forEach(o => { const k = pbProductName(o.product_id); (by[k] = by[k] || { name: k, v: 0, n: 0 }); by[k].v += num(o.amount_inr); by[k].n++; });
+  homeHbars('pb-by-product', Object.values(by).sort((a, b) => b.v - a.v).map(r => Object.assign(r, { tip: rupees(r.v) + ', ' + r.n + ' orders' })),
+    r => rupees(r.v) + ' · ' + r.n, 'No paid orders in the last 30 days');
+  pbEl('pb-stages').innerHTML = ['paid', 'on_hold', 'live', 'refunded', 'expired'].map(st => {
+    const n = pb.orders.filter(o => o.status === st).length;
+    return `<button type="button" class="home-stage ${st === 'paid' && n ? 'warn' : ''}" onclick="pbGoOrders('${st}')"><div class="hs-lab">${esc(PB_STATUS[st].label)}</div><div class="hs-n">${n}</div></button>`;
+  }).join('');
+}
+
+// ── 2. Orders ──
+function pbFiltered(ignoreStatus) {
+  const f = pb.f, q = f.q.trim().toLowerCase();
+  const from = f.from ? new Date(f.from + 'T00:00').getTime() : -Infinity, to = f.to ? new Date(f.to + 'T00:00').getTime() + 864e5 : Infinity;
+  return pb.orders.filter(o => {
+    if (!f.drafts && o.status === 'draft') return false;
+    if (!ignoreStatus && f.status !== 'all' && o.status !== f.status) return false;
+    if (f.product && o.product_id !== f.product) return false;
+    const t = pbWhen(o); if (t < from || t >= to) return false;
+    if (q && ![o.to_name, o.from_name, o.customer_email, o.customer_whatsapp, o.slug, pbProductName(o.product_id)].some(v => String(v || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function pbRenderOrders() {
+  const base = pbFiltered(true);
+  const chips = ['all', 'paid', 'on_hold', 'live', 'refunded', 'expired'].concat(pb.f.drafts ? ['draft'] : []);
+  pbEl('pb-chips').innerHTML = chips.map(st => {
+    const n = st === 'all' ? base.length : base.filter(o => o.status === st).length;
+    return `<button class="filter-btn${pb.f.status === st ? ' active' : ''}" onclick="pb.f.status='${st}';pbRenderOrders()">${esc(st === 'all' ? 'All' : PB_STATUS[st].label)}<span class="pb-chip-n">${n}</span></button>`;
+  }).join('');
+  const sel = pbEl('pb-prod');
+  sel.innerHTML = '<option value="">All products</option>' + pbProducts().map(p => `<option value="${esc(p.id)}"${pb.f.product === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  const list = pbFiltered(false).sort((a, b) => pbWhen(b) - pbWhen(a));
+  const out = pbEl('pb-orders-list');
+  if (!list.length) {
+    out.innerHTML = (pb.orders.length ? '' : pbNoRowsHint()) + `<div class="empty-state"><div class="empty-icon">🎁</div><div class="empty-title">No orders here</div><div class="empty-desc">${pb.orders.length ? 'Nothing matches these filters.' : 'Paid Pebble orders appear here the moment they come in.'}</div></div>`;
+    return;
+  }
+  const dueCell = o => { const d = pbDue(o); return d ? `<span class="${d.urgent ? 'pb-urgent' : ''}">${esc(d.text)}</span>` : '<span class="pb-dim">—</span>'; };
+  out.innerHTML = `<div class="orders-table-scroll pb-table-wrap"><table class="orders-table"><thead><tr>
+      <th>Order</th><th>Product</th><th>For</th><th>From</th><th class="num">Amount</th><th>Status</th><th>Paid</th><th>48h promise</th><th>Customer</th></tr></thead><tbody>
+    ${list.map(o => `<tr class="${pb.fresh.has(o.id) ? 'pb-fresh' : ''}" onclick="pbOpenOrder('${esc(o.id)}')">
+      <td><span class="pb-slug">${esc(o.slug || '—')}</span></td><td>${esc(pbProductName(o.product_id))}</td><td>${esc(o.to_name || '—')}</td><td>${esc(o.from_name || '—')}</td>
+      <td class="num">${rupees(num(o.amount_inr))}</td><td>${pbPill(o.status)}</td><td>${esc(o.paid_at ? pbFmt(o.paid_at) : 'not paid')}</td><td>${dueCell(o)}</td>
+      <td>${esc(o.customer_email || '—')}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="pb-cards">${list.map(o => `<div class="pb-card${pb.fresh.has(o.id) ? ' pb-fresh' : ''}" onclick="pbOpenOrder('${esc(o.id)}')">
+      <div class="pb-card-top"><div><div class="order-name" style="font-size:15px">${esc(o.to_name || '—')} <span style="font-weight:400;color:var(--text-mid);font-family:Jost,sans-serif;font-size:13px">from ${esc(o.from_name || '—')}</span></div>
+        <div class="pb-card-meta">${esc(pbProductName(o.product_id))} · <span class="pb-slug">${esc(o.slug || '')}</span></div></div>
+        <div style="text-align:right"><div class="order-amount" style="font-size:15px">${rupees(num(o.amount_inr))}</div>${pbPill(o.status)}</div></div>
+      <div class="pb-card-meta">${esc(o.paid_at ? 'Paid ' + pbFmt(o.paid_at) : 'Not paid yet')}${pbDue(o) ? ' · ' + dueCell(o) : ''}</div></div>`).join('')}</div>`;
+}
+
+// ── order drawer ──
+function pbOpenOrder(id) {
+  pb.openId = id;
+  pbRenderDrawer();
+  pbEl('pb-drawer').classList.add('show'); pbEl('pb-drawer').setAttribute('aria-hidden', 'false');
+  pbEl('pb-drawer-overlay').classList.add('show');
+  document.body.classList.add('pb-lock');
+  pbEl('pb-drawer-body').scrollTop = 0;
+}
+function pbCloseDrawer() {
+  pb.openId = null;
+  pbEl('pb-drawer').classList.remove('show'); pbEl('pb-drawer').setAttribute('aria-hidden', 'true');
+  pbEl('pb-drawer-overlay').classList.remove('show');
+  document.body.classList.remove('pb-lock');
+}
+function pbHuman(k) { return String(k).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_.-]+/g, ' ').replace(/^./, c => c.toUpperCase()); }
+function pbWordsHtml(v) {
+  if (v == null || v === '') return '<span class="pb-dim">—</span>';
+  if (Array.isArray(v)) {
+    if (!v.length) return '<span class="pb-dim">—</span>';
+    if (v.every(x => x == null || typeof x !== 'object')) return '<ol class="pb-ol">' + v.map(x => `<li>${esc(x)}</li>`).join('') + '</ol>';
+    return v.map((x, i) => `<div class="pb-sub"><div class="pb-sub-n">${i + 1}</div>${pbWordsHtml(x)}</div>`).join('');
+  }
+  if (typeof v === 'object') { const ks = Object.keys(v); return ks.length ? '<dl class="pb-dl">' + ks.map(k => `<dt>${esc(pbHuman(k))}</dt><dd>${pbWordsHtml(v[k])}</dd>`).join('') + '</dl>' : '<span class="pb-dim">—</span>'; }
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  return esc(v);
+}
+function pbSongNeedsHand(song) { return !!(song && song.link && /youtu\.?be|youtube\.com|spotify\.com|music\.apple|jiosaavn|gaana|wynk/i.test(song.link) && !song.url); }
+function pbRenderDue() {
+  const o = pb.openId && pbFind(pb.orders, pb.openId), el = pbEl('pb-due'); if (!o || !el) return;
+  const d = pbDue(o);
+  if (!d) { el.style.display = 'none'; return; }
+  el.className = 'pb-due' + (d.urgent ? ' urgent' : '');
+  el.innerHTML = `<span>${o.status === 'on_hold' ? 'On hold (the 48h window pauses while we wait for the customer). ' : ''}Promised by <b>${esc(pbFmt(d.due))}</b> (48 hours after payment)</span><b>${esc(d.text)}</b>`;
+}
+function pbRenderDrawer() {
+  const o = pbFind(pb.orders, pb.openId);
+  if (!o) { pbCloseDrawer(); return; }
+  // keep unsaved admin notes if this re-render came from a realtime update
+  const ta = pbEl('pb-admin-notes'), keep = ta && ta.dataset.id === String(o.id) && ta.value !== (o.admin_notes || '') ? ta.value : null;
+  const d = o.data || {}, words = d.words || {}, photos = Array.isArray(d.photos) ? d.photos : [], song = d.song || {};
+  const st = o.status, can = { approve: st === 'paid' || st === 'on_hold', hold: st === 'paid', release: st === 'on_hold', refund: st !== 'refunded' && st !== 'draft', expire: st === 'live' };
+  const field = (label, value, small) => `<div class="detail-field"><div class="detail-label">${label}</div><div class="detail-value${small ? ' small' : ''}">${value}</div></div>`;
+  pbEl('pb-drawer-head').innerHTML = `<div style="min-width:0;flex:1">
+      <div class="eyebrow">${esc(pbProductName(o.product_id))} · <span class="pb-slug">${esc(o.slug || '')}</span></div>
+      <div class="pb-drawer-title">For ${esc(o.to_name || '—')}, from ${esc(o.from_name || '—')}</div>
+      <div class="pb-drawer-sub">${pbPill(st)}<span>${rupees(num(o.amount_inr))}</span><span>· ordered ${esc(pbFmt(o.created_at))}</span></div></div>
+    <button class="pb-drawer-close" onclick="pbCloseDrawer()" aria-label="Close">✕</button>`;
+  const songHand = pbSongNeedsHand(song);
+  pbEl('pb-drawer-body').innerHTML = `
+    <div class="pb-due" id="pb-due"></div>
+    <div class="pb-actions">
+      ${st !== 'draft' ? `<button class="pb-btn" onclick="pbOrderAction('preview')">Open preview ↗</button>` : ''}
+      ${can.approve ? `<button class="pb-btn primary" onclick="pbOrderAction('approve')">Approve &amp; send</button>` : ''}
+      ${can.hold ? `<button class="pb-btn" onclick="pbOrderAction('hold')">Put on hold</button>` : ''}
+      ${can.release ? `<button class="pb-btn" onclick="pbOrderAction('release')">Release hold</button>` : ''}
+      <button class="pb-btn" onclick="pbOrderAction('copy')">Copy gift link</button>
+      ${o.customer_whatsapp ? `<button class="pb-btn" onclick="pbOrderAction('whatsapp')">WhatsApp customer</button>` : ''}
+      <button class="pb-btn" onclick="pbOpenEdit()">Edit details</button>
+      ${can.expire ? `<button class="pb-btn" onclick="pbOrderAction('expire')">Turn link off</button>` : ''}
+      ${can.refund ? `<button class="pb-btn danger" onclick="pbOrderAction('refund')">Mark refunded</button>` : ''}
+    </div>
+    <div class="pb-sec"><div class="pb-sec-title">Customer and recipient</div><div class="detail-grid">
+      ${field('Customer (from)', esc(o.from_name || '—'))}
+      ${field('Email', o.customer_email ? `<a href="mailto:${esc(o.customer_email)}" style="color:var(--terra)">${esc(o.customer_email)}</a>` : '—', true)}
+      ${field('WhatsApp', esc(o.customer_whatsapp || '—'), true)}
+      ${field('Recipient (to)', esc(o.to_name || '—'))}
+      ${field('Occasion date', esc(pbDate(o.occasion_date)), true)}
+      ${field('Unlocks at', o.unlock_at ? esc(pbFmt(o.unlock_at, true)) + (new Date(o.unlock_at) > new Date() ? ' <span class="pb-dim">(locked until then)</span>' : '') : 'Opens straight away', true)}
+    </div></div>
+    <div class="pb-sec"><div class="pb-sec-title">Order and payment</div><div class="detail-grid">
+      ${field('Product', esc(pbProductName(o.product_id)))}
+      ${field('Amount', rupees(num(o.amount_inr)))}
+      ${field('Order ref', `<span class="pb-slug">${esc(o.slug || '—')}</span>`, true)}
+      ${field('Razorpay order', esc(o.razorpay_order_id || '—'), true)}
+      ${field('Razorpay payment', esc(o.razorpay_payment_id || '—'), true)}
+      ${field('Created', esc(pbFmt(o.created_at, true)), true)}
+      ${field('Paid', esc(pbFmt(o.paid_at, true)), true)}
+      ${field('48h promise', o.paid_at ? esc(pbFmt(new Date(o.paid_at).getTime() + PB_DUE_HOURS * 36e5, true)) : '—', true)}
+      ${field('Approved', esc(pbFmt(o.approved_at, true)), true)}
+      ${field('Link expires', esc(pbFmt(o.expires_at, true)), true)}
+      ${field('Team alerted', o.n8n_notified_at ? esc(pbFmt(o.n8n_notified_at, true)) : (st === 'draft' ? '—' : '<span class="pb-urgent">Not yet</span>'), true)}
+    </div></div>
+    <div class="pb-sec"><div class="pb-sec-title">Their words <span>exactly as the gift shows them</span></div><div class="pb-words">${pbWordsHtml(words)}</div></div>
+    <div class="pb-sec"><div class="pb-sec-title">Photos <span>${photos.length} photo${photos.length === 1 ? '' : 's'} · click to enlarge</span></div>
+      ${photos.length ? `<div class="pb-photos">${photos.map((p, i) => `<button class="pb-photo" onclick="pbOpenLightbox(${i})"><img loading="lazy" src="${esc(pbPhotoUrl(p))}" alt="${esc(p.caption || 'Photo ' + (i + 1))}"><i>${i + 1}</i>${p.caption ? `<span>${esc(p.caption)}</span>` : ''}</button>`).join('')}</div>` : '<div class="pb-dim" style="font-size:13px">No photos.</div>'}</div>
+    <div class="pb-sec"><div class="pb-sec-title">Song</div>
+      <div class="pb-song">${song.mood ? `<span class="badge badge-grey">Mood: ${esc(song.mood)}</span>` : '<span class="pb-dim">No mood picked</span>'}
+        ${song.link ? `<a href="${esc(/^https?:\/\//i.test(song.link) ? song.link : '#')}" target="_blank" rel="noopener">${esc(song.link)}</a>` : ''}
+        ${song.url ? '<span class="badge badge-green">Song file added</span>' : ''}</div>
+      ${songHand ? `<div class="pb-warn"><b>Needs manual handling:</b> the customer sent a ${/spotify/i.test(song.link) ? 'Spotify' : 'streaming'} link. Get the song as an mp3, upload it in Supabase → Storage → gift-media as <b>orders/${esc(o.id)}/song.mp3</b>, then ask Saloni to set data → song → url to that path (Pebble – Order Review SOP, section 6). Until then the gift plays the "${esc(song.mood || 'default')}" mood track.</div>` : ''}</div>
+    <div class="pb-sec"><div class="pb-sec-title">Customer note</div><div class="pb-note">${o.customer_note ? esc(o.customer_note) : '<span class="pb-dim">No note.</span>'}</div></div>
+    <div class="pb-sec pb-notes-box"><div class="pb-sec-title">Admin notes <span>only the team sees these</span></div>
+      <textarea class="form-input" id="pb-admin-notes" data-id="${esc(o.id)}" rows="3" placeholder="e.g. Asked for a clearer cover photo on WhatsApp, 4 pm">${esc(keep != null ? keep : o.admin_notes || '')}</textarea>
+      <div class="pb-notes-row"><span id="pb-notes-msg"></span><button class="pb-btn sm primary" onclick="pbSaveNotes()">Save notes</button></div></div>`;
+  pbRenderDue();
+}
+async function pbUpdateOrder(o, changes) {
+  // Send ONLY changed, allowed columns (anything else is rejected by the database).
+  const patch = {};
+  Object.keys(changes).forEach(k => { if (PB_ORDER_COLS.includes(k) && JSON.stringify(changes[k] ?? null) !== JSON.stringify(o[k] ?? null)) patch[k] = changes[k]; });
+  if (!Object.keys(patch).length) return true;
+  if (demoMode) { Object.assign(o, patch); pbRender(); return true; }
+  const { data, error } = await sb.from('gift_orders').update(patch).eq('id', o.id).select();
+  if (error) { pbToast('Not saved', pbErrText(error), null, 'err'); return false; }   // e.g. the status-trigger message, shown verbatim
+  if (!data || !data.length) { pbToast('Not saved', 'That order wasn\'t found, or your access doesn\'t include Pebble Gifts.', null, 'err'); return false; }
+  Object.assign(o, data[0]); pbRender();
+  return true;
+}
+async function pbSaveNotes() {
+  const o = pbFind(pb.orders, pb.openId); if (!o) return;
+  const v = pbEl('pb-admin-notes').value;
+  if (await pbUpdateOrder(o, { admin_notes: v })) { o.admin_notes = v; const m = pbEl('pb-notes-msg'); if (m) m.textContent = 'Saved'; }
+}
+function pbOpenUrl(url) { const w = window.open(url, '_blank', 'noopener'); if (!w) pbToast('Pop-up blocked', 'Allow pop-ups for StoryOS, or open: ' + url, null, 'err'); }
+function pbCopy(text, title) {
+  const done = () => pbToast(title || 'Copied', text);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => pbCopyFallback(text, done));
+  else pbCopyFallback(text, done);
+}
+function pbCopyFallback(text, done) {
+  const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); done(); } catch (e) { pbToast('Copy this link', text); }
+  t.remove();
+}
+function pbWaLink(o) {
+  let ph = String(o.customer_whatsapp || '').replace(/\D/g, '');
+  if (ph.length === 10) ph = '91' + ph;
+  const prod = pbProductName(o.product_id), link = pbGiftUrl(o);
+  const msg = o.status === 'live'
+    ? `Hi ${o.from_name || ''}! Your Pebble for ${o.to_name || ''} is ready 💛\n\nHere's the link to send them: ${link}\n\nIt works on any phone. Thank you for choosing Pebble!`
+    : `Hi ${o.from_name || ''}! This is Pebble by Story & Stone, about your ${prod} for ${o.to_name || ''} (order ${o.slug || ''}).\n\nYour gift link will be: ${link}`;
+  return 'https://wa.me/' + ph + '?text=' + encodeURIComponent(msg);
+}
+async function pbOrderAction(act) {
+  const o = pbFind(pb.orders, pb.openId); if (!o) return;
+  const who = `<b>${esc(pbProductName(o.product_id))}</b> for <b>${esc(o.to_name || '—')}</b> from ${esc(o.from_name || '—')}`;
+  if (act === 'preview') {
+    if (demoMode) { pbToast('Demo Mode', 'Opens the private preview: ' + pbPreviewUrl(o)); return; }
+    if (!o.preview_token) { pbToast('No preview link', 'This order has no preview token yet.', null, 'err'); return; }
+    pbOpenUrl(pbPreviewUrl(o));
+  } else if (act === 'copy') {
+    pbCopy(pbGiftUrl(o), 'Gift link copied');
+  } else if (act === 'whatsapp') {
+    if (demoMode) { pbToast('Demo Mode', 'Opens WhatsApp to ' + o.customer_whatsapp + ' with the gift link in the message.'); return; }
+    pbOpenUrl(pbWaLink(o));
+  } else if (act === 'approve') {
+    const ok = await pbConfirm('Approve and send?', `${who}<br><br>This makes the gift <b>live</b> at <span class="pb-slug">${esc(pbGiftUrl(o))}</span> and <b>emails the customer</b> their link straight away. Check the preview first.
+      ${pbSongNeedsHand((o.data || {}).song) ? '<div class="pb-warn">The song link still needs manual handling. Approve anyway only if the mood track is fine.</div>' : ''}
+      <div style="margin-top:10px;font-size:12px">A new tab opens with n8n's confirmation; the status here updates by itself.</div>`, 'Approve & send');
+    if (!ok) return;
+    if (demoMode) {
+      Object.assign(o, { status: 'live', approved_at: new Date().toISOString(), expires_at: new Date(Date.now() + 365 * 864e5).toISOString() });
+      logActivity('Orders', actorName() + ' approved Pebble gift ' + o.slug + ' for ' + (o.to_name || ''));
+      pbRender(); pbToast('Approved (Demo Mode)', 'In real use the customer is emailed their link now. Nothing was sent.'); return;
+    }
+    if (!o.admin_token) { pbToast('Can\'t approve here', 'This order has no approve token. Approve it from the Telegram alert instead.', null, 'err'); return; }
+    pbOpenUrl(pbN8nBase() + PB_APPROVE_PATH + '?id=' + encodeURIComponent(o.id) + '&t=' + encodeURIComponent(o.admin_token));
+    logActivity('Orders', actorName() + ' approved Pebble gift ' + o.slug + ' for ' + (o.to_name || ''));
+    pbToast('Approving in n8n…', 'The status changes to Live here as soon as n8n has sent the email.');
+  } else if (act === 'hold') {
+    const ok = await pbConfirm('Put this order on hold?', `${who}<br><br>Use this when you need something from the customer (a clearer photo, a spelling check). Our delivery policy pauses the 48-hour window until they reply, so message them on WhatsApp straight after.`, 'Put on hold');
+    if (!ok) return;
+    if (await pbUpdateOrder(o, { status: 'on_hold' })) { logActivity('Orders', actorName() + ' put Pebble order ' + o.slug + ' on hold'); pbToast('On hold', 'Now WhatsApp the customer about what you need.'); }
+  } else if (act === 'release') {
+    if (await pbUpdateOrder(o, { status: 'paid' })) { logActivity('Orders', actorName() + ' released the hold on Pebble order ' + o.slug); pbToast('Hold released', 'Back in "To review". Approve when it\'s ready.'); }
+  } else if (act === 'expire') {
+    const ok = await pbConfirm('Turn this gift link off?', `${who}<br><br>The link stops working for the recipient (status Expired). This can't be undone from StoryOS.`, 'Turn link off', true);
+    if (ok && await pbUpdateOrder(o, { status: 'expired' })) { logActivity('Orders', actorName() + ' turned off Pebble gift ' + o.slug); pbToast('Link turned off', o.slug); }
+  } else if (act === 'refund') {
+    const ok = await pbConfirm('Mark as refunded?', `${who} · ${rupees(num(o.amount_inr))}
+      <div class="pb-warn"><b>Refund in Razorpay first:</b> Razorpay Dashboard → Payments → ${esc(o.razorpay_payment_id || 'this payment')} → Refund. This button only records it in Pebble and turns the gift link off. It does not move any money.</div>`, 'Mark refunded', true);
+    if (ok && await pbUpdateOrder(o, { status: 'refunded' })) { logActivity('Orders', actorName() + ' marked Pebble order ' + o.slug + ' as refunded'); pbToast('Marked refunded', o.slug + ' · ' + rupees(num(o.amount_inr))); }
+  }
+}
+
+// ── in-page confirm (no browser pop-ups) ──
+let pbConfirmResolve = null;
+function pbConfirm(title, html, okLabel, danger) {
+  if (pbConfirmResolve) pbConfirmDone(false);
+  return new Promise(res => {
+    pbConfirmResolve = res;
+    pbEl('pb-confirm-title').textContent = title;
+    pbEl('pb-confirm-body').innerHTML = html;
+    const ok = pbEl('pb-confirm-ok');
+    ok.textContent = okLabel || 'Confirm';
+    ok.className = danger ? 'btn-danger' : 'btn-primary';
+    pbEl('pb-confirm').classList.add('show');
+    setTimeout(() => ok.focus(), 30);
+  });
+}
+function pbConfirmDone(v) { pbEl('pb-confirm').classList.remove('show'); const r = pbConfirmResolve; pbConfirmResolve = null; if (r) r(v); }
+
+// ── photo viewer ──
+function pbOpenLightbox(i) {
+  const o = pbFind(pb.orders, pb.openId), p = o && ((o.data || {}).photos || [])[i]; if (!p) return;
+  pbEl('pb-lightbox-img').src = pbPhotoUrl(p);
+  pbEl('pb-lightbox-cap').textContent = (i + 1) + '. ' + (p.caption || '') + '  ·  ' + (p.path || '');
+  pbEl('pb-lightbox').classList.add('show');
+}
+function pbCloseLightbox() { pbEl('pb-lightbox').classList.remove('show'); pbEl('pb-lightbox-img').removeAttribute('src'); }
+
+// ── generic form modal ──
+function pbModal(title, body, foot) {
+  pbEl('pb-modal-title').textContent = title;
+  pbEl('pb-modal-body').innerHTML = body;
+  pbEl('pb-modal-foot').innerHTML = foot;
+  pbEl('pb-modal-msg').textContent = ''; pbEl('pb-modal-msg').className = 'pb-modal-msg';
+  pbEl('pb-modal').classList.add('show');
+  pbEl('pb-modal-box').scrollTop = 0;
+}
+function pbCloseModal() { pbEl('pb-modal').classList.remove('show'); }
+function pbModalMsg(text, err) { const m = pbEl('pb-modal-msg'); m.textContent = text; m.className = 'pb-modal-msg' + (err ? ' err' : ''); }
+function pbInput(id, label, value, opts) {
+  opts = opts || {};
+  const v = value == null ? '' : value, cls = 'form-group' + (opts.full ? ' full' : '');
+  let ctl;
+  if (opts.options) ctl = `<select class="form-input" id="${id}">${(opts.blank != null ? `<option value="">${esc(opts.blank)}</option>` : '') + Object.entries(opts.options).map(([k, l]) => `<option value="${esc(k)}"${String(v) === String(k) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  else if (opts.area) ctl = `<textarea class="form-input" id="${id}" rows="${opts.rows || 3}"${opts.max ? ` maxlength="${opts.max}"` : ''}>${esc(v)}</textarea>`;
+  else ctl = `<input class="form-input" id="${id}" type="${opts.type || 'text'}" value="${esc(v)}"${opts.type === 'number' ? ' min="0" step="1" inputmode="numeric"' : ''}${opts.max ? ` maxlength="${opts.max}"` : ''}${opts.ph ? ` placeholder="${esc(opts.ph)}"` : ''}>`;
+  return `<div class="${cls}"><label class="form-label" for="${id}">${label}</label>${ctl}${opts.hint ? `<div class="pb-form-hint">${opts.hint}</div>` : ''}</div>`;
+}
+function pbVal(id) { const e = pbEl(id); return e ? e.value.trim() : ''; }
+function pbLocalInput(ts) { if (!ts) return ''; const d = new Date(ts); if (isNaN(d)) return ''; const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+
+// ── edit gift details (names, unlock time, every text in the gift) ──
+let pbEditLeaves = [];
+function pbLeaves(v, path, out) {   // every editable text inside the gift words (character looks are ids, not text: skipped)
+  if (typeof v === 'string') out.push({ path, value: v });
+  else if (Array.isArray(v)) v.forEach((x, i) => pbLeaves(x, path.concat(i), out));
+  else if (v && typeof v === 'object') Object.keys(v).forEach(k => { if (k !== 'looks') pbLeaves(v[k], path.concat(k), out); });
+  return out;
+}
+function pbSetPath(obj, path, val) { let o = obj; for (let i = 0; i < path.length - 1; i++) o = o[path[i]]; o[path[path.length - 1]] = val; }
+function pbPathLabel(path) { return path.slice(1).map(p => typeof p === 'number' ? '#' + (p + 1) : pbHuman(p)).join(' › '); }
+function pbOpenEdit() {
+  const o = pbFind(pb.orders, pb.openId); if (!o) return;
+  const d = o.data || {};
+  pbEditLeaves = pbLeaves(d.words || {}, ['words'], []);
+  (Array.isArray(d.photos) ? d.photos : []).forEach((p, i) => { if (p && typeof p.caption === 'string') pbEditLeaves.push({ path: ['photos', i, 'caption'], value: p.caption }); });
+  const leaf = (l, i) => {
+    const label = l.path[0] === 'photos' ? 'Photo ' + (l.path[1] + 1) + ' caption' : pbPathLabel(l.path);
+    const long = l.value.length > 70 || l.value.includes('\n');
+    return pbInput('pbw-' + i, esc(label), l.value, { full: long, area: long, rows: Math.min(8, Math.max(3, Math.ceil(l.value.length / 70))) });
+  };
+  pbModal('Edit gift details', `<div class="pb-form-grid">
+      ${pbInput('pbe-to', 'Recipient name (to)', o.to_name, { max: 60 })}
+      ${pbInput('pbe-from', 'From (customer\'s name on the gift)', o.from_name, { max: 60 })}
+      ${pbInput('pbe-unlock', 'Unlocks at (your local time)', pbLocalInput(o.unlock_at), { type: 'datetime-local', full: true, hint: 'Leave empty to open straight away. Until this time the recipient sees a countdown.' })}
+      <div class="pb-form-sec">Words in the gift</div>
+      ${pbEditLeaves.length ? pbEditLeaves.map(leaf).join('') : '<div class="full pb-dim" style="font-size:13px">No text fields in this gift.</div>'}
+    </div><div class="pb-form-hint">Fix typos only: change the words, not what they mean, without asking the customer first.</div>`,
+    `<button class="btn-secondary" onclick="pbCloseModal()">Cancel</button><button class="btn-primary" style="flex:1;margin-top:0" id="pbe-save" onclick="pbSaveEdit()">Save</button>`);
+}
+async function pbSaveEdit() {
+  const o = pbFind(pb.orders, pb.openId); if (!o) return;
+  const to = pbVal('pbe-to'), from = pbVal('pbe-from'), unl = pbVal('pbe-unlock');
+  if (!to || !from) { pbModalMsg('Both names are needed.', true); return; }
+  const data = JSON.parse(JSON.stringify(o.data || {}));
+  pbEditLeaves.forEach((l, i) => { const e = pbEl('pbw-' + i); if (e && e.value !== l.value) pbSetPath(data, l.path, e.value); });
+  const unlockIso = unl ? new Date(unl).toISOString() : null;
+  const sameUnlock = (o.unlock_at ? new Date(o.unlock_at).getTime() : null) === (unlockIso ? new Date(unlockIso).getTime() : null);
+  const changes = { to_name: to, from_name: from, data };
+  if (!sameUnlock) changes.unlock_at = unlockIso;
+  const btn = pbEl('pbe-save'); btn.disabled = true; btn.textContent = 'Saving…';
+  const ok = await pbUpdateOrder(o, changes);
+  btn.disabled = false; btn.textContent = 'Save';
+  if (!ok) { pbModalMsg('Not saved. See the message at the bottom of the screen.', true); return; }
+  pbCloseModal();
+  logActivity('Orders', actorName() + ' edited the words in Pebble gift ' + o.slug);
+  pbToast('Saved. The live link updates instantly', 'Open the preview to check it.');
+}
+
+// ── 3. Ad campaigns ──
+function pbAdMetrics(c) {
+  const sp = num(c.spend_inr), im = num(c.impressions), cl = num(c.clicks), pu = num(c.purchases), rv = num(c.revenue_inr);
+  return { ctr: im ? cl / im * 100 : null, cpc: cl ? sp / cl : null, cpa: pu ? sp / pu : null, roas: sp ? rv / sp : null };
+}
+function pbRenderAds() {
+  const all = pb.campaigns;
+  pbEl('pb-ad-chips').innerHTML = ['all', 'planned', 'live', 'paused', 'ended'].map(s =>
+    `<button class="filter-btn${pb.adStatus === s ? ' active' : ''}" onclick="pb.adStatus='${s}';pbRenderAds()">${s === 'all' ? 'All' : PB_AD_STATUS[s][0]}<span class="pb-chip-n">${s === 'all' ? all.length : all.filter(c => c.status === s).length}</span></button>`).join('');
+  const list = all.filter(c => pb.adStatus === 'all' || c.status === pb.adStatus)
+    .sort((a, b) => (['live', 'planned', 'paused', 'ended'].indexOf(a.status) - ['live', 'planned', 'paused', 'ended'].indexOf(b.status)) || String(b.start_date || '').localeCompare(String(a.start_date || '')));
+  const out = pbEl('pb-ads-list');
+  if (!list.length) {
+    out.innerHTML = `<div class="empty-state"><div class="empty-icon">📣</div><div class="empty-title">No campaigns ${pb.adStatus === 'all' ? 'yet' : 'here'}</div><div class="empty-desc">Add each Meta / Instagram campaign or influencer collab to see cost per purchase and return on ad spend.</div></div>`;
+  } else {
+    const pct = v => v == null ? '—' : v.toFixed(2) + '%', rs = v => v == null ? '—' : rupees(v), x = v => v == null ? '—' : v.toFixed(2) + '×';
+    const tot = { spend_inr: sum(list, 'spend_inr'), budget_inr: sum(list, 'budget_inr'), impressions: sum(list, 'impressions'), clicks: sum(list, 'clicks'), purchases: sum(list, 'purchases'), revenue_inr: sum(list, 'revenue_inr') };
+    const tm = pbAdMetrics(tot);
+    out.innerHTML = `<div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Campaign</th><th>Status</th><th>Product</th><th>Dates</th>
+      <th class="num">Budget</th><th class="num">Spend</th><th class="num">Impr.</th><th class="num">Clicks</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">Purchases</th><th class="num">CPA</th><th class="num">Revenue</th><th class="num">ROAS</th></tr></thead><tbody>
+      ${list.map(c => { const m = pbAdMetrics(c); return `<tr onclick="pbOpenAd('${esc(c.id)}')">
+        <td><b style="font-weight:600">${esc(c.name)}</b><div style="font-size:11px;color:var(--text-mid)">${esc(PB_AD_PLATFORMS[c.platform] || c.platform || '')}${c.objective ? ' · ' + esc(c.objective) : ''}</div></td>
+        <td><span class="badge ${(PB_AD_STATUS[c.status] || ['', 'badge-grey'])[1]}">${esc((PB_AD_STATUS[c.status] || [c.status])[0])}</span></td>
+        <td>${c.product_id ? esc(pbProductName(c.product_id)) : '<span class="pb-dim">All</span>'}</td>
+        <td>${c.start_date ? esc(pbDate(c.start_date)) : '—'}${c.end_date ? ' – ' + esc(pbDate(c.end_date)) : ''}</td>
+        <td class="num">${rupees(num(c.budget_inr))}</td><td class="num">${rupees(num(c.spend_inr))}</td><td class="num">${pbInt(c.impressions)}</td><td class="num">${pbInt(c.clicks)}</td>
+        <td class="num">${pct(m.ctr)}</td><td class="num">${rs(m.cpc)}</td><td class="num">${pbInt(c.purchases)}</td><td class="num">${rs(m.cpa)}</td><td class="num">${rupees(num(c.revenue_inr))}</td>
+        <td class="num ${m.roas != null && m.roas < 1 ? 'pb-urgent' : ''}">${x(m.roas)}</td></tr>`; }).join('')}
+      <tr class="pb-total"><td>Total (${list.length})</td><td></td><td></td><td></td><td class="num">${rupees(tot.budget_inr)}</td><td class="num">${rupees(tot.spend_inr)}</td><td class="num">${pbInt(tot.impressions)}</td><td class="num">${pbInt(tot.clicks)}</td>
+        <td class="num">${pct(tm.ctr)}</td><td class="num">${rs(tm.cpc)}</td><td class="num">${pbInt(tot.purchases)}</td><td class="num">${rs(tm.cpa)}</td><td class="num">${rupees(tot.revenue_inr)}</td><td class="num">${x(tm.roas)}</td></tr>
+      </tbody></table></div>`;
+  }
+  const withSpend = list.filter(c => num(c.spend_inr) || num(c.revenue_inr));
+  if (window.Chart) pb.charts.ad = renderChart('pb-ad-canvas', pb.charts.ad, {
+    type: 'bar',
+    data: { labels: withSpend.map(c => c.name.length > 22 ? c.name.slice(0, 21) + '…' : c.name), datasets: [
+      { label: 'Spend', data: withSpend.map(c => num(c.spend_inr)), backgroundColor: CHART_COLORS[1], borderRadius: 5 },
+      { label: 'Revenue', data: withSpend.map(c => num(c.revenue_inr)), backgroundColor: CHART_COLORS[0], borderRadius: 5 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } }, tooltip: { callbacks: { label: it => ' ' + it.dataset.label + ': ' + rupees(it.raw) } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => rupees(v) } }, x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true } } } },
+  });
+}
+function pbProductOptions() { const o = {}; pbProducts().forEach(p => { o[p.id] = p.name; }); return o; }
+function pbOpenAd(id) {
+  const c = id ? pbFind(pb.campaigns, id) : { platform: 'instagram', status: 'planned', start_date: new Date().toISOString().slice(0, 10) };
+  if (!c) return;
+  const sts = {}; Object.keys(PB_AD_STATUS).forEach(k => { sts[k] = PB_AD_STATUS[k][0]; });
+  pbModal(id ? 'Edit campaign' : 'Add campaign', `<div class="pb-form-grid">
+      ${pbInput('pba-name', 'Campaign name', c.name, { full: true, max: 120, ph: 'e.g. Birthday Surprise · Reels test' })}
+      ${pbInput('pba-platform', 'Platform', c.platform, { options: PB_AD_PLATFORMS })}
+      ${pbInput('pba-status', 'Status', c.status, { options: sts })}
+      ${pbInput('pba-objective', 'Objective', c.objective, { ph: 'Sales, Traffic, Awareness…' })}
+      ${pbInput('pba-product', 'Product', c.product_id, { options: pbProductOptions(), blank: 'All products' })}
+      ${pbInput('pba-start', 'Start date', c.start_date, { type: 'date' })}
+      ${pbInput('pba-end', 'End date', c.end_date, { type: 'date' })}
+      <div class="pb-form-sec">Numbers (from Ads Manager)</div>
+      ${pbInput('pba-budget', 'Budget (₹)', c.budget_inr, { type: 'number' })}
+      ${pbInput('pba-spend', 'Spent so far (₹)', c.spend_inr, { type: 'number' })}
+      ${pbInput('pba-impr', 'Impressions', c.impressions, { type: 'number' })}
+      ${pbInput('pba-reach', 'Reach', c.reach, { type: 'number' })}
+      ${pbInput('pba-clicks', 'Link clicks', c.clicks, { type: 'number' })}
+      ${pbInput('pba-buys', 'Purchases', c.purchases, { type: 'number' })}
+      ${pbInput('pba-rev', 'Revenue from purchases (₹)', c.revenue_inr, { type: 'number' })}
+      ${pbInput('pba-link', 'Creative link', c.creative_link, { type: 'url', ph: 'https://…' })}
+      ${pbInput('pba-notes', 'Notes', c.notes, { full: true, area: true, ph: 'Hook, audience, what worked…' })}
+    </div>`,
+    `<button class="btn-secondary" onclick="pbCloseModal()">Cancel</button>${id ? `<button class="btn-danger" onclick="pbDeleteRow('campaigns','${esc(id)}')">Delete</button>` : ''}<button class="btn-primary" style="flex:1;margin-top:0" onclick="pbSaveAd(${id ? `'${esc(id)}'` : 'null'})">Save</button>`);
+}
+const PB_TABLES = { campaigns: 'pebble_ad_campaigns', posts: 'pebble_social_posts' };
+async function pbSaveRow(key, id, row) {
+  // Never send created_by (the database fills it from the signed-in email) or timestamps.
+  if (demoMode) {
+    if (id) Object.assign(pbFind(pb[key], id), row, { updated_at: new Date().toISOString() });
+    else pb[key].unshift(Object.assign({ id: 'demo-' + key + '-' + Date.now(), created_at: new Date().toISOString(), created_by: (currentUser && currentUser.email) || '' }, row));
+    pbRender(); return true;
+  }
+  const q = id ? sb.from(PB_TABLES[key]).update(row).eq('id', id) : sb.from(PB_TABLES[key]).insert(row);
+  const { data, error } = await q.select();
+  if (error) { pbModalMsg('Not saved: ' + pbErrText(error), true); return false; }
+  if (!data || !data.length) { pbModalMsg('Not saved: your access doesn\'t include Pebble Gifts.', true); return false; }
+  const i = pb[key].findIndex(x => String(x.id) === String(data[0].id));
+  if (i >= 0) pb[key][i] = data[0]; else pb[key].unshift(data[0]);
+  pbRender(); return true;
+}
+async function pbDeleteRow(key, id) {
+  const r = pbFind(pb[key], id); if (!r) return;
+  const ok = await pbConfirm(key === 'campaigns' ? 'Delete this campaign?' : 'Delete this post?', `<b>${esc(r.name || r.title || '')}</b> will be removed for everyone. This can't be undone.`, 'Delete', true);
+  if (!ok) return;
+  if (!demoMode) {
+    const { data, error } = await sb.from(PB_TABLES[key]).delete().eq('id', id).select();
+    if (error || !data || !data.length) { pbModalMsg('Not deleted: ' + (error ? pbErrText(error) : 'not found or no access.'), true); return; }
+  }
+  pb[key] = pb[key].filter(x => String(x.id) !== String(id));
+  pbCloseModal(); pbRender();
+}
+async function pbSaveAd(id) {
+  const name = pbVal('pba-name');
+  if (!name) { pbModalMsg('Give the campaign a name.', true); return; }
+  const n = k => Math.max(0, Math.round(num(pbVal(k))));
+  const row = { name, platform: pbVal('pba-platform'), status: pbVal('pba-status'), objective: pbVal('pba-objective') || null, product_id: pbVal('pba-product') || null,
+    start_date: pbVal('pba-start') || null, end_date: pbVal('pba-end') || null, budget_inr: n('pba-budget'), spend_inr: n('pba-spend'), impressions: n('pba-impr'), reach: n('pba-reach'),
+    clicks: n('pba-clicks'), purchases: n('pba-buys'), revenue_inr: n('pba-rev'), creative_link: pbVal('pba-link') || null, notes: pbVal('pba-notes') || null };
+  if (row.start_date && row.end_date && row.end_date < row.start_date) { pbModalMsg('The end date is before the start date.', true); return; }
+  if (await pbSaveRow('campaigns', id, row)) { pbCloseModal(); pbToast(id ? 'Campaign updated' : 'Campaign added', name); }
+}
+
+// ── 4. Social posts ──
+function pbSetPostView(v) { pb.postView = v; try { localStorage.setItem('sos_pb_postview', v); } catch (e) {} pbRenderPosts(); }
+function pbPostChip(p) { return `${esc(PB_POST_PLATFORMS[p.platform] || p.platform || '')} · ${esc(PB_POST_FORMATS[p.format] || p.format || '')}`; }
+function pbRenderPosts() {
+  document.querySelectorAll('#pb-post-switch .view-switch-btn').forEach(b => b.classList.toggle('active', b.dataset.pv === pb.postView));
+  const out = pbEl('pb-posts-body'), posts = pb.posts;
+  if (pb.postView === 'board') {
+    out.innerHTML = `<div class="order-kanban pb-board">${PB_POST_STATUS.map(([k, label, color]) => {
+      const col = posts.filter(p => p.status === k).sort((a, b) => String(a.publish_date || '9999').localeCompare(String(b.publish_date || '9999')));
+      return `<div class="order-kan-col-wrap"><div class="order-kan-col-header" style="background:${color}">${label}<span class="order-kan-col-count">${col.length}</span></div>
+        <div class="order-kan-col" id="pb-col-${k}" ondragover="pbDragOver(event,'${k}')" ondragleave="pbDragLeave('${k}')" ondrop="pbDrop(event,'${k}')">
+        ${col.map(p => `<div class="order-kan-card pb-post-card" draggable="true" ondragstart="pbDragStart(event,'${esc(p.id)}')" ondragend="this.classList.remove('dragging')" onclick="pbOpenPost('${esc(p.id)}')">
+          <div class="pb-post-plat">${pbPostChip(p)}</div><div class="order-kan-card-name">${esc(p.title || 'Untitled')}</div>
+          <div class="order-kan-card-meta">${p.publish_date ? esc(pbDate(p.publish_date)) : 'No date yet'}${p.product_id ? ' · ' + esc(pbProductName(p.product_id)) : ''}</div>
+          ${k === 'posted' && (p.views || p.likes) ? `<div class="pb-post-stats">${pbInt(p.views)} views · ${pbInt(p.likes)} likes · ${pbInt(p.saves)} saves</div>` : ''}</div>`).join('') || '<div class="order-kan-empty">Drop posts here</div>'}
+        </div></div>`;
+    }).join('')}</div><div class="pb-form-hint" style="margin-top:8px">Drag a card to move it along, or open it and change the status.</div>`;
+  } else if (pb.postView === 'calendar') {
+    const now = new Date(), view = new Date(now.getFullYear(), now.getMonth() + pb.calOffset, 1), y = view.getFullYear(), m = view.getMonth();
+    const first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), key = d => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    let cells = '';
+    for (let i = 0; i < first; i++) cells += '<div class="cal-cell other-month"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const k = key(d), list = posts.filter(p => String(p.publish_date || '').slice(0, 10) === k);
+      cells += `<div class="cal-cell${k === todayKey ? ' today' : ''}" onclick="pbOpenPost(null,'${k}')"><div class="cal-cell-num">${d}</div><div class="cal-cell-posts">
+        ${list.slice(0, 3).map(p => `<div class="cal-post-chip ${p.status === 'posted' ? 'posted' : p.status === 'scheduled' ? 'scheduled' : ''}" title="${esc(p.title || '')}" onclick="event.stopPropagation();pbOpenPost('${esc(p.id)}')">${esc(p.title || 'Untitled')}</div>`).join('')}
+        ${list.length > 3 ? `<div class="cal-post-more">+${list.length - 3} more</div>` : ''}</div></div>`;
+    }
+    const und = posts.filter(p => !p.publish_date).length;
+    out.innerHTML = `<div class="cal-grid-wrap pb-cal"><div class="cal-grid-nav"><button class="cal-nav-btn" onclick="pb.calOffset--;pbRenderPosts()">‹</button>
+      <div class="cal-grid-month">${esc(view.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }))}</div><button class="cal-nav-btn" onclick="pb.calOffset++;pbRenderPosts()">›</button></div>
+      <div class="cal-weekdays">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(w => `<div class="cal-weekday">${w}</div>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+      <div class="pb-form-hint" style="margin-top:10px">Click a day to plan a post for it.${und ? ' ' + und + ' post' + (und === 1 ? ' has' : 's have') + ' no date yet (see Board or List).' : ''}</div></div>`;
+  } else {
+    const list = posts.slice().sort((a, b) => String(b.publish_date || '0').localeCompare(String(a.publish_date || '0')));
+    out.innerHTML = !list.length ? '<div class="empty-state"><div class="empty-icon">🎬</div><div class="empty-title">No posts yet</div><div class="empty-desc">Plan reels and posts for Pebble here, from idea to posted.</div></div>'
+      : `<div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Date</th><th>Title</th><th>Platform</th><th>Product</th><th>Status</th><th class="num">Views</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Shares</th><th class="num">Saves</th><th>Link</th></tr></thead><tbody>
+        ${list.map(p => { const s = PB_POST_STATUS.find(x => x[0] === p.status) || [p.status, p.status, '#9C8F86']; return `<tr onclick="pbOpenPost('${esc(p.id)}')">
+          <td>${p.publish_date ? esc(pbDate(p.publish_date)) : '<span class="pb-dim">—</span>'}</td><td><b style="font-weight:600">${esc(p.title || 'Untitled')}</b></td><td>${pbPostChip(p)}</td>
+          <td>${p.product_id ? esc(pbProductName(p.product_id)) : '—'}</td><td><span class="badge" style="background:color-mix(in srgb, ${s[2]} 14%, #fff);color:${s[2]}">${esc(s[1])}</span></td>
+          <td class="num">${pbInt(p.views)}</td><td class="num">${pbInt(p.likes)}</td><td class="num">${pbInt(p.comments)}</td><td class="num">${pbInt(p.shares)}</td><td class="num">${pbInt(p.saves)}</td>
+          <td>${p.post_link ? `<a href="${esc(p.post_link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--terra)">Open ↗</a>` : '—'}</td></tr>`; }).join('')}
+        </tbody></table></div>`;
+  }
+}
+function pbDragStart(e, id) { pb.dragId = id; e.dataTransfer.effectAllowed = 'move'; const t = e.currentTarget; setTimeout(() => t.classList.add('dragging'), 0); }
+function pbDragOver(e, k) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const c = pbEl('pb-col-' + k); if (c) c.classList.add('drag-over'); }
+function pbDragLeave(k) { const c = pbEl('pb-col-' + k); if (c) c.classList.remove('drag-over'); }
+async function pbDrop(e, k) {
+  e.preventDefault(); pbDragLeave(k);
+  const p = pb.dragId && pbFind(pb.posts, pb.dragId); pb.dragId = null;
+  if (!p || p.status === k) return;
+  const prev = p.status; p.status = k; pbRenderPosts();   // move straight away, undo if the save fails
+  if (demoMode) return;
+  const { data, error } = await sb.from('pebble_social_posts').update({ status: k }).eq('id', p.id).select();
+  if (error || !data || !data.length) { p.status = prev; pbRenderPosts(); pbToast('Not moved', error ? pbErrText(error) : 'No access to Pebble Gifts.', null, 'err'); }
+  else Object.assign(p, data[0]);
+}
+function pbOpenPost(id, date) {
+  const p = id ? pbFind(pb.posts, id) : { platform: 'instagram', format: 'reel', status: date ? 'scripting' : 'idea', publish_date: date || '' };
+  if (!p) return;
+  const sts = {}; PB_POST_STATUS.forEach(([k, l]) => { sts[k] = l; });
+  pbModal(id ? 'Edit post' : 'Add post', `<div class="pb-form-grid">
+      ${pbInput('pbp-title', 'Title', p.title, { full: true, max: 140, ph: 'e.g. POV: your birthday gift is a website' })}
+      ${pbInput('pbp-platform', 'Platform', p.platform, { options: PB_POST_PLATFORMS })}
+      ${pbInput('pbp-format', 'Format', p.format, { options: PB_POST_FORMATS })}
+      ${pbInput('pbp-status', 'Status', p.status, { options: sts })}
+      ${pbInput('pbp-date', 'Publish date', String(p.publish_date || '').slice(0, 10), { type: 'date' })}
+      ${pbInput('pbp-product', 'Product', p.product_id, { options: pbProductOptions(), blank: 'No specific product' })}
+      ${pbInput('pbp-link', 'Post link', p.post_link, { type: 'url', ph: 'https://instagram.com/reel/…' })}
+      ${pbInput('pbp-hook', 'Hook (first 2 seconds)', p.hook, { full: true, max: 200 })}
+      ${pbInput('pbp-caption', 'Caption', p.caption, { full: true, area: true, rows: 4 })}
+      <div class="pb-form-sec">Results (after posting)</div>
+      ${pbInput('pbp-views', 'Views', p.views, { type: 'number' })}
+      ${pbInput('pbp-likes', 'Likes', p.likes, { type: 'number' })}
+      ${pbInput('pbp-comments', 'Comments', p.comments, { type: 'number' })}
+      ${pbInput('pbp-shares', 'Shares', p.shares, { type: 'number' })}
+      ${pbInput('pbp-saves', 'Saves', p.saves, { type: 'number' })}
+      ${pbInput('pbp-notes', 'Notes', p.notes, { full: true, area: true, rows: 2 })}
+    </div>`,
+    `<button class="btn-secondary" onclick="pbCloseModal()">Cancel</button>${id ? `<button class="btn-danger" onclick="pbDeleteRow('posts','${esc(id)}')">Delete</button>` : ''}<button class="btn-primary" style="flex:1;margin-top:0" onclick="pbSavePost(${id ? `'${esc(id)}'` : 'null'})">Save</button>`);
+}
+async function pbSavePost(id) {
+  const title = pbVal('pbp-title');
+  if (!title) { pbModalMsg('Give the post a title.', true); return; }
+  const n = k => Math.max(0, Math.round(num(pbVal(k))));
+  const row = { title, platform: pbVal('pbp-platform'), format: pbVal('pbp-format'), status: pbVal('pbp-status'), publish_date: pbVal('pbp-date') || null, product_id: pbVal('pbp-product') || null,
+    post_link: pbVal('pbp-link') || null, hook: pbVal('pbp-hook') || null, caption: pbVal('pbp-caption') || null, views: n('pbp-views'), likes: n('pbp-likes'), comments: n('pbp-comments'),
+    shares: n('pbp-shares'), saves: n('pbp-saves'), notes: pbVal('pbp-notes') || null };
+  if (await pbSaveRow('posts', id, row)) { pbCloseModal(); pbToast(id ? 'Post updated' : 'Post added', title); }
+}
+
+// ── Demo Mode sample data (never touches the network) ──
+function pbDemoPhoto(i) {
+  const c = ['#E9C9A8', '#D9B8A8', '#C9D6C8', '#C7D3E3', '#EBD9C0', '#E3C7CF', '#D5CBE3'][i % 7], c2 = ['#C98A2E', '#A0522D', '#6F8F7E', '#36597D', '#B9A89E', '#A86A7A', '#6A4A78'][i % 7];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' fill='${c}'/><circle cx='${110 + (i % 3) * 40}' cy='118' r='44' fill='${c2}' opacity='.55'/><rect x='${60 + (i % 3) * 30}' y='176' width='150' height='124' rx='60' fill='${c2}' opacity='.55'/><circle cx='250' cy='50' r='18' fill='#fff' opacity='.6'/></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+function pbDemoOrder(i, status, hoursAgo, pid, to, from, rnd) {
+  const H = 36e5, D = 864e5, now = Date.now();
+  const tok = n => { const A = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let k = 0; k < n; k++) s += A[Math.floor(rnd() * A.length)]; return s; };
+  const at = now - hoursAgo * H, paid = status !== 'draft';
+  const W = {
+    birthday: { age: 27, reasons: ['The way you laugh at your own jokes', 'You remember everyone\'s chai order', 'You make Mondays feel like Fridays'], letter: `Happy ${i === 1 ? 'brithday' : 'birthday'} ${to}! Another year of you being the best part of my days. Here's to cake for breakfast. Love, ${from}` },
+    anniversary: { togetherSince: '2021-02-14', chapters: [{ title: 'The first coffee', date: '2021-02-14', line: 'You stole my fries and my heart' }, { title: 'Goa, finally', date: '2022-11-03', line: 'Sunburnt and very happy' }, { title: 'Our first home', date: '2024-06-01', line: 'Two mugs, one very small balcony' }], letter: `${to}, three years and I still get butterflies when you text "home?". ${from}` },
+    proposal: { question: 'Will you marry me?', memories: ['That rainy auto ride in Bandra', 'Our first Diwali together', 'You, me and the world\'s worst karaoke'], letter: `I knew on the second date, ${to}. I'm just slow at saying things out loud.` },
+    sorry: { what: 'I forgot our dinner plan. Again.', coupons: ['One free foot massage', 'You pick the movie for a month', 'Breakfast in bed, no questions'], letter: `I'm sorry ${to}. I was wrong, you were right, and I'm writing that down for the record. ${from}` },
+    game: { gamertag: to.toUpperCase().slice(0, 10) + '_OP', age: 28, stats: [{ label: 'Replying to texts', value: '2/10' }, { label: 'Biryani radar', value: '10/10' }, { label: 'Dad jokes', value: 'MAX' }],
+      missions: { drive: { title: 'The Midnight Chai Run', briefing: 'Reach the dhaba before the chai runs out.' }, boss: { name: 'Monday Morning', briefing: 'It has defeated you 3 snoozes in a row. Not today.', taunts: ['Your alarm? I ate it.', 'Five more minutes, huh?'] } },
+      squad: [{ name: 'Rohan (bhai)', message: 'Player 2 here. You carried this squad, legend.' }, { name: 'Mom', message: 'Eat something proper today beta.' }], loot: { title: 'Legendary Drop', reveal: 'Check the top shelf of your cupboard, behind the shoebox.' }, letter: `Happy birthday, player one. Love, ${from}` },
+    reel: { seriesTitle: `${to} & ${from}: The Series`, occasion: 'anniversary', tagline: 'Two strangers, one auto ride, and a story still streaming.', seasons: [{ title: 'Season 1: The Situationship', desc: 'Two strangers, one shared playlist.' }, { title: 'Season 2: Long Distance', desc: 'Video calls at 2 am, worth every minute.' }], closing: 'To be continued... forever.' },
+    date: { looks: { you: { skin: 's2', hair: 'h1', outfit: 'o4', style: 'short' }, them: { skin: 's3', hair: 'h2', outfit: 'o2', style: 'long' } }, occasion: 'Just because', cafeName: 'Cafe Two Spoons',
+      notes: { pickup: 'You look ridiculously good. Okay, let\'s go.', arcade: 'You still owe me a rematch', stars: 'Same sky, different cities. Not for long.' }, letter: `Date night, ${to}. Same time next week? ${from}` },
+  };
+  const caps = ['Goa, 2023', 'First selfie', 'That wedding', 'Sunday chai', 'Manali trip', 'Birthday cake fail', 'Us, obviously', 'Concert night'];
+  const nPh = 3 + (i % 4);
+  const photos = Array.from({ length: nPh }, (_, k) => ({ path: 'demo:' + (i + k), caption: caps[(i + k) % caps.length], type: 'image/jpeg' }));
+  const moods = ['romantic', 'happy', 'bollywood', 'lofi'];
+  const link = i % 4 === 1 ? 'https://youtu.be/BddP6PYo2gs' : i % 7 === 3 ? 'https://open.spotify.com/track/1dGr1c8CrMLDpV6mPbImSI' : '';
+  const song = { mood: moods[i % 4], link: link || undefined, url: link && status === 'live' ? 'orders/demo/song.mp3' : undefined };
+  const prod = PB_PRODUCTS.find(p => p.id === pid);
+  const approved = status === 'live' || status === 'expired' ? at + (4 + (i % 20)) * H : null;
+  const occ = new Date(now + ((i % 9) - 2) * D);
+  return {
+    id: 'demo-order-' + i, slug: tok(8), product_id: pid, status, to_name: to, from_name: from,
+    occasion_date: occ.toISOString().slice(0, 10), unlock_at: i % 5 === 0 && paid ? new Date(occ.getFullYear(), occ.getMonth(), occ.getDate() + 3).toISOString() : null,
+    data: { words: W[pid], song, photos }, customer_email: from.toLowerCase() + '.' + to.toLowerCase().slice(0, 3) + '@example.com', customer_whatsapp: '+91 98' + String(20000000 + i * 4513217).slice(0, 8),
+    customer_note: i % 6 === 2 ? 'Please make sure it opens exactly at midnight on her birthday!' : i === 6 ? 'Can the letter be in Hinglish? I\'ve written it that way.' : null,
+    admin_notes: status === 'on_hold' ? 'Waiting for a clearer cover photo. Asked on WhatsApp.' : status === 'refunded' ? 'Ordered twice by mistake. Refunded the duplicate in Razorpay.' : null,
+    amount_inr: prod.price_inr, razorpay_order_id: 'order_' + tok(14), razorpay_payment_id: paid ? 'pay_' + tok(14) : null,
+    preview_token: tok(24), admin_token: tok(32), created_at: new Date(at - 7 * 60000).toISOString(), paid_at: paid ? new Date(at).toISOString() : null,
+    approved_at: approved ? new Date(Math.min(approved, now - 60000)).toISOString() : null, expires_at: approved ? new Date(approved + 365 * D).toISOString() : null,
+    n8n_notified_at: paid ? new Date(at + 20000).toISOString() : null,
+  };
+}
+function pbDemoData() {
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const people = [['Riya', 'Kabir'], ['Meera', 'Aarav'], ['Tanvi', 'Ishaan'], ['Arjun', 'Sana'], ['Diya', 'Vihaan'], ['Rohan', 'Neha'], ['Kavya', 'Aditya'], ['Dev', 'Ananya'],
+    ['Pooja', 'Mehul'], ['Kunal', 'Zara'], ['Nikhil', 'Tara'], ['Aditi', 'Rahul'], ['Varun', 'Myra'], ['Ira', 'Kiaan'], ['Siddharth', 'Nisha'], ['Simran', 'Arnav'], ['Yash', 'Prisha'],
+    ['Avni', 'Reyansh'], ['Karan', 'Anika'], ['Kritika', 'Dhruv'], ['Manav', 'Saanvi'], ['Aman', 'Rhea'], ['Mahira', 'Vivaan'], ['Parth', 'Jiya'], ['Naina', 'Laksh']];
+  const plan = [['paid', 3], ['paid', 9], ['paid', 26], ['paid', 39], ['on_hold', 21], ['on_hold', 33], ['draft', 1], ['draft', 30], ['draft', 150],
+    ['live', 52], ['live', 70], ['live', 96], ['live', 125], ['live', 160], ['live', 200], ['live', 245], ['live', 290], ['live', 340], ['live', 400], ['live', 455], ['live', 510],
+    ['live', 575], ['live', 640], ['live', 700], ['refunded', 310]];
+  const prods = ['birthday', 'birthday', 'game', 'anniversary', 'reel', 'birthday', 'sorry', 'proposal', 'date', 'anniversary', 'birthday', 'game', 'reel', 'birthday', 'anniversary',
+    'date', 'sorry', 'birthday', 'game', 'reel', 'birthday', 'anniversary', 'proposal', 'birthday', 'game'];
+  const orders = plan.map(([st, h], i) => pbDemoOrder(i, st, h, prods[i], people[i][0], people[i][1], rnd));
+  const iso = d => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10), t = h => new Date(Date.now() - h * 36e5).toISOString();
+  const campaigns = [
+    { id: 'demo-ad-1', name: 'Birthday Surprise · Reels test', platform: 'instagram', objective: 'Sales', status: 'live', product_id: 'birthday', start_date: iso(-12), end_date: null, budget_inr: 6000, spend_inr: 4180, impressions: 96400, reach: 61200, clicks: 1730, purchases: 14, revenue_inr: 4186, creative_link: 'https://instagram.com/reel/demo1', notes: 'Hook: "POV: your birthday gift is a website". Women 21–30, metros.' },
+    { id: 'demo-ad-2', name: 'Level Up · Gamer boyfriends', platform: 'meta', objective: 'Sales', status: 'live', product_id: 'game', start_date: iso(-7), end_date: null, budget_inr: 5000, spend_inr: 2650, impressions: 48800, reach: 33100, clicks: 1020, purchases: 9, revenue_inr: 4041, creative_link: '', notes: 'Carousel + reel, interest: gaming, couples.' },
+    { id: 'demo-ad-3', name: 'Influencer: @thesoftlifeedit', platform: 'influencer', objective: 'Awareness', status: 'ended', product_id: 'anniversary', start_date: iso(-28), end_date: iso(-21), budget_inr: 3500, spend_inr: 3500, impressions: 41000, reach: 38500, clicks: 860, purchases: 7, revenue_inr: 2093, creative_link: 'https://instagram.com/reel/demo3', notes: 'One reel + 3 stories, link with ?ref=softlife' },
+    { id: 'demo-ad-4', name: 'Couple Scrapbook · Valentine pre-launch', platform: 'instagram', objective: 'Traffic', status: 'planned', product_id: 'anniversary', start_date: iso(20), end_date: iso(64), budget_inr: 8000, spend_inr: 0, impressions: 0, reach: 0, clicks: 0, purchases: 0, revenue_inr: 0, creative_link: '', notes: 'Shoot 3 reels first (see Social posts).' },
+  ].map(c => Object.assign({ created_by: 'owner@demo.storyos', created_at: t(300), updated_at: t(20) }, c));
+  const posts = [
+    ['POV: your birthday gift is a website', 'instagram', 'reel', 'posted', -9, 'birthday', [18400, 1260, 84, 310, 540]],
+    ['Level Up gameplay: he beat the final boss', 'instagram', 'reel', 'posted', -6, 'game', [32700, 2410, 190, 880, 1120]],
+    ['5 gifts for a long-distance partner', 'instagram', 'carousel', 'posted', -4, 'date', [6100, 420, 22, 95, 260]],
+    ['Unboxing a Reel of Us on a phone', 'youtube', 'short', 'posted', -2, 'reel', [9800, 610, 41, 120, 205]],
+    ['Proposal Story: the No button runs away', 'instagram', 'reel', 'scheduled', 1, 'proposal'],
+    ['Customer reaction compilation', 'instagram', 'reel', 'editing', 3, null],
+    ['How a Pebble is made in 48 hours', 'instagram', 'reel', 'editing', 5, null],
+    ['Sorry Note for the guy who forgot dinner', 'instagram', 'reel', 'shooting', 7, 'sorry'],
+    ['Valentine countdown teaser', 'instagram', 'story', 'scripting', 12, 'anniversary'],
+    ['Date Night, Anywhere: arcade scene close-up', 'instagram', 'post', 'scripting', 14, 'date'],
+    ['Rakhi: Level Up for your brother', 'instagram', 'reel', 'idea', null, 'game'],
+    ['WhatsApp status pack for festive gifting', 'whatsapp', 'other', 'idea', null, null],
+  ].map(([title, platform, format, status, d, product_id, m], i) => ({ id: 'demo-post-' + i, title, platform, format, status, publish_date: d == null ? null : iso(d), product_id,
+    hook: i < 3 ? ['Wait for the candles…', 'Player one has entered the chat', 'Miles apart, same date night'][i] : null, caption: status === 'posted' ? title + ' 💛 Made with Pebble by Story & Stone. Link in bio.' : null,
+    post_link: status === 'posted' ? 'https://instagram.com/reel/demo' + i : null, views: m ? m[0] : 0, likes: m ? m[1] : 0, comments: m ? m[2] : 0, shares: m ? m[3] : 0, saves: m ? m[4] : 0,
+    notes: null, created_by: 'meher@demo.storyos', created_at: t(400 - i * 20), updated_at: t(10) }));
+  return { orders, campaigns, posts, products: PB_PRODUCTS.map(p => Object.assign({ active: true }, p)) };
+}
+// Demo Mode: one "new paid order" arrives a little after StoryOS opens, to show the live pop-up and highlight.
+function pbDemoPing() {
+  if (pb.demoPinged) return; pb.demoPinged = true;
+  setTimeout(() => {
+    if (!demoMode) return;
+    let seed = 99; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const o = pbDemoOrder(40, 'paid', 0.01, 'birthday', 'Riya', 'Kabir', rnd);
+    o.id = 'demo-order-new';
+    pb.orders.unshift(o);
+    pbNewOrder(o);
+    pbRender();
+  }, 12000);
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (pbEl('pb-lightbox').classList.contains('show')) pbCloseLightbox();
+  else if (pbEl('pb-confirm').classList.contains('show')) pbConfirmDone(false);
+  else if (pbEl('pb-modal').classList.contains('show')) pbCloseModal();
+  else if (pb.openId) pbCloseDrawer();
+});
 
 // ── SOCIAL INSIGHTS SUB-TABS ──────────────────
 function switchSocialInsights(pane, btn) {
