@@ -126,7 +126,7 @@
       "file": "sops/SOP-Pebble-Content-Engine.pdf",
       "title": "Pebble – Content Engine SOP",
       "category": "SOPs",
-      "description": "How Pebble Reels and carousels are generated from the gift demos, the Monday ideas workflow, scheduling in Meta Business Suite, adding trending audio, daily replies, logging post results in StoryOS, and ASCI disclosure rules.",
+      "description": "How Pebble Reels and carousels are generated from the gift demos, the Monday ideas workflow, importing the content pack into StoryOS with media attached, downloading and scheduling in Meta Business Suite, storage limits, adding trending audio, daily replies, logging post results in StoryOS, and ASCI disclosure rules.",
       "updated": "11 Dec 2026",
       "pages": 2
     }
