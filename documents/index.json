@@ -6,7 +6,8 @@
     "Pricing & Rate Cards",
     "Brand & Templates",
     "Website",
-    "StoryOS"
+    "StoryOS",
+    "Pebble"
   ],
   "documents": [
     {
@@ -85,9 +86,25 @@
       "file": "storyos/StoryOS-Guide.pdf",
       "title": "StoryOS Guide",
       "category": "StoryOS",
-      "description": "What every StoryOS module does, where the data lives (Supabase, read-only sheet copy), the AI assistant and its document search, and how to use Demo Mode to show StoryOS without real data.",
-      "updated": "8 Dec 2026",
-      "pages": 2
+      "description": "What every StoryOS module does (including Pebble Gifts: live orders, approvals, ads and social posts), where the data lives (Supabase, read-only sheet copy), the AI assistant and its document search, and how to use Demo Mode to show StoryOS without real data.",
+      "updated": "11 Dec 2026",
+      "pages": 3
+    },
+    {
+      "file": "sops/SOP-Pebble-Order-Review.pdf",
+      "title": "Pebble – Order Review SOP",
+      "category": "SOPs",
+      "description": "Pebble gift websites, step by step: the Telegram new-order alert, checking the preview, approve or hold, WhatsApp the customer, typo fixes in StoryOS, song and photo fixes, refunds, the 48-hour promise and when to escalate to Saloni.",
+      "updated": "11 Dec 2026",
+      "pages": 4
+    },
+    {
+      "file": "pebble/Pebble-Products-and-Policies.pdf",
+      "title": "Pebble – Products & Policies",
+      "category": "Pebble",
+      "description": "The 7 Pebble gift-website designs with prices and photo limits, the 48-hour delivery and 12-month link promises, fixes, swaps, refunds and privacy, and the short version of every policy page on pebblegifts.in.",
+      "updated": "11 Dec 2026",
+      "pages": 4
     }
   ]
 }
