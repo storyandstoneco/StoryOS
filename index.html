@@ -1120,7 +1120,41 @@
     .pb-post-card .pb-post-plat { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--terra); }
     .pb-post-card .pb-post-stats { font-size: 11px; color: var(--text-mid); margin-top: 4px; }
     .pb-cal .cal-weekdays, .pb-cal .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-    .pb-cal .cal-post-chip { cursor: pointer; }
+    .pb-cal .cal-post-chip { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .pb-cal .cal-post-chip img { width: 14px; height: 18px; object-fit: cover; border-radius: 2px; flex: none; }
+    .pb-cal .cal-cell.drag-over { background: var(--tint); outline: 2px dashed var(--terra); outline-offset: -2px; }
+    /* content calendar: covers, badges, media box (14-pebble-content.sql) */
+    .pb-post-cover { position: relative; margin: -2px 0 8px; border-radius: 8px; overflow: hidden; background: var(--tint); aspect-ratio: 1 / 1; }
+    .pb-post-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pb-fmt-badge { position: absolute; left: 6px; top: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: rgba(40, 22, 10, .72); padding: 2px 7px; border-radius: 99px; }
+    .pb-post-cover .pb-fmt-badge.link { left: auto; right: 6px; }
+    .pb-thumb-sm { width: 30px; height: 38px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 8px; background: var(--tint); }
+    .pb-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 26px; color: var(--text-dim); }
+    #pbp-media { min-width: 0; }
+    .pb-media-stage { position: relative; background: #1d140e; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 360px; }
+    .pb-media-stage img, .pb-media-stage video { max-width: 100%; max-height: 100%; display: block; }
+    .pb-media-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pb-media-play span { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.88); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #72300A; padding-left: 4px; }
+    .pb-media-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,.85); cursor: pointer; font-size: 18px; }
+    .pb-media-nav.prev { left: 8px; } .pb-media-nav.next { right: 8px; }
+    .pb-media-count { position: absolute; bottom: 8px; right: 10px; font-size: 11px; color: #fff; background: rgba(0,0,0,.5); padding: 2px 8px; border-radius: 99px; }
+    .pb-media-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 6px; }
+    .pb-media-item { flex: none; width: 74px; }
+    .pb-media-item .th { width: 74px; height: 92px; border-radius: 6px; overflow: hidden; background: var(--tint); cursor: pointer; border: 2px solid transparent; position: relative; }
+    .pb-media-item .th.on { border-color: var(--terra); }
+    .pb-media-item .th img { width: 100%; height: 100%; object-fit: cover; }
+    .pb-media-item .th .cv { position: absolute; left: 3px; bottom: 3px; font-size: 8.5px; background: var(--terra); color: #fff; padding: 1px 5px; border-radius: 99px; }
+    .pb-media-item .acts { display: flex; justify-content: space-between; margin-top: 3px; line-height: 1.2; }
+    .pb-media-item .acts button { border: none; background: none; cursor: pointer; font-size: 11px; color: var(--text-mid); padding: 2px; }
+    .pb-media-item .acts button:hover { color: var(--terra); }
+    .pb-drop { display: block; border: 1.5px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center; font-size: 12.5px; color: var(--text-mid); cursor: pointer; margin-top: 10px; }
+    .pb-drop.over { border-color: var(--terra); background: var(--tint); }
+    .pb-media-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pb-media-btns .btn-secondary { margin: 0; padding: 7px 14px; font-size: 12.5px; width: auto; flex: none; }
+    .pb-bar { height: 6px; background: var(--tint); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .pb-bar > div { height: 100%; background: var(--terra); width: 0; transition: width .2s; }
+    .pb-size-note { font-size: 11.5px; color: var(--text-dim); }
+    @media (max-width: 560px) { .pb-media-stage { height: 300px; } }
     .pb-cal .cal-post-chip.posted { border-left-color: var(--green); }
     @media (max-width: 768px) {
       .pb-cal .cal-cell { min-height: 64px; padding: 4px; }
@@ -2006,8 +2040,14 @@
                 <button class="view-switch-btn" data-pv="calendar" onclick="pbSetPostView('calendar')">Calendar</button>
                 <button class="view-switch-btn" data-pv="list" onclick="pbSetPostView('list')">List</button>
               </div>
-              <button class="btn-add" onclick="pbOpenPost(null)">+ Add post</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <button class="filter-btn" id="pb-week-btn" onclick="pbToggleWeek()">This week</button>
+                <button class="btn-secondary" style="margin:0;white-space:nowrap" onclick="pbPickPack()" title="Pick the folder digital-stories/content/out/v3">Import content pack</button>
+                <input type="file" id="pb-pack-input" webkitdirectory multiple style="display:none" onchange="pbImportPack(this.files);this.value=''">
+                <button class="btn-add" onclick="pbOpenPost(null)">+ Add post</button>
+              </div>
             </div>
+            <div id="pb-content-note"></div>
             <div id="pb-posts-body"></div>
           </div>
 
@@ -6266,7 +6306,8 @@ const pb = { started: false, loaded: false, loading: false, missing: false, erro
   sub: null, reconnect: false, fresh: new Set(), openId: null, charts: {}, renderT: 0, dashT: 0, demoPinged: false, dragId: null,
   view: (function () { try { return localStorage.getItem('sos_pb_view') || 'overview'; } catch (e) { return 'overview'; } })(),
   f: { status: 'all', product: '', from: '', to: '', q: '', drafts: false }, adStatus: 'all',
-  postView: (function () { try { return localStorage.getItem('sos_pb_postview') || 'board'; } catch (e) { return 'board'; } })(), calOffset: 0 };
+  postView: (function () { try { return localStorage.getItem('sos_pb_postview') || 'board'; } catch (e) { return 'board'; } })(), calOffset: 0,
+  weekOnly: false, contentMissing: false, sig: {}, edit: null, localUrls: {} };
 
 // ── small helpers ──
 function pbEl(id) { return document.getElementById(id); }
@@ -6346,6 +6387,7 @@ async function pbLoad() {
       const [orders, campaigns, posts] = await Promise.all([pbSelectAll('gift_orders', 'created_at'), pbSelectAll('pebble_ad_campaigns', 'created_at'), pbSelectAll('pebble_social_posts', 'created_at')]);
       const prods = await sb.from('products').select('id, name, price_inr, max_photos, min_photos, active').order('price_inr');
       Object.assign(pb, { orders, campaigns, posts, missing: false, loaded: true });
+      await pbCheckContent();
       if (!prods.error && prods.data && prods.data.length) pb.products = prods.data;
       pbSubscribe();
       pbFetchDash();
@@ -6945,47 +6987,52 @@ function pbSetPostView(v) { pb.postView = v; try { localStorage.setItem('sos_pb_
 function pbPostChip(p) { return `${esc(PB_POST_PLATFORMS[p.platform] || p.platform || '')} · ${esc(PB_POST_FORMATS[p.format] || p.format || '')}`; }
 function pbRenderPosts() {
   document.querySelectorAll('#pb-post-switch .view-switch-btn').forEach(b => b.classList.toggle('active', b.dataset.pv === pb.postView));
-  const out = pbEl('pb-posts-body'), posts = pb.posts;
+  const wb = pbEl('pb-week-btn'); if (wb) wb.classList.toggle('active', pb.weekOnly);
+  pbRenderContentNote();
+  const out = pbEl('pb-posts-body'), wk = pbWeekRange();
+  const posts = pb.weekOnly ? pb.posts.filter(p => { const d = String(p.publish_date || '').slice(0, 10); return d && d >= wk[0] && d <= wk[1]; }) : pb.posts;
   if (pb.postView === 'board') {
     out.innerHTML = `<div class="order-kanban pb-board">${PB_POST_STATUS.map(([k, label, color]) => {
       const col = posts.filter(p => p.status === k).sort((a, b) => String(a.publish_date || '9999').localeCompare(String(b.publish_date || '9999')));
       return `<div class="order-kan-col-wrap"><div class="order-kan-col-header" style="background:${color}">${label}<span class="order-kan-col-count">${col.length}</span></div>
         <div class="order-kan-col" id="pb-col-${k}" ondragover="pbDragOver(event,'${k}')" ondragleave="pbDragLeave('${k}')" ondrop="pbDrop(event,'${k}')">
         ${col.map(p => `<div class="order-kan-card pb-post-card" draggable="true" ondragstart="pbDragStart(event,'${esc(p.id)}')" ondragend="this.classList.remove('dragging')" onclick="pbOpenPost('${esc(p.id)}')">
-          <div class="pb-post-plat">${pbPostChip(p)}</div><div class="order-kan-card-name">${esc(p.title || 'Untitled')}</div>
+          ${pbCoverHtml(p)}<div class="pb-post-plat">${pbPostChip(p)}</div><div class="order-kan-card-name">${esc(p.title || 'Untitled')}</div>
           <div class="order-kan-card-meta">${p.publish_date ? esc(pbDate(p.publish_date)) : 'No date yet'}${p.product_id ? ' · ' + esc(pbProductName(p.product_id)) : ''}</div>
           ${k === 'posted' && (p.views || p.likes) ? `<div class="pb-post-stats">${pbInt(p.views)} views · ${pbInt(p.likes)} likes · ${pbInt(p.saves)} saves</div>` : ''}</div>`).join('') || '<div class="order-kan-empty">Drop posts here</div>'}
         </div></div>`;
     }).join('')}</div><div class="pb-form-hint" style="margin-top:8px">Drag a card to move it along, or open it and change the status.</div>`;
   } else if (pb.postView === 'calendar') {
+    if (pb.weekOnly) pb.calOffset = 0;
     const now = new Date(), view = new Date(now.getFullYear(), now.getMonth() + pb.calOffset, 1), y = view.getFullYear(), m = view.getMonth();
     const first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), key = d => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-    const todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    const todayKey = plIso(now);
     let cells = '';
     for (let i = 0; i < first; i++) cells += '<div class="cal-cell other-month"></div>';
     for (let d = 1; d <= dim; d++) {
       const k = key(d), list = posts.filter(p => String(p.publish_date || '').slice(0, 10) === k);
-      cells += `<div class="cal-cell${k === todayKey ? ' today' : ''}" onclick="pbOpenPost(null,'${k}')"><div class="cal-cell-num">${d}</div><div class="cal-cell-posts">
-        ${list.slice(0, 3).map(p => `<div class="cal-post-chip ${p.status === 'posted' ? 'posted' : p.status === 'scheduled' ? 'scheduled' : ''}" title="${esc(p.title || '')}" onclick="event.stopPropagation();pbOpenPost('${esc(p.id)}')">${esc(p.title || 'Untitled')}</div>`).join('')}
+      cells += `<div class="cal-cell${k === todayKey ? ' today' : ''}" onclick="pbOpenPost(null,'${k}')" ondragover="pbCalOver(event,this)" ondragleave="this.classList.remove('drag-over')" ondrop="pbCalDrop(event,this,'${k}')"><div class="cal-cell-num">${d}</div><div class="cal-cell-posts">
+        ${list.slice(0, 3).map(p => { const c = pbCoverPath(p); return `<div class="cal-post-chip ${p.status === 'posted' ? 'posted' : p.status === 'scheduled' ? 'scheduled' : ''}" draggable="true" ondragstart="pbCalDragStart(event,'${esc(p.id)}')" title="${esc((PB_POST_FORMATS[p.format] || '') + ': ' + (p.title || ''))}" onclick="event.stopPropagation();pbOpenPost('${esc(p.id)}')">${c ? `<img alt="" data-pbsig="${esc(c)}">` : ''}<span style="overflow:hidden;text-overflow:ellipsis">${p.format === 'reel' ? '▶ ' : p.format === 'carousel' ? '▦ ' : ''}${esc(p.title || 'Untitled')}</span></div>`; }).join('')}
         ${list.length > 3 ? `<div class="cal-post-more">+${list.length - 3} more</div>` : ''}</div></div>`;
     }
     const und = posts.filter(p => !p.publish_date).length;
-    out.innerHTML = `<div class="cal-grid-wrap pb-cal"><div class="cal-grid-nav"><button class="cal-nav-btn" onclick="pb.calOffset--;pbRenderPosts()">‹</button>
-      <div class="cal-grid-month">${esc(view.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }))}</div><button class="cal-nav-btn" onclick="pb.calOffset++;pbRenderPosts()">›</button></div>
+    out.innerHTML = `<div class="cal-grid-wrap pb-cal"><div class="cal-grid-nav"><button class="cal-nav-btn" onclick="pb.calOffset--;pb.weekOnly=false;pbRenderPosts()">‹</button>
+      <div class="cal-grid-month">${esc(view.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }))}</div><button class="cal-nav-btn" onclick="pb.calOffset++;pb.weekOnly=false;pbRenderPosts()">›</button></div>
       <div class="cal-weekdays">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(w => `<div class="cal-weekday">${w}</div>`).join('')}</div>
       <div class="cal-grid">${cells}</div>
-      <div class="pb-form-hint" style="margin-top:10px">Click a day to plan a post for it.${und ? ' ' + und + ' post' + (und === 1 ? ' has' : 's have') + ' no date yet (see Board or List).' : ''}</div></div>`;
+      <div class="pb-form-hint" style="margin-top:10px">Click a day to plan a post for it. Drag a post to another day to reschedule it.${und && !pb.weekOnly ? ' ' + und + ' post' + (und === 1 ? ' has' : 's have') + ' no date yet (see Board or List).' : ''}</div></div>`;
   } else {
     const list = posts.slice().sort((a, b) => String(b.publish_date || '0').localeCompare(String(a.publish_date || '0')));
-    out.innerHTML = !list.length ? '<div class="empty-state"><div class="empty-icon">🎬</div><div class="empty-title">No posts yet</div><div class="empty-desc">Plan reels and posts for Pebble here, from idea to posted.</div></div>'
+    out.innerHTML = !list.length ? `<div class="empty-state"><div class="empty-icon">🎬</div><div class="empty-title">${pb.weekOnly ? 'Nothing planned this week' : 'No posts yet'}</div><div class="empty-desc">Plan reels and posts for Pebble here, from idea to posted. Import a content pack to fill the calendar.</div></div>`
       : `<div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Date</th><th>Title</th><th>Platform</th><th>Product</th><th>Status</th><th class="num">Views</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Shares</th><th class="num">Saves</th><th>Link</th></tr></thead><tbody>
-        ${list.map(p => { const s = PB_POST_STATUS.find(x => x[0] === p.status) || [p.status, p.status, '#9C8F86']; return `<tr onclick="pbOpenPost('${esc(p.id)}')">
-          <td>${p.publish_date ? esc(pbDate(p.publish_date)) : '<span class="pb-dim">—</span>'}</td><td><b style="font-weight:600">${esc(p.title || 'Untitled')}</b></td><td>${pbPostChip(p)}</td>
+        ${list.map(p => { const s = PB_POST_STATUS.find(x => x[0] === p.status) || [p.status, p.status, '#9C8F86'], c = pbCoverPath(p); return `<tr onclick="pbOpenPost('${esc(p.id)}')">
+          <td>${p.publish_date ? esc(pbDate(p.publish_date)) : '<span class="pb-dim">—</span>'}</td><td>${c ? `<img class="pb-thumb-sm" alt="" data-pbsig="${esc(c)}">` : ''}<b style="font-weight:600">${esc(p.title || 'Untitled')}</b>${pbMedia(p).length ? ` <span class="pb-dim" style="font-size:11px">· ${pbMedia(p).length} file${pbMedia(p).length === 1 ? '' : 's'}</span>` : ''}</td><td>${pbPostChip(p)}</td>
           <td>${p.product_id ? esc(pbProductName(p.product_id)) : '—'}</td><td><span class="badge" style="background:color-mix(in srgb, ${s[2]} 14%, #fff);color:${s[2]}">${esc(s[1])}</span></td>
           <td class="num">${pbInt(p.views)}</td><td class="num">${pbInt(p.likes)}</td><td class="num">${pbInt(p.comments)}</td><td class="num">${pbInt(p.shares)}</td><td class="num">${pbInt(p.saves)}</td>
           <td>${p.post_link ? `<a href="${esc(p.post_link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--terra)">Open ↗</a>` : '—'}</td></tr>`; }).join('')}
         </tbody></table></div>`;
   }
+  pbHydrate(out);
 }
 function pbDragStart(e, id) { pb.dragId = id; e.dataTransfer.effectAllowed = 'move'; const t = e.currentTarget; setTimeout(() => t.classList.add('dragging'), 0); }
 function pbDragOver(e, k) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const c = pbEl('pb-col-' + k); if (c) c.classList.add('drag-over'); }
@@ -7000,9 +7047,86 @@ async function pbDrop(e, k) {
   if (error || !data || !data.length) { p.status = prev; pbRenderPosts(); pbToast('Not moved', error ? pbErrText(error) : 'No access to Pebble Gifts.', null, 'err'); }
   else Object.assign(p, data[0]);
 }
+// calendar: drag a post onto another day to reschedule it
+function pbCalDragStart(e, id) { e.stopPropagation(); pb.dragId = id; e.dataTransfer.effectAllowed = 'move'; }
+function pbCalOver(e, cell) { if (!pb.dragId) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; cell.classList.add('drag-over'); }
+async function pbCalDrop(e, cell, day) {
+  e.preventDefault(); cell.classList.remove('drag-over');
+  const p = pb.dragId && pbFind(pb.posts, pb.dragId); pb.dragId = null;
+  if (!p || String(p.publish_date || '').slice(0, 10) === day) return;
+  const prev = p.publish_date; p.publish_date = day; pbRenderPosts();
+  if (demoMode) { pbToast('Rescheduled', (p.title || 'Post') + ' → ' + pbDate(day)); return; }
+  const { data, error } = await sb.from('pebble_social_posts').update({ publish_date: day }).eq('id', p.id).select();
+  if (error || !data || !data.length) { p.publish_date = prev; pbRenderPosts(); pbToast('Not rescheduled', error ? pbErrText(error) : 'No access to Pebble Gifts.', null, 'err'); }
+  else { Object.assign(p, data[0]); pbToast('Rescheduled', (p.title || 'Post') + ' → ' + pbDate(day)); }
+}
+function pbToggleWeek() { pb.weekOnly = !pb.weekOnly; pbRenderPosts(); }
+function pbWeekRange() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const e = new Date(d); e.setDate(d.getDate() + 6); return [plIso(d), plIso(e)]; }
+
+// ── content media (14-pebble-content.sql): private bucket 'pebble-content', shown through 1-hour signed URLs ──
+const PB_CONTENT_BUCKET = 'pebble-content';
+const PB_CONTENT_MAX = 52428800;   // 50 MB per file (bucket limit = Supabase free-plan upload maximum)
+const PB_CONTENT_TYPES = { mp4: 'video/mp4', mov: 'video/quicktime', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+const PB_RUN_14 = 'Run 14-pebble-content.sql in Supabase to attach media.';
+function pbMedia(p) { return Array.isArray(p && p.media) ? p.media : []; }
+function pbCoverPath(p) { return (p && p.cover_path) || (pbMedia(p).find(m => /^image\//.test(m.type)) || {}).path || ''; }
+function pbMediaType(f) { const ext = String(f.name || '').split('.').pop().toLowerCase(); return PB_CONTENT_TYPES[ext] || (Object.values(PB_CONTENT_TYPES).includes(f.type) ? f.type : ''); }
+function pbSafeName(n) { return String(n || 'file').normalize('NFKD').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(-80) || 'file'; }
+function pbMB(b) { b = num(b); if (!b) return '0 MB'; return b >= 1048576 ? (b / 1048576).toFixed(b >= 104857600 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function pbContentErr(err) { return !!err && (err.code === '42703' || err.code === 'PGRST204' || /bucket not found|(media|cover_path|external_link|pack_item_id).*(does not exist|schema cache)/i.test(err.message || '')); }
+async function pbCheckContent() {
+  if (demoMode || !sb) { pb.contentMissing = false; return; }
+  if (pb.posts.length) { pb.contentMissing = !('media' in pb.posts[0]); return; }
+  try { const { error } = await sb.from('pebble_social_posts').select('media, pack_item_id').limit(1); pb.contentMissing = !!error; } catch (e) { pb.contentMissing = true; }
+}
+function pbRenderContentNote() {
+  const el = pbEl('pb-content-note'); if (!el) return;
+  if (pb.contentMissing) { el.innerHTML = `<div class="pb-note-line">${PB_RUN_14} Everything else here works as before. <span class="code-tag">tools/supabase/14-pebble-content.sql</span></div>`; return; }
+  const all = pb.posts.flatMap(pbMedia), bytes = all.reduce((s, m) => s + num(m.size), 0);
+  el.innerHTML = all.length ? `<div class="pb-size-note" style="margin:-6px 0 12px">Content in storage: <b>${pbMB(bytes)}</b> in ${all.length} file${all.length === 1 ? '' : 's'} · free plan = 1 GB in total, shared with customers' gift photos. Delete the media of old posted posts now and then.</div>` : '';
+}
+// Demo Mode placeholders (inline SVG, no network)
+function pbDemoMediaUrl(path) {
+  const m = /^demo:(cover|slide|video):(\d+)(?::(\d+))?$/.exec(path); if (!m) return '';
+  const i = +m[2], k = +(m[3] || 0), p = pbFind(pb.posts, 'demo-post-' + i) || {};
+  const bg = ['#72300A', '#36597D', '#2F6B4F', '#A0522D', '#6A4A78', '#C98A2E'][(i + k) % 6];
+  const text = m[1] === 'slide' ? (k === 1 ? (p.title || 'Slide') : 'Slide ' + k) : (p.hook || p.title || 'Pebble');
+  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  words.forEach(w => { if ((cur + ' ' + w).trim().length > 15) { if (cur) lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) lines.push(cur);
+  const t = lines.slice(0, 5).map((l, j) => `<text x='40' y='${190 + j * 46}' font-family='Georgia,serif' font-size='38' fill='#fff'>${l.replace(/[&<>']/g, '')}</text>`).join('');
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='${bg}'/><circle cx='330' cy='80' r='120' fill='#fff' opacity='.08'/><rect x='40' y='60' width='70' height='6' fill='#fff' opacity='.7'/>${t}<text x='40' y='455' font-family='Arial' font-size='16' fill='#fff' opacity='.75' letter-spacing='3'>PEBBLE GIFTS</text></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+function pbSigCached(path) {
+  if (!path) return '';
+  if (path.startsWith('demo:')) return pbDemoMediaUrl(path);
+  if (path.startsWith('local:')) return pb.localUrls[path] || '';
+  const c = pb.sig[path]; return c && c.exp > Date.now() ? c.url : '';
+}
+async function pbSignPaths(paths) {
+  const need = [...new Set(paths)].filter(p => p && !pbSigCached(p) && !p.startsWith('demo:') && !p.startsWith('local:'));
+  if (!need.length || demoMode || !sb) return;
+  try {
+    const { data, error } = await sb.storage.from(PB_CONTENT_BUCKET).createSignedUrls(need, 3600);
+    if (!error && data) data.forEach(d => { if (d.signedUrl && !d.error) pb.sig[d.path] = { url: d.signedUrl, exp: Date.now() + 55 * 60e3 }; });
+  } catch (e) {}
+}
+async function pbHydrate(root) {
+  const els = Array.from((root || document).querySelectorAll('[data-pbsig]')); if (!els.length) return;
+  await pbSignPaths(els.map(el => el.dataset.pbsig));
+  els.forEach(el => { const u = pbSigCached(el.dataset.pbsig); if (u && el.getAttribute('src') !== u) el.src = u; });
+}
+function pbCoverHtml(p) {
+  const c = pbCoverPath(p), media = pbMedia(p), fmt = PB_POST_FORMATS[p.format] || '';
+  if (!c && !media.length && !p.external_link) return '';
+  const inner = c ? `<img alt="" loading="lazy" data-pbsig="${esc(c)}">` : `<div class="pb-ph">${media.some(m => /^video\//.test(m.type)) ? '▶' : '🔗'}</div>`;
+  return `<div class="pb-post-cover">${inner}${p.format === 'reel' || p.format === 'carousel' ? `<span class="pb-fmt-badge">${esc(fmt)}${p.format === 'carousel' && media.length ? ' · ' + media.length : ''}</span>` : ''}${p.external_link && !media.length ? '<span class="pb-fmt-badge link">Link</span>' : ''}</div>`;
+}
+
 function pbOpenPost(id, date) {
   const p = id ? pbFind(pb.posts, id) : { platform: 'instagram', format: 'reel', status: date ? 'scripting' : 'idea', publish_date: date || '' };
   if (!p) return;
+  pb.edit = { id: id || null, media: pbMedia(p).map(m => Object.assign({}, m)), cover_path: p.cover_path || null, idx: 0, playing: false, busy: false };
   const sts = {}; PB_POST_STATUS.forEach(([k, l]) => { sts[k] = l; });
   pbModal(id ? 'Edit post' : 'Add post', `<div class="pb-form-grid">
       ${pbInput('pbp-title', 'Title', p.title, { full: true, max: 140, ph: 'e.g. POV: your birthday gift is a website' })}
@@ -7014,6 +7138,9 @@ function pbOpenPost(id, date) {
       ${pbInput('pbp-link', 'Post link', p.post_link, { type: 'url', ph: 'https://instagram.com/reel/…' })}
       ${pbInput('pbp-hook', 'Hook (first 2 seconds)', p.hook, { full: true, max: 200 })}
       ${pbInput('pbp-caption', 'Caption', p.caption, { full: true, area: true, rows: 4 })}
+      <div class="pb-form-sec">Media</div>
+      <div class="full" id="pbp-media"></div>
+      ${pb.contentMissing ? '' : pbInput('pbp-ext', 'Or a link to the files (Google Drive / Dropbox, for files over 50 MB)', p.external_link, { full: true, type: 'url', ph: 'https://drive.google.com/…' })}
       <div class="pb-form-sec">Results (after posting)</div>
       ${pbInput('pbp-views', 'Views', p.views, { type: 'number' })}
       ${pbInput('pbp-likes', 'Likes', p.likes, { type: 'number' })}
@@ -7023,6 +7150,112 @@ function pbOpenPost(id, date) {
       ${pbInput('pbp-notes', 'Notes', p.notes, { full: true, area: true, rows: 2 })}
     </div>`,
     `<button class="btn-secondary" onclick="pbCloseModal()">Cancel</button>${id ? `<button class="btn-danger" onclick="pbDeleteRow('posts','${esc(id)}')">Delete</button>` : ''}<button class="btn-primary" style="flex:1;margin-top:0" onclick="pbSavePost(${id ? `'${esc(id)}'` : 'null'})">Save</button>`);
+  pbRenderMediaBox();
+}
+function pbRenderMediaBox() {
+  const el = pbEl('pbp-media'), E = pb.edit; if (!el || !E) return;
+  const p = E.id ? pbFind(pb.posts, E.id) || {} : {}, ext = p.external_link;
+  const btns = `<div class="pb-media-btns"><button class="btn-secondary" type="button" onclick="pbCopyCaption()">Copy caption</button>${ext ? `<a class="btn-secondary" style="text-decoration:none" href="${esc(ext)}" target="_blank" rel="noopener">Open files link ↗</a>` : ''}</div>`;
+  if (pb.contentMissing) { el.innerHTML = `<div class="pb-note-line" style="margin:0">${PB_RUN_14}</div>${btns}`; return; }
+  if (!E.id) { el.innerHTML = `<div class="pb-form-hint" style="margin:0">Save the post first, then open it again to add the reel or slides.</div>${btns}`; return; }
+  const M = E.media; if (E.idx >= M.length) E.idx = Math.max(0, M.length - 1);
+  let stage = '';
+  if (M.length) {
+    const cur = M[E.idx], isV = /^video\//.test(cur.type);
+    const view = isV ? (E.playing ? `<video controls autoplay playsinline data-pbsig="${esc(cur.path)}"${E.cover_path ? ` poster="${esc(pbSigCached(E.cover_path))}"` : ''}></video>`
+        : `${E.cover_path ? `<img alt="" data-pbsig="${esc(E.cover_path)}">` : '<div class="pb-ph" style="color:#fff">🎬</div>'}<div class="pb-media-play" onclick="pbPlayMedia()"><span>▶</span></div>`)
+      : `<img alt="" data-pbsig="${esc(cur.path)}">`;
+    stage = `<div class="pb-media-stage">${view}${M.length > 1 ? `<button type="button" class="pb-media-nav prev" onclick="pbMediaGo(-1)">‹</button><button type="button" class="pb-media-nav next" onclick="pbMediaGo(1)">›</button>` : ''}<div class="pb-media-count">${E.idx + 1} / ${M.length}</div></div>
+      <div class="pb-media-strip">${M.map((m, i) => { const isImg = /^image\//.test(m.type); return `<div class="pb-media-item"><div class="th${i === E.idx ? ' on' : ''}" onclick="pbMediaGo(0,${i})" title="${esc(m.name || '')} · ${pbMB(m.size)}">${isImg ? `<img alt="" data-pbsig="${esc(m.path)}">` : E.cover_path ? `<img alt="" data-pbsig="${esc(E.cover_path)}"><div class="pb-media-play" style="pointer-events:none"><span style="width:26px;height:26px;font-size:11px">▶</span></div>` : `<div class="pb-ph">▶</div>`}${m.path === E.cover_path ? '<span class="cv">Cover</span>' : ''}</div>
+        <div class="acts"><button type="button" title="Download" onclick="pbDownloadMedia(${i})">⬇</button>${isImg && m.path !== E.cover_path ? `<button type="button" title="Use as cover" onclick="pbSetCover(${i})">★</button>` : ''}<button type="button" title="Delete file" onclick="pbDeleteMedia(${i})">✕</button></div></div>`; }).join('')}</div>`;
+  }
+  el.innerHTML = `${stage}<label class="pb-drop" id="pbp-drop" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');pbAddFiles(event.dataTransfer.files)">
+      <input type="file" multiple accept="video/mp4,video/quicktime,image/png,image/jpeg,image/webp" style="display:none" onchange="pbAddFiles(this.files);this.value=''">
+      <b>Drop files here</b> or click to choose · reel (mp4 / mov) or slides (png / jpg / webp) · max 50 MB each</label>
+    <div id="pbp-up"></div>${btns}`;
+  pbHydrate(el);
+}
+function pbMediaGo(step, to) { const E = pb.edit; if (!E || !E.media.length) return; E.idx = to != null ? to : (E.idx + step + E.media.length) % E.media.length; E.playing = false; pbRenderMediaBox(); }
+function pbPlayMedia() {
+  const E = pb.edit, cur = E && E.media[E.idx]; if (!cur) return;
+  if (cur.path.startsWith('demo:')) { pbToast('Demo Mode', 'Sample reels have no real video. Upload one to try playback.'); return; }
+  E.playing = true; pbRenderMediaBox();
+}
+function pbCopyCaption() {
+  const t = [pbVal('pbp-caption')].filter(Boolean).join('\n');
+  if (!t) { pbModalMsg('There is no caption to copy yet.', true); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => pbModalMsg('Caption copied. Paste it in Meta Business Suite.'), () => pbModalMsg('Couldn\'t copy. Select the caption and copy it by hand.', true));
+}
+async function pbDownloadMedia(i) {
+  const m = pb.edit && pb.edit.media[i]; if (!m) return;
+  let url = pbSigCached(m.path);
+  if (!m.path.startsWith('demo:') && !m.path.startsWith('local:')) {
+    const { data, error } = await sb.storage.from(PB_CONTENT_BUCKET).createSignedUrl(m.path, 3600, { download: m.name || m.path.split('/').pop() });
+    if (error || !data) { pbModalMsg('Couldn\'t download: ' + pbErrText(error), true); return; }
+    url = data.signedUrl;
+  }
+  if (!url) return;
+  const a = document.createElement('a'); a.href = url; a.download = m.name || 'pebble-file'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+}
+async function pbPersistMedia() {
+  const E = pb.edit, p = E && pbFind(pb.posts, E.id); if (!p) return false;
+  const row = { media: E.media, cover_path: E.cover_path };
+  if (demoMode) { Object.assign(p, row); pbRenderPosts(); return true; }
+  const { data, error } = await sb.from('pebble_social_posts').update(row).eq('id', p.id).select();
+  if (error || !data || !data.length) { if (pbContentErr(error)) pb.contentMissing = true; pbModalMsg('Files not saved to the post: ' + (error ? pbErrText(error) : 'no access to Pebble Gifts.'), true); return false; }
+  Object.assign(p, data[0]); pbRenderPosts(); return true;
+}
+async function pbSetCover(i) { const E = pb.edit; E.cover_path = E.media[i].path; pbRenderMediaBox(); await pbPersistMedia(); }
+async function pbDeleteMedia(i) {
+  const E = pb.edit, m = E && E.media[i]; if (!m) return;
+  const ok = await pbConfirm('Delete this file?', `<b>${esc(m.name || m.path)}</b> (${pbMB(m.size)}) is removed from storage for everyone. The post stays.`, 'Delete', true);
+  if (!ok) return;
+  if (!demoMode && !m.path.startsWith('demo:')) {
+    const { error } = await sb.storage.from(PB_CONTENT_BUCKET).remove([m.path]);
+    if (error) { pbModalMsg('Not deleted: ' + pbErrText(error), true); return; }
+  }
+  E.media.splice(i, 1);
+  if (E.cover_path === m.path) E.cover_path = (E.media.find(x => /^image\//.test(x.type)) || {}).path || null;
+  E.playing = false; pbRenderMediaBox(); await pbPersistMedia();
+}
+// Upload with progress (XHR, because supabase-js has no upload progress). x-upsert replaces a file at the same path.
+async function pbUploadFile(path, file, type, onProg) {
+  if (demoMode) { const k = 'local:' + path; pb.localUrls[k] = URL.createObjectURL(file); onProg(1); return k; }
+  const { data } = await sb.auth.getSession(), tok = data && data.session && data.session.access_token;
+  if (!tok) throw new Error('Sign in with Google first.');
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', SB_URL + '/storage/v1/object/' + PB_CONTENT_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'));
+    x.setRequestHeader('Authorization', 'Bearer ' + tok); x.setRequestHeader('apikey', SB_KEY);
+    x.setRequestHeader('x-upsert', 'true'); x.setRequestHeader('Content-Type', type); x.setRequestHeader('cache-control', 'max-age=3600');
+    x.upload.onprogress = e => { if (e.lengthComputable) onProg(e.loaded / e.total); };
+    x.onload = () => { if (x.status >= 200 && x.status < 300) { onProg(1); res(path); } else { let msg = x.statusText; try { const j = JSON.parse(x.responseText); msg = j.message || j.error || msg; } catch (e) {} rej(new Error(msg || ('HTTP ' + x.status))); } };
+    x.onerror = () => rej(new Error('Network error while uploading.'));
+    x.send(file);
+  });
+}
+async function pbAddFiles(list) {
+  const E = pb.edit; if (!E || !E.id || E.busy) return;
+  const files = Array.from(list || []), up = pbEl('pbp-up'); if (!files.length) return;
+  E.busy = true; let done = 0, errs = [];
+  for (const f of files) {
+    const type = pbMediaType(f);
+    if (!type) { errs.push(f.name + ': only mp4, mov, png, jpg or webp'); continue; }
+    if (f.size > PB_CONTENT_MAX) { errs.push(f.name + ' is ' + pbMB(f.size) + ' (max 50 MB): paste a Drive / Dropbox link instead'); continue; }
+    const path = 'posts/' + E.id + '/' + Date.now().toString(36) + '-' + pbSafeName(f.name);
+    const show = r => { if (up) up.innerHTML = `<div class="pb-form-hint">Uploading ${esc(f.name)} (${done + 1} of ${files.length}) · ${Math.round(r * 100)}%</div><div class="pb-bar"><div style="width:${Math.round(r * 100)}%"></div></div>`; };
+    try {
+      show(0);
+      const stored = await pbUploadFile(path, f, type, show);
+      E.media.push({ path: stored, type, name: f.name, size: f.size });
+      if (!E.cover_path && /^image\//.test(type)) E.cover_path = stored;
+      done++;
+    } catch (e) { errs.push(f.name + ': ' + pbErrText(e)); if (/bucket not found/i.test(e.message || '')) { errs.push(PB_RUN_14); break; } }
+  }
+  E.busy = false;
+  if (done) { E.idx = E.media.length - 1; E.playing = false; await pbPersistMedia(); }
+  pbRenderMediaBox();
+  if (errs.length) pbModalMsg(errs.join(' · '), true); else if (done) pbModalMsg(done + ' file' + (done === 1 ? '' : 's') + ' added.');
 }
 async function pbSavePost(id) {
   const title = pbVal('pbp-title');
@@ -7031,7 +7264,99 @@ async function pbSavePost(id) {
   const row = { title, platform: pbVal('pbp-platform'), format: pbVal('pbp-format'), status: pbVal('pbp-status'), publish_date: pbVal('pbp-date') || null, product_id: pbVal('pbp-product') || null,
     post_link: pbVal('pbp-link') || null, hook: pbVal('pbp-hook') || null, caption: pbVal('pbp-caption') || null, views: n('pbp-views'), likes: n('pbp-likes'), comments: n('pbp-comments'),
     shares: n('pbp-shares'), saves: n('pbp-saves'), notes: pbVal('pbp-notes') || null };
-  if (await pbSaveRow('posts', id, row)) { pbCloseModal(); pbToast(id ? 'Post updated' : 'Post added', title); }
+  if (!pb.contentMissing) {
+    row.external_link = pbVal('pbp-ext') || null;
+    if (row.external_link && !/^https?:\/\//i.test(row.external_link)) { pbModalMsg('The files link must start with https://', true); return; }
+    if (id && pb.edit && pb.edit.id === id) { row.media = pb.edit.media; row.cover_path = pb.edit.cover_path; }
+  }
+  if (await pbSaveRow('posts', id, row)) { pbCloseModal(); pbToast(id ? 'Post updated' : 'Post added', id ? title : title + ' · open it to attach the reel or slides'); }
+}
+
+// ── Import content pack: the folder made by `node content/make.mjs v3` (digital-stories/content/out/v3) ──
+// manifest.json: { pack, generated, items: [ { id, title, format: 'reel'|'carousel', platform, product_id|null, hook, caption,
+//   suggested_date: 'YYYY-MM-DD', files: [paths relative to the folder], cover: relative path, notes } ]}
+// Files go to pebble-content/<pack>/<id>/<file name>; a file already there with the same size is skipped.
+// Rows are matched on pack_item_id = '<pack>:<id>': new items become 'scheduled' (date set) or 'idea'; re-importing
+// refreshes the files and texts of an existing post but keeps its status, date and results.
+function pbPickPack() {
+  if (pb.contentMissing && !demoMode) { pbToast('Media isn\'t switched on yet', PB_RUN_14, null, 'err'); return; }
+  pbEl('pb-pack-input').click();
+}
+async function pbImportPack(list) {
+  const files = Array.from(list || []), rel = f => f.webkitRelativePath || f.name;
+  const man = files.filter(f => /(^|\/)manifest\.json$/.test(rel(f))).sort((a, b) => rel(a).length - rel(b).length)[0];
+  if (!man) { pbToast('No manifest.json in that folder', 'Pick the folder digital-stories/content/out/v3 (made by node content/make.mjs v3).', null, 'err'); return; }
+  const root = rel(man).slice(0, -'manifest.json'.length), byRel = {};
+  files.forEach(f => { const r = rel(f); if (r.startsWith(root)) byRel[r.slice(root.length)] = f; });
+  let M; try { M = JSON.parse(await man.text()); } catch (e) { pbToast('manifest.json can\'t be read', pbErrText(e), null, 'err'); return; }
+  const pack = String((M && M.pack) || ''), items = Array.isArray(M && M.items) ? M.items : null;
+  if (!/^[A-Za-z0-9._-]{1,60}$/.test(pack) || !items) { pbToast('Not a content pack', 'manifest.json needs "pack" and "items".', null, 'err'); return; }
+  pbModal('Import content pack', `<div class="pb-form-hint" style="margin:0 0 4px">Pack <b>${esc(pack)}</b>${M.generated ? ' · made ' + esc(String(M.generated).slice(0, 16)) : ''} · ${items.length} item${items.length === 1 ? '' : 's'}</div>
+      <div id="pbi-text" style="font-size:13px">Starting…</div><div class="pb-bar"><div id="pbi-bar"></div></div><div id="pbi-log" class="pb-form-hint" style="margin-top:10px"></div>`,
+    `<button class="btn-secondary" style="flex:1" onclick="pbCloseModal()">Close (import keeps running)</button>`);
+  const norm = r => String(r || '').replace(/\\/g, '/').replace(/^\.\//, '');
+  const wanted = items.flatMap(it => [...(it.files || []), it.cover].filter(Boolean).map(norm)).filter(r => byRel[r]);
+  const totalBytes = wanted.reduce((s, r) => s + byRel[r].size, 0) || 1;
+  let sent = 0, created = 0, updated = 0, uploaded = 0, upBytes = 0, skipped = 0; const errs = [];
+  const T = t => { const e = pbEl('pbi-text'); if (e) e.innerHTML = t; }, B = r => { const e = pbEl('pbi-bar'); if (e) e.style.width = Math.min(100, r * 100).toFixed(1) + '%'; };
+  const prodIds = new Set(pbProducts().map(p => p.id));
+  for (let n = 0; n < items.length; n++) {
+    const it = items[n] || {}, id = String(it.id || '');
+    if (!/^[A-Za-z0-9._-]{1,80}$/.test(id)) { errs.push('Item ' + (n + 1) + ': bad id'); continue; }
+    const folder = pack + '/' + id, have = {};
+    if (!demoMode) {
+      const { data, error } = await sb.storage.from(PB_CONTENT_BUCKET).list(folder, { limit: 1000 });
+      if (error) { errs.push(id + ': ' + (/bucket not found/i.test(error.message || '') ? PB_RUN_14 : pbErrText(error))); if (/bucket not found/i.test(error.message || '')) break; continue; }
+      (data || []).forEach(o => { have[o.name] = num(o.metadata && o.metadata.size); });
+    }
+    const media = [], used = {}; let cover = null, failed = false;
+    const rels = [...new Set([...(it.files || []).map(norm), norm(it.cover)].filter(Boolean))];
+    for (const r of rels) {
+      const f = byRel[r];
+      if (!f) { errs.push(id + ': file not in folder: ' + r); continue; }
+      const type = pbMediaType(f);
+      if (!type) { errs.push(id + ': unsupported file ' + r); continue; }
+      if (f.size > PB_CONTENT_MAX) { errs.push(id + ': ' + r + ' is over 50 MB'); sent += f.size; continue; }
+      let name = pbSafeName(r.split('/').pop()); if (used[name]) name = Object.keys(used).length + '-' + name; used[name] = 1;
+      let path = folder + '/' + name;
+      if (have[name] === f.size) { skipped++; sent += f.size; B(sent / totalBytes); }
+      else {
+        try {
+          const base = sent;
+          path = await pbUploadFile(path, f, type, r2 => { B((base + r2 * f.size) / totalBytes); T(`Item ${n + 1} of ${items.length}: <b>${esc(it.title || id)}</b> · uploading ${esc(name)} ${Math.round(r2 * 100)}%`); });
+          uploaded++; upBytes += f.size; sent += f.size;
+        } catch (e) { errs.push(id + ': ' + name + ': ' + pbErrText(e)); failed = true; sent += f.size; continue; }
+      }
+      if (demoMode && !path.startsWith('local:')) path = 'local:' + path;
+      const entry = { path, type, name: r.split('/').pop(), size: f.size };
+      if (r === norm(it.cover)) cover = path;
+      if ((it.files || []).map(norm).includes(r)) media.push(entry);
+    }
+    T(`Item ${n + 1} of ${items.length}: <b>${esc(it.title || id)}</b> · saving the post`);
+    const pid = pack + ':' + id, date = /^\d{4}-\d{2}-\d{2}$/.test(it.suggested_date || '') ? it.suggested_date : null;
+    const content = { title: String(it.title || id).slice(0, 140), hook: it.hook || null, caption: it.caption || null,
+      format: PB_POST_FORMATS[it.format] ? it.format : 'other', platform: PB_POST_PLATFORMS[it.platform] ? it.platform : 'instagram',
+      product_id: it.product_id && prodIds.has(it.product_id) ? it.product_id : null, media, cover_path: cover || (media.find(m => /^image\//.test(m.type)) || {}).path || null, notes: it.notes || null };
+    const ex = pb.posts.find(p => p.pack_item_id === pid);
+    if (failed && !media.length && !ex) continue;
+    if (demoMode) {
+      if (ex) { Object.assign(ex, content); updated++; }
+      else { pb.posts.unshift(Object.assign({ id: 'demo-pack-' + Date.now() + '-' + n, pack_item_id: pid, status: date ? 'scheduled' : 'idea', publish_date: date, views: 0, likes: 0, comments: 0, shares: 0, saves: 0, created_at: new Date().toISOString() }, content)); created++; }
+      continue;
+    }
+    const q = ex ? sb.from('pebble_social_posts').update(content).eq('id', ex.id)
+      : sb.from('pebble_social_posts').upsert(Object.assign({ pack_item_id: pid, status: date ? 'scheduled' : 'idea', publish_date: date }, content), { onConflict: 'pack_item_id' });
+    const { data, error } = await q.select();
+    if (error || !data || !data.length) { errs.push(id + ': post not saved: ' + (error ? pbErrText(error) : 'no access to Pebble Gifts')); continue; }
+    const i = pb.posts.findIndex(x => String(x.id) === String(data[0].id));
+    if (i >= 0) pb.posts[i] = data[0]; else pb.posts.unshift(data[0]);
+    if (ex) updated++; else created++;
+  }
+  B(1);
+  T(`<b>Done.</b> ${created} new post${created === 1 ? '' : 's'}, ${updated} updated · ${uploaded} file${uploaded === 1 ? '' : 's'} uploaded (${pbMB(upBytes)}), ${skipped} already there.`);
+  const log = pbEl('pbi-log'); if (log) log.innerHTML = errs.length ? '<b style="color:var(--red)">Problems:</b><br>' + errs.map(esc).join('<br>') : 'Next: open each post, check it, download the files and schedule them in Meta Business Suite. Then set the status to Posted and add the views.';
+  pbRender();
+  pbToast('Content pack imported', created + ' new, ' + updated + ' updated' + (errs.length ? ' · ' + errs.length + ' problem' + (errs.length === 1 ? '' : 's') : ''), null, errs.length ? 'err' : undefined);
 }
 
 // ── Demo Mode sample data (never touches the network) ──
@@ -7111,11 +7436,19 @@ function pbDemoData() {
     ['Date Night, Anywhere: arcade scene close-up', 'instagram', 'post', 'scripting', 14, 'date'],
     ['Rakhi: Level Up for your brother', 'instagram', 'reel', 'idea', null, 'game'],
     ['WhatsApp status pack for festive gifting', 'whatsapp', 'other', 'idea', null, null],
-  ].map(([title, platform, format, status, d, product_id, m], i) => ({ id: 'demo-post-' + i, title, platform, format, status, publish_date: d == null ? null : iso(d), product_id,
+  ].map(([title, platform, format, status, d, product_id, m], i) => Object.assign({ id: 'demo-post-' + i, title, platform, format, status, publish_date: d == null ? null : iso(d), product_id,
     hook: i < 3 ? ['Wait for the candles…', 'Player one has entered the chat', 'Miles apart, same date night'][i] : null, caption: status === 'posted' ? title + ' 💛 Made with Pebble by Story & Stone. Link in bio.' : null,
     post_link: status === 'posted' ? 'https://instagram.com/reel/demo' + i : null, views: m ? m[0] : 0, likes: m ? m[1] : 0, comments: m ? m[2] : 0, shares: m ? m[3] : 0, saves: m ? m[4] : 0,
-    notes: null, created_by: 'meher@demo.storyos', created_at: t(400 - i * 20), updated_at: t(10) }));
+    notes: null, created_by: 'meher@demo.storyos', created_at: t(400 - i * 20), updated_at: t(10) }, pbDemoContent(i, format, title)));
   return { orders, campaigns, posts, products: PB_PRODUCTS.map(p => Object.assign({ active: true }, p)) };
+}
+// Demo Mode content media: placeholder covers / slides (inline SVG via pbDemoMediaUrl), no network.
+function pbDemoContent(i, format, title) {
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+  if (format === 'carousel') return { media: [1, 2, 3, 4, 5].map(k => ({ path: 'demo:slide:' + i + ':' + k, type: 'image/png', name: String(k).padStart(2, '0') + '.png', size: 820000 + k * 41000 })), cover_path: 'demo:slide:' + i + ':1', pack_item_id: 'pebble-v3:' + slug };
+  if (format === 'reel' && i < 7) return { media: [{ path: 'demo:video:' + i, type: 'video/mp4', name: slug + '.mp4', size: 6900000 + i * 520000 }], cover_path: 'demo:cover:' + i, pack_item_id: i < 5 ? 'pebble-v3:' + slug : null };
+  if (i === 7) return { media: [], cover_path: null, external_link: 'https://drive.google.com/drive/folders/demo' };
+  return { media: [], cover_path: null };
 }
 // Demo Mode: one "new paid order" arrives a little after StoryOS opens, to show the live pop-up and highlight.
 function pbDemoPing() {
