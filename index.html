@@ -1129,6 +1129,96 @@
       .pb-drawer-head { padding: 14px 16px; }
       .pb-drawer-body { padding: 16px 16px 40px; }
     }
+    /* ── Pebble: Launch roadmap (30-day checklist) ── */
+    .pl-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 22px; align-items: center; }
+    .pl-ring { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+    .pl-ring svg { width: 104px; height: 104px; transform: rotate(-90deg); display: block; }
+    .pl-ring-n { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .pl-ring-n b { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .pl-ring-n span { font-size: 10.5px; color: var(--text-mid); margin-top: 3px; }
+    .pl-head-main { min-width: 0; }
+    .pl-today { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; color: var(--terra); line-height: 1.25; }
+    .pl-today-sub { font-size: 12.5px; color: var(--text-mid); margin-top: 4px; line-height: 1.5; }
+    .pl-head-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px; }
+    .pl-head-row .task-select { padding: 7px 10px; }
+    .pl-filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .pl-chiprow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pl-chiprow .filter-bar { margin-bottom: 0; }
+    .pl-chiprow-lab { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); min-width: 64px; }
+    .pl-week { margin-bottom: 26px; }
+    .pl-week-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pl-week-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+    .pl-week-title small { display: block; font-family: 'Jost', sans-serif; font-size: 11.5px; font-weight: 400; color: var(--text-mid); margin-top: 2px; }
+    .pl-week-n { font-size: 12px; color: var(--text-mid); white-space: nowrap; }
+    .pl-bar { height: 6px; border-radius: 99px; background: var(--tint-2); overflow: hidden; margin-bottom: 12px; }
+    .pl-bar i { display: block; height: 100%; border-radius: 99px; background: var(--terra); transition: width .3s ease; }
+    .pl-bar.done i { background: var(--green); }
+    .pl-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; }
+    .pl-day { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px 8px; min-width: 0; }
+    .pl-day.today { border-color: var(--terra); box-shadow: 0 0 0 2px color-mix(in srgb, var(--terra) 18%, transparent); }
+    .pl-day.overdue { border-color: color-mix(in srgb, var(--red) 35%, var(--border)); background: color-mix(in srgb, var(--red-bg) 45%, #fff); }
+    .pl-day.alldone { background: #FBF9F7; }
+    .pl-day-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .pl-day-title { font-weight: 600; font-size: 13.5px; color: var(--text); }
+    .pl-day-title span { font-weight: 400; color: var(--text-mid); }
+    .pl-day-flag { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .pl-day-flag.today { background: var(--terra); color: #fff; }
+    .pl-day-flag.overdue { background: var(--red-bg); color: var(--red); }
+    .pl-day-flag.done { background: var(--green-bg); color: var(--green); }
+    .pl-day-add { margin-left: auto; border: none; background: none; color: var(--text-dim); font-size: 12px; cursor: pointer; padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+    .pl-day-add:hover { color: var(--terra); background: var(--tint); }
+    .pl-task { border-top: 1px solid var(--border); padding: 8px 0; }
+    .pl-task:first-of-type { border-top: none; }
+    .pl-task-row { display: flex; align-items: flex-start; gap: 10px; }
+    .pl-check { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--terra); cursor: pointer; }
+    .pl-task-main { flex: 1; min-width: 0; }
+    .pl-task-title { font-size: 13.5px; line-height: 1.45; color: var(--text); cursor: pointer; overflow-wrap: anywhere; background: none; border: none; padding: 0; text-align: left; font-family: inherit; width: 100%; }
+    .pl-task.done .pl-task-title { color: var(--text-dim); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-dim) 60%, transparent); }
+    .pl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; align-items: center; }
+    .pl-owner, .pl-cat { font-size: 10.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; line-height: 17px; }
+    .pl-owner { background: var(--tint-2); color: var(--terra); }
+    .pl-owner.o-claude { background: #E6EDF4; color: #36597D; }
+    .pl-owner.o-both { background: var(--amber-bg); color: var(--amber); }
+    .pl-owner.o-team { background: var(--green-bg); color: var(--green); }
+    .pl-cat { background: #F3F0ED; color: var(--text-mid); font-weight: 500; }
+    .pl-has-note { font-size: 10.5px; color: var(--text-dim); }
+    .pl-more { display: none; margin-top: 8px; padding: 10px 12px; border-radius: var(--r-sm); background: #FBF9F7; border: 1px solid var(--border); font-size: 12.5px; color: var(--text-mid); line-height: 1.55; }
+    .pl-task.open .pl-more { display: block; }
+    .pl-more p { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pl-more .pl-note { color: var(--text); }
+    .pl-more-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-dim); margin-top: 4px; }
+    .pl-allhidden { font-size: 12px; color: var(--text-dim); padding: 6px 0 4px; }
+    .pl-empty-week { font-size: 12.5px; color: var(--text-dim); padding: 4px 0 8px; }
+    @media (max-width: 560px) {
+      .pl-head { grid-template-columns: 1fr; justify-items: start; }
+      .pl-head .pl-ring { justify-self: center; }
+      .pl-chiprow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .pl-chiprow::-webkit-scrollbar { display: none; }
+      .pl-chiprow .filter-bar { flex-wrap: nowrap; }
+      .pl-chiprow .filter-btn { flex-shrink: 0; }
+      .pl-chiprow-lab { min-width: 0; flex-shrink: 0; }
+      .pl-check { width: 20px; height: 20px; }
+    }
+    /* ── Pebble: 6-month forecast ── */
+    .pf-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pf-meta { font-size: 12px; color: var(--text-mid); }
+    .pf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-bottom: 18px; }
+    .pf-stat { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--terra); border-radius: var(--r); padding: 16px 18px; min-width: 0; }
+    .pf-stat:nth-child(2) { border-left-color: var(--amber); } .pf-stat:nth-child(3) { border-left-color: #36597D; } .pf-stat:nth-child(4) { border-left-color: var(--green); }
+    .pf-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .pf-split div { min-width: 0; }
+    .pf-split span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+    .pf-split b { font-size: 14px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+    .pf-neg { color: var(--red) !important; }
+    .pf-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 8px; margin-top: 12px; }
+    .pf-ev { font-size: 11.5px; color: var(--text-mid); background: #FBF9F7; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; line-height: 1.45; }
+    .pf-ev b { color: var(--terra); font-weight: 600; display: block; font-size: 11px; letter-spacing: .04em; }
+    .pf-table th.grp { text-align: center; border-bottom: 1px solid var(--border); }
+    .pf-table td.mkt-start, .pf-table th.mkt-start { border-left: 1px solid var(--border); }
+    .pf-table td { white-space: nowrap; }
+    .pf-table td.wrap { white-space: normal; min-width: 160px; }
+    .pf-caveats { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .pf-src a { color: var(--terra); overflow-wrap: anywhere; }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
@@ -1852,9 +1942,11 @@
         <div class="tab-pane" id="tab-pebble">
           <div class="sub-tabs pb-tabs" id="pb-tabs">
             <button class="sub-tab active" data-v="overview" onclick="pbSetView('overview')">Overview</button>
+            <button class="sub-tab" data-v="launch" onclick="pbSetView('launch')">Launch<span class="pb-tab-n" id="pl-tab-n" style="display:none"></span></button>
             <button class="sub-tab" data-v="orders" onclick="pbSetView('orders')">Orders<span class="pb-tab-n" id="pb-tab-n" style="display:none"></span></button>
             <button class="sub-tab" data-v="ads" onclick="pbSetView('ads')">Ad campaigns</button>
             <button class="sub-tab" data-v="posts" onclick="pbSetView('posts')">Social posts</button>
+            <button class="sub-tab" data-v="forecast" onclick="pbSetView('forecast')">Forecast</button>
           </div>
           <div id="pb-state"></div>
 
@@ -1917,6 +2009,36 @@
               <button class="btn-add" onclick="pbOpenPost(null)">+ Add post</button>
             </div>
             <div id="pb-posts-body"></div>
+          </div>
+
+          <div class="pb-view" id="pb-v-launch" style="display:none">
+            <div id="pl-state"></div>
+            <div id="pl-body">
+              <div class="card">
+                <div class="pl-head">
+                  <div class="pl-ring" id="pl-ring"></div>
+                  <div class="pl-head-main">
+                    <div class="pl-today" id="pl-today"></div>
+                    <div class="pl-today-sub" id="pl-today-sub"></div>
+                    <div class="pl-head-row">
+                      <label class="pb-inl">Plan starts <input type="date" class="task-select" id="pl-start" onchange="plSetStart(this.value)"></label>
+                      <label class="pb-inl"><input type="checkbox" id="pl-showdone" checked onchange="pl.showDone=this.checked;plSavePrefs();plRender()"> Show done</label>
+                      <button class="btn-add" onclick="plOpenTask(null)">+ Add task</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pl-filters">
+                <div class="pl-chiprow"><span class="pl-chiprow-lab">Owner</span><div class="filter-bar" id="pl-owner-chips"></div></div>
+                <div class="pl-chiprow"><span class="pl-chiprow-lab">Category</span><div class="filter-bar" id="pl-cat-chips"></div></div>
+                <div class="pf-meta">Numbers on the chips are tasks still open.</div>
+              </div>
+              <div id="pl-weeks"></div>
+            </div>
+          </div>
+
+          <div class="pb-view" id="pb-v-forecast" style="display:none">
+            <div id="pf-body"></div>
           </div>
         </div>
 
@@ -6058,6 +6180,86 @@ const PB_POST_STATUS = [['idea', 'Idea', '#9C8F86'], ['scripting', 'Scripting', 
   ['editing', 'Editing', '#36597D'], ['scheduled', 'Scheduled', '#72300A'], ['posted', 'Posted', '#2F6B4F']];
 const PB_ORDER_COLS = ['to_name', 'from_name', 'unlock_at', 'data', 'status', 'customer_note', 'admin_notes'];   // the only columns StoryOS may change
 
+// ── Launch roadmap (tab "Launch"): the 30-day go-live plan ──
+// Lives in Supabase: pebble_launch_tasks (one row per task, ticked by the team, realtime) and pebble_settings
+// (key 'launch_start' = Day 1), both created by tools/supabase/10-pebble-launch.sql, which seeds exactly this list.
+// docs/storyos/pebble-docs.js reads the block between the launch-seed markers to build "Pebble – 30-Day Launch Plan"
+// in Documents, so keep it plain data: [day, owner, category, title, details]. Editing it here changes Demo Mode and the
+// document only; the live plan is edited in StoryOS (or re-seeded with the SQL file, which never duplicates a task).
+// <launch-seed>
+const PB_LAUNCH_START = '2026-12-14';   // default Day 1 (Mon 14 Dec 2026) until pebble_settings says otherwise
+const PB_LAUNCH_WEEKS = [
+  { n: 1, title: 'Week 1 · Setup & go-live', from: 1, to: 7 },
+  { n: 2, title: 'Week 2 · Organic only', from: 8, to: 14 },
+  { n: 3, title: 'Week 3 · Ads + influencers + New Year', from: 15, to: 21 },
+  { n: 4, title: 'Week 4 · International + scale', from: 22, to: 28 },
+  { n: 5, title: 'Days 29–30 · Review', from: 29, to: 30 },
+];
+const PB_LAUNCH_SEED = [
+  [1, 'Saloni', 'Setup', 'Buy pebblegifts.in (and pebblegifts.com if it is free)', 'Buy for 2 years with auto-renew and WHOIS privacy on (Cloudflare Registrar, Namecheap or GoDaddy). If .com is free, take it too and point it to .in later.'],
+  [1, 'Saloni', 'Setup', 'Claim @pebblegifts.in on Instagram, switch to a Business account and link a Facebook Page', 'Create a "Pebble Gifts" Facebook Page, then Instagram → Settings → Account type → Business and link the Page. Needed for Meta ads, the Pixel and Business Suite scheduling.'],
+  [1, 'Saloni', 'Payments', 'Sign up on Razorpay and submit KYC', 'Have PAN, bank account (cancelled cheque) and the website URL ready. Activation takes 2–5 working days, so start today. Razorpay checks the site for policy and contact pages, which go live on Day 3.'],
+  [1, 'Saloni', 'Legal', 'Call the CA about GST registration, invoices and an LUT for export of services', 'Ask: do we need GST registration now or only above the threshold, what should a digital-gift invoice show, and how to file the LUT so international sales are zero-rated.'],
+  [1, 'Saloni', 'Legal', 'Search IP India for "Pebble" trademarks in classes 9, 35, 41 and 42', 'Use the public trademark search on ipindia.gov.in. If a close mark exists in these classes, decide with the CA or a lawyer: file for "Pebble Gifts" or rename before spending on branding.'],
+  [2, 'Both', 'Tech', 'Deploy the Supabase Edge Functions, secrets, Razorpay test keys and webhook', 'Go-live checklist steps 6–9: deploy the functions, set the secrets, add the Razorpay test keys, create the payment webhook and check a test payment reaches Supabase.'],
+  [2, 'Saloni', 'Tech', 'Create the Telegram bot and Brevo account; verify the domain email DNS', 'BotFather → /newbot → keep the token for n8n. In Brevo add pebblegifts.in, paste the SPF, DKIM and DMARC records at the domain registrar and wait for "Verified".'],
+  [2, 'Saloni', 'Tech', 'Sign up for Oracle Cloud and create the free VM', 'Always Free tier, Mumbai or Hyderabad region, Ubuntu on an Ampere A1 machine. Save the SSH key somewhere safe. This VM will run n8n 24×7 instead of the Mac.'],
+  [3, 'Both', 'Tech', 'Move n8n to Oracle, import the Pebble workflows and add the credentials', 'Docker + n8n on the VM with HTTPS at n8n.pebblegifts.in. Import Order Review & Deliver and Daily Summary, add the Telegram, Brevo and Supabase credentials, then point PB_N8N_DEFAULT_URL in StoryOS at the new address.'],
+  [3, 'Both', 'Tech', 'Deploy the website to Cloudflare Pages and connect the domain', 'Connect the repo, add pebblegifts.in as a custom domain, then check HTTPS, the demos, a /g/ gift link and every policy page.'],
+  [4, 'Saloni', 'Tech', 'Test-order all 8 products in Razorpay test mode', 'For each design: fill the form, pay with a test card or UPI, then check approve → customer email → WhatsApp message → StoryOS pop-up. Note everything that breaks or feels slow.'],
+  [4, 'Saloni', 'Tech', 'Ask 4 friends (2 Android, 2 iPhone) to open every demo and report issues', 'Ask: did it load fast, did the music play, were photos sharp, was anything confusing? Get screenshots or screen recordings of problems.'],
+  [4, 'Claude', 'Tech', 'Fix everything found in testing', 'Work through the test-order notes and friends\' feedback, then re-test the flows that broke.'],
+  [5, 'Saloni', 'Legal', 'Read every policy page end to end with the Policy Review Checklist', 'Refund, Delivery, Terms, Privacy, Content Guidelines and Contact pages. Follow "Pebble – Policy Review Checklist" in StoryOS → Documents.'],
+  [5, 'Saloni', 'Legal', 'Fill the placeholders on the policy pages', 'Legal name, address, phone and WhatsApp number, city (for jurisdiction), grievance officer, effective date and the design swap fee.'],
+  [5, 'Saloni', 'Legal', 'Decide the cancellation cutoff and the exchange (design swap) fee', 'For example: free cancellation until we start work, swap fee ₹49–₹99 or the price difference. The site, checkout and the Order Review SOP must all say the same.'],
+  [5, 'Saloni', 'Legal', 'Get the CA or a lawyer to review the policies', 'Send the links with the checklist. Ask about the Consumer Protection (E-Commerce) Rules, the grievance officer, refund timelines and the DPDP Act.'],
+  [6, 'Claude', 'Content', 'Build the Reel recorder and carousel generator', 'A tool that screen-records each demo as a 9:16 Reel with music, and makes branded carousels from templates, so daily content takes minutes.'],
+  [6, 'Claude', 'Content', 'Generate a 2-week content bank: 14 Reels + 6 carousels', 'One Reel a day for Days 8–21 plus 6 carousels (gift guides, how it works, FAQs), each with a hook and caption ready to post.'],
+  [6, 'Saloni', 'Ops', 'Set up WhatsApp Business: catalogue, quick replies, greeting and away messages', 'Add all 8 designs with prices and links, quick replies for price, delivery, refund and gift link, and greeting + away messages with support hours.'],
+  [6, 'Saloni', 'Organic', 'Polish the Instagram profile: bio, link and highlights', 'Bio with the 48-hour promise and a call to action, link to pebblegifts.in, highlights: Demos, How it works, Reviews, FAQ.'],
+  [7, 'Saloni', 'Payments', 'Switch Razorpay to live keys once KYC is approved', 'Put the live keys in the Supabase secrets, switch the webhook to live mode, place one real order yourself and refund it to prove the whole flow.'],
+  [7, 'Saloni', 'Organic', 'Friends & family soft launch: 10–20 orders at the launch price', 'Offer the launch price in exchange for a reaction video of the recipient opening the gift, with their consent to post it.'],
+  [7, 'Saloni', 'Organic', 'Post the first 3 grid posts and 1 Reel', 'Grid: what Pebble is, the 8 designs, how it works. Reel: the best demo with a strong first-second hook.'],
+  ...[8, 9, 10, 11, 12, 13, 14].map(d => [d, 'Saloni', 'Organic', 'Daily: post 1–2 Reels + 3 stories, reply within an hour, approve paid orders within 24h', 'Post from the content bank, answer every comment and DM within an hour, and approve every paid order within 24 hours (the promise is 48).']),
+  [8, 'Saloni', 'Organic', 'New Year push: "Order by 29 Dec for midnight delivery"', 'Reel, story and WhatsApp status for the New Year, Us gift with the 29 Dec cutoff, so every gift is ready before midnight on 31 Dec.'],
+  [8, 'Both', 'Influencers', 'Build a list of 50 micro-influencer couples (5k–50k followers)', 'Indian couple and relationship creators with good engagement (3%+). Track handle, followers, engagement, rate and contact in one sheet.'],
+  [9, 'Saloni', 'Influencers', 'DM the first 20 creators with a collab offer', 'Free gift plus a small fee, or barter. Ask for 1 Reel + 2 stories with #ad or "Paid partnership" as ASCI requires.'],
+  [10, 'Saloni', 'Content', 'Collect and edit the soft-launch reaction videos', 'Confirm consent, trim to the best 10–20 seconds and add captions. These become Reels and ad creatives.'],
+  [11, 'Claude', 'Tech', 'Set up Meta Business Suite scheduling; install the Meta Pixel + Conversions API', 'Pixel on the site with ViewContent and Purchase events, Conversions API from the payment webhook, and update the privacy page to mention Meta cookies.'],
+  [12, 'Saloni', 'Organic', 'Christmas post and a "last week for New Year orders" story', 'A warm Christmas post, plus a story countdown to the 29 Dec New Year cutoff.'],
+  [13, 'Both', 'Review', 'Review organic numbers in StoryOS and pick the 3 best Reels for ads', 'Reach, profile visits, link clicks and orders. The Reels with the best watch time and shares become the first ad creatives.'],
+  [14, 'Both', 'Ads', 'Prepare ad creatives (3 hooks × 2 formats), audiences and budget', 'Three hooks, each as a 9:16 Reel and a 4:5 feed version. Audience: India, 18–34, gifting and relationship interests. Budget ₹700/day.'],
+  [15, 'Saloni', 'Ads', 'Launch Meta ads at ₹700/day: New Year sales campaign, India, 18–34', 'Sales objective with the Pixel purchase event, Advantage+ placements. Add the campaign in Pebble Gifts → Ad campaigns.'],
+  [16, 'Saloni', 'Influencers', 'First 3–5 influencer collabs go live', 'Give each creator a tracked link (?ref=name), check the #ad label, and log each collab in Ad campaigns.'],
+  [17, 'Saloni', 'Ads', 'Daily ad check: keep CPA under ₹250, pause losing ads', 'Pause ads with CPA over ₹250 after about ₹500 spend, move budget to winners, and update spend and purchases in StoryOS.'],
+  [18, 'Saloni', 'Ops', 'New Year\'s Eve: last-minute Reels; finish all approvals by 9 PM', 'Post "it\'s not too late" Reels and stories, and approve every paid New Year gift by 9 PM so links unlock at midnight.'],
+  [19, 'Saloni', 'Organic', 'Happy New Year post: thank customers and ask for reviews', 'Thank-you post and stories, then WhatsApp every customer so far asking for a short review or reaction video.'],
+  [20, 'Both', 'Review', 'Week review: CPA, ROAS, conversion rate, best product', 'From Ad campaigns and Overview. Decide what to scale, what to pause and which design to push next.'],
+  [21, 'Both', 'Content', 'Plan the Valentine\'s week campaign (7–14 Feb) and add a Valentine\'s band to the site', 'Day-by-day ideas for Rose Day to Valentine\'s Day, the hero designs, the order-by date, and a seasonal band on the home page.'],
+  [22, 'Saloni', 'International', 'Apply for Razorpay international payments, add PayPal as backup and file the GST LUT', 'Enable international cards in the Razorpay dashboard (extra checks), open a PayPal business account, and file the LUT on the GST portal with the CA.'],
+  [23, 'Claude', 'International', 'Add multi-currency prices (USD, GBP, AED, CAD, AUD) with auto-detect', 'Round local prices per design, detect the visitor\'s country, show the local price and charge in that currency where the gateway allows.'],
+  [24, 'Both', 'Legal', 'Update the policies for international buyers and review them', 'Currency, conversion and bank fees, refunds in the original currency, delivery time zones, and governing law for overseas customers.'],
+  [25, 'Saloni', 'International', 'Start an NRI test campaign (US, UK, UAE, Canada) at ₹1,000/day', 'Hinglish creatives about gifting someone in India or abroad, interests in Indian culture. Log it in Ad campaigns and compare CPA with India.'],
+  [26, 'Saloni', 'Influencers', 'Influencer round 2: NRI couples abroad', 'Indian couples in the US, UK, UAE and Canada. Same offer and #ad rule, tracked links per creator.'],
+  [27, 'Claude', 'Content', 'Add a real reviews section to the site (with customers\' consent)', 'Short quotes and reaction clips with first name and city, only with written consent from the customer.'],
+  [28, 'Both', 'Review', 'Decide on a wedding-season product', 'Options: a wedding invite website or a newly-weds reel. Check demand, price and build time, then decide go or no-go.'],
+  [29, 'Both', 'Review', 'Month review: P&L, learnings, what to stop and start', 'Revenue, ad and influencer spend, fees, profit per design and per market. Write down three things to stop and three to start.'],
+  [30, 'Both', 'Review', 'Month-2 plan: Valentine\'s scale-up, Holi, Mother\'s Day', 'Turn the review into a 30-day plan: Valentine\'s scale-up, a Holi gift idea, Mother\'s Day pre-launch, budgets and content.'],
+];
+// </launch-seed>
+const PB_LAUNCH_OWNERS = ['Saloni', 'Claude', 'Both', 'Team'];
+const PB_LAUNCH_CATS = ['Setup', 'Legal', 'Payments', 'Tech', 'Content', 'Organic', 'Influencers', 'Ads', 'International', 'Ops', 'Review'];
+
+// ── 6-month forecast (tab "Forecast") ──
+// Filled from docs/pebble-market-research.md. null = the tab shows "Forecast is being prepared".
+// Money is in ₹ (see currencyNote). Every number is per scenario: { low, base, high }.
+// { generatedAt, currencyNote, scenarios: ['low','base','high'],
+//   months: [ { key: '2026-12', label: 'Dec 2026', events: [string],
+//               india: { orders, revenue, adSpend, influencerSpend, fees, profit }, intl: { same keys } } ],
+//   totals: { india: { same keys }, intl: { same keys } },
+//   assumptions: [ { label, india, intl, source } ], sources: [ { title, url } ], caveats: [string] }
+const PB_FORECAST = {"generatedAt": "2026-12-11", "currencyNote": "All amounts in ₹. International orders converted at ~₹88/$. Profit = revenue − payment fees − refunds − ad spend − influencer fees − tools; before GST (unregistered), income tax and your own time.", "scenarios": ["low", "base", "high"], "months": [{"key": "2026-12", "label": "Dec 2026", "events": ["Launch (from 14 Dec)", "New Year gift", "Christmas"], "india": {"orders": {"low": 6, "base": 17, "high": 43}, "revenue": {"low": 1950, "base": 6772, "high": 20416}, "adSpend": {"low": 2800, "base": 2800, "high": 2800}, "influencerSpend": {"low": 0, "base": 0, "high": 0}, "fees": {"low": 46, "base": 160, "high": 482}, "refunds": {"low": 78, "base": 135, "high": 204}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -1574, "base": 3076, "high": 16330}}, "intl": {"orders": {"low": 0, "base": 0, "high": 0}, "revenue": {"low": 0, "base": 0, "high": 0}, "adSpend": {"low": 0, "base": 0, "high": 0}, "influencerSpend": {"low": 0, "base": 0, "high": 0}, "fees": {"low": 0, "base": 0, "high": 0}, "refunds": {"low": 0, "base": 0, "high": 0}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": 0, "base": 0, "high": 0}}}, {"key": "2027-01", "label": "Jan 2027", "events": ["New Year", "Weddings resume ~15 Jan", "International launch ~15 Jan"], "india": {"orders": {"low": 5, "base": 28, "high": 118}, "revenue": {"low": 1561, "base": 11111, "high": 56781}, "adSpend": {"low": 12000, "base": 12000, "high": 12000}, "influencerSpend": {"low": 8050, "base": 8480, "high": 18232}, "fees": {"low": 37, "base": 262, "high": 1340}, "refunds": {"low": 62, "base": 222, "high": 568}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -19188, "base": -10454, "high": 24041}}, "intl": {"orders": {"low": 0, "base": 3, "high": 9}, "revenue": {"low": 211, "base": 3035, "high": 12557}, "adSpend": {"low": 6000, "base": 6000, "high": 6000}, "influencerSpend": {"low": 0, "base": 259, "high": 630}, "fees": {"low": 18, "base": 146, "high": 502}, "refunds": {"low": 8, "base": 61, "high": 126}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": -5815, "base": -3430, "high": 5299}}}, {"key": "2027-02", "label": "Feb 2027", "events": ["Valentine's week 7–14 Feb", "Wedding dates"], "india": {"orders": {"low": 11, "base": 89, "high": 542}, "revenue": {"low": 3642, "base": 35689, "high": 260122}, "adSpend": {"low": 8000, "base": 12000, "high": 30000}, "influencerSpend": {"low": 18223, "base": 20400, "high": 58632}, "fees": {"low": 86, "base": 842, "high": 6139}, "refunds": {"low": 146, "base": 714, "high": 2601}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -23412, "base": 1133, "high": 162149}}, "intl": {"orders": {"low": 0, "base": 8, "high": 42}, "revenue": {"low": 234, "base": 9669, "high": 59252}, "adSpend": {"low": 2000, "base": 3000, "high": 6000}, "influencerSpend": {"low": 0, "base": 1035, "high": 3780}, "fees": {"low": 20, "base": 464, "high": 2370}, "refunds": {"low": 9, "base": 193, "high": 593}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": -1795, "base": 4977, "high": 46509}}}, {"key": "2027-03", "label": "Mar 2027", "events": ["UK Mothering Sunday 7 Mar", "Women's Day", "Eid ~10 Mar", "Holi 22 Mar"], "india": {"orders": {"low": 1, "base": 30, "high": 180}, "revenue": {"low": 326, "base": 11873, "high": 86476}, "adSpend": {"low": 0, "base": 5000, "high": 15000}, "influencerSpend": {"low": 3000, "base": 8480, "high": 18232}, "fees": {"low": 8, "base": 280, "high": 2041}, "refunds": {"low": 13, "base": 237, "high": 865}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -3294, "base": -2725, "high": 49738}}, "intl": {"orders": {"low": 0, "base": 3, "high": 17}, "revenue": {"low": 46, "base": 3582, "high": 23198}, "adSpend": {"low": 0, "base": 2000, "high": 3000}, "influencerSpend": {"low": 0, "base": 259, "high": 630}, "fees": {"low": 4, "base": 172, "high": 928}, "refunds": {"low": 2, "base": 72, "high": 232}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": 40, "base": 1080, "high": 18408}}}, {"key": "2027-04", "label": "Apr 2027", "events": ["Quiet month (exams)", "Weddings from ~27 Apr"], "india": {"orders": {"low": 1, "base": 30, "high": 191}, "revenue": {"low": 331, "base": 12148, "high": 91834}, "adSpend": {"low": 0, "base": 5000, "high": 15000}, "influencerSpend": {"low": 3000, "base": 8480, "high": 18232}, "fees": {"low": 8, "base": 287, "high": 2167}, "refunds": {"low": 13, "base": 243, "high": 918}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -3290, "base": -2462, "high": 54917}}, "intl": {"orders": {"low": 0, "base": 3, "high": 17}, "revenue": {"low": 45, "base": 3586, "high": 23117}, "adSpend": {"low": 0, "base": 2000, "high": 3000}, "influencerSpend": {"low": 0, "base": 259, "high": 630}, "fees": {"low": 4, "base": 172, "high": 925}, "refunds": {"low": 2, "base": 72, "high": 231}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": 39, "base": 1083, "high": 18332}}}, {"key": "2027-05", "label": "May 2027", "events": ["Mother's Day 9 May", "Wedding season"], "india": {"orders": {"low": 1, "base": 38, "high": 268}, "revenue": {"low": 446, "base": 15081, "high": 128679}, "adSpend": {"low": 0, "base": 6000, "high": 20000}, "influencerSpend": {"low": 3000, "base": 10040, "high": 20020}, "fees": {"low": 11, "base": 356, "high": 3037}, "refunds": {"low": 18, "base": 302, "high": 1287}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -3182, "base": -2216, "high": 83736}}, "intl": {"orders": {"low": 0, "base": 3, "high": 24}, "revenue": {"low": 59, "base": 4010, "high": 34214}, "adSpend": {"low": 0, "base": 2000, "high": 4000}, "influencerSpend": {"low": 0, "base": 259, "high": 630}, "fees": {"low": 5, "base": 192, "high": 1369}, "refunds": {"low": 2, "base": 80, "high": 342}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": 52, "base": 1478, "high": 27873}}}, {"key": "2027-06", "label": "Jun 2027", "events": ["Father's Day 20 Jun", "Early-June weddings"], "india": {"orders": {"low": 1, "base": 34, "high": 232}, "revenue": {"low": 372, "base": 13584, "high": 111142}, "adSpend": {"low": 0, "base": 5000, "high": 15000}, "influencerSpend": {"low": 3000, "base": 10040, "high": 20020}, "fees": {"low": 9, "base": 321, "high": 2623}, "refunds": {"low": 15, "base": 272, "high": 1111}, "tools": {"low": 600, "base": 600, "high": 600}, "profit": {"low": -3251, "base": -2649, "high": 71788}}, "intl": {"orders": {"low": 0, "base": 3, "high": 21}, "revenue": {"low": 52, "base": 3869, "high": 29940}, "adSpend": {"low": 0, "base": 2000, "high": 3000}, "influencerSpend": {"low": 0, "base": 259, "high": 630}, "fees": {"low": 4, "base": 186, "high": 1198}, "refunds": {"low": 2, "base": 77, "high": 299}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": 45, "base": 1347, "high": 24813}}}], "totals": {"india": {"orders": {"low": 26, "base": 266, "high": 1574}, "revenue": {"low": 8628, "base": 106258, "high": 755450}, "adSpend": {"low": 22800, "base": 47800, "high": 109800}, "influencerSpend": {"low": 38273, "base": 65920, "high": 153368}, "fees": {"low": 205, "base": 2508, "high": 17829}, "refunds": {"low": 345, "base": 2125, "high": 7554}, "tools": {"low": 4200, "base": 4200, "high": 4200}, "profit": {"low": -57191, "base": -16297, "high": 462699}}, "intl": {"orders": {"low": 0, "base": 23, "high": 130}, "revenue": {"low": 647, "base": 27751, "high": 182278}, "adSpend": {"low": 8000, "base": 17000, "high": 25000}, "influencerSpend": {"low": 0, "base": 2330, "high": 6930}, "fees": {"low": 55, "base": 1332, "high": 7292}, "refunds": {"low": 25, "base": 555, "high": 1823}, "tools": {"low": 0, "base": 0, "high": 0}, "profit": {"low": -7434, "base": 6535, "high": 141234}}}, "assumptions": [{"label": "Average order value", "india": "₹330 / ₹400 / ₹480", "intl": "₹950 / ₹1,150 / ₹1,400 (~$11–16)", "source": "Pebble price list; research §5 (DilSeCraft ₹149–699, Etsy digital gifts)"}, {"label": "Organic Reels per month", "india": "~5 a week (22/month)", "intl": "Same Reels; 5–15% of buyers are diaspora", "source": "Plan; research §3 [EST]"}, {"label": "Median views per Reel (month 1 → 6)", "india": "Low 150→500 · Base 400→1,600 · High 1,000→6,000", "intl": "-", "source": "Research §3: Socialinsider / Hootsuite small-account benchmarks [EST ramp]"}, {"label": "Orders per 1,000 Reel views", "india": "0.1 / 0.2 / 0.5", "intl": "-", "source": "Research §3: 0.6% view→visit × 3.5% visit→order [EST]"}, {"label": "Meta ads cost per order", "india": "₹3,900 / ₹750 / ₹210", "intl": "$320 / $67 / $16", "source": "Research §1–2: India CPM ₹100–220, CTR 0.7–1.6%, CR 0.8–3%; US/UK CPM $7–18"}, {"label": "Ad budget (\"scale only what works\")", "india": "Same test for all: ₹2.8k Dec + ₹12k Jan. Then base ₹5–12k/month retargeting; high ₹15–30k/month (CPA below break-even)", "intl": "₹6k test in Jan, then ₹0–4k/month retargeting", "source": "Research: cap tests at ₹15–30k/month, scale only ad sets under ₹350 per order; retargeting CPA ~50% of cold"}, {"label": "Influencers", "india": "4–8 nano (barter + ₹1.5k) and 1–3 micro (barter + ₹2k; ₹10k only once proven) per month, plus 15% commission on code orders", "intl": "1–2 diaspora creators, commission only", "source": "Research §4: nano barter–₹5k, micro ₹5–20k per Reel; 1 / 4 orders per Reel; affiliate 15–20%"}, {"label": "Seasonality (normal month = 1.0)", "india": "Dec 1.3 · Jan 0.9 · Feb 2.6 · Mar 0.9 · Apr 0.85 · May 1.05 · Jun 0.95", "intl": "Jan 0.8 · Feb 2.3 · Mar 1.05 · Apr 0.9 · May 1.1 · Jun 1.0", "source": "Research §6–7: Valentine's search peak 11–13 Feb, wedding muhurats, Kharmas gaps [EST multipliers]"}, {"label": "Word of mouth", "india": "2% / 5% / 10% extra orders per delivered gift", "intl": "same", "source": "\"Make one for someone\" on every gift [EST]"}, {"label": "Repeat purchase (6 months)", "india": "3% / 7% / 12%", "intl": "same", "source": "Research economics table [EST]"}, {"label": "Payment fees", "india": "Razorpay 2.36%", "intl": "8.5% PayPal / 4.8% Razorpay intl / 4.0%", "source": "Research §8: Razorpay & PayPal pricing pages"}, {"label": "Refunds", "india": "4% / 2% / 1%", "intl": "same", "source": "Research economics table [EST]"}], "sources": [{"title": "getkoro.app 2026", "url": "https://getkoro.app/blog/facebook-ad-statistics-for-indian-d2c-brands-e-commerce-sellers-2026"}, {"title": "OwlClaw India benchmarks", "url": "https://owlclaw.com/benchmarks/meta-ads-benchmarks-india"}, {"title": "productgrowth.in", "url": "https://productgrowth.in/tools/marketing/meta-ads/"}, {"title": "exchange4media", "url": "https://www.exchange4media.com/digital-news/metas-ad-prices-rise-14-globally-in-q3-just-1-in-apac-the-india-equation-159408.html"}, {"title": "Lebesgue 2026 e-com CPM by country", "url": "https://lebesgue.io/facebook-ads/facebook-cpm-by-country"}, {"title": "Stackmatix", "url": "https://stackmatix.com/blog/facebook-ads-cpm-by-country-2026"}, {"title": "mycpmcalculator", "url": "https://mycpmcalculator.netlify.app/blog/cpm-rates-by-country"}, {"title": "Superads UAE", "url": "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/united-arab-emirates"}, {"title": "Adligator", "url": "https://adligator.com/blog/meta-ads-cpm-by-country-benchmarks"}, {"title": "WordStream 2025", "url": "https://www.wordstream.com/blog/facebook-ads-benchmarks-2025"}, {"title": "WordStream IG cost", "url": "https://www.wordstream.com/blog/instagram-ads-cost"}, {"title": "TopGrowth", "url": "https://topgrowthmarketing.com/?p=44251"}, {"title": "Triple Whale", "url": "https://triplewhale.com/blog/facebook-ads-benchmarks"}, {"title": "Stackmatix seasonal", "url": "https://stackmatix.com/blog/seasonal-ad-cost-fluctuations-2026"}, {"title": "Geist Q1 2025", "url": "https://geistm.com/meta-rate-trends-q1-2025"}, {"title": "Clouted", "url": "https://clouted.com/blog/meta-advertising-CPM-inflation-statistics"}, {"title": "Marketing Brew", "url": "https://marketingbrew.com/stories/media-buyers-navigating-higher-ad-prices-on-meta"}, {"title": "Stackmatix", "url": "https://stackmatix.com/blog/meta-ads-seasonal-strategy"}, {"title": "Storyboard18", "url": "https://cms.storyboard18.com/?p=56029"}, {"title": "Superads India CPA", "url": "https://www.superads.ai/facebook-ads-costs/cost-per-purchase/india"}, {"title": "fueler.io", "url": "https://fueler.io/saurabhjha/beauty-e-commerce-meta-ads"}, {"title": "sociolabs", "url": "https://sociolabs.in/?p=26462"}, {"title": "echai.ventures", "url": "https://echai.ventures/d2c/d2c-meta-ads-fundamentals/budget-to-start-india"}, {"title": "noirandblanco", "url": "https://noirandblanco.com/ecommerce-conversion-benchmark-report/"}, {"title": "ClickPost", "url": "https://www.clickpost.ai/blog/cart-abandonment-rate-india"}, {"title": "growth-onomics", "url": "https://growth-onomics.com/regional-conversion-rate-benchmarks-2026/"}, {"title": "Adobe", "url": "https://business.adobe.com/blog/basics/ecommerce-conversion-rate-benchmarks"}, {"title": "Shopify", "url": "https://www.shopify.com/ie/blog/facebook-ads-conversion-rate"}, {"title": "Socialinsider 2025 PDF", "url": "https://www.socialinsider.io/data-geeks/instagram_benchmarks_2025.pdf"}, {"title": "Socialinsider blog", "url": "https://socialinsider.io/blog/instagram-benchmarks/?fpr=neal74"}, {"title": "Blogging Wizard", "url": "https://bloggingwizard.com/instagram-reels-statistics"}, {"title": "Buffer", "url": "https://buffer.com/resources/instagram-engagement-rate/"}, {"title": "Instastatistics", "url": "https://instastatistics.com/instagram-follower-growth-benchmarks"}, {"title": "Influish", "url": "https://www.influish.com/blog/influencer-pricing-guide-2025-what-should-you-pay-per-reel-or-post"}, {"title": "Boss Wallah", "url": "https://bosswallah.com/blog/brand-collaborations/micro-influencer-rates-in-india-what-to-actually-charge-in-2026/"}, {"title": "Lilach Bullock", "url": "https://www.lilachbullock.com/reel-collaboration-pay-india-20k-followers/"}, {"title": "GryNow", "url": "https://www.grynow.in/blog/influencer-marketing-cost-in-india.html"}, {"title": "upGrowth 2026", "url": "https://upgrowth.in/influencer-marketing-pricing-india-2026/"}, {"title": "Dazzlerr", "url": "https://www.dazzlerr.com/influencer-rates-india-2026/"}, {"title": "superprofile", "url": "https://superprofile.bio/guides/influencer-rate-card-india.md"}, {"title": "Full research report (docs/pebble-market-research.md in the project)", "url": ""}], "caveats": ["Paid ads lose money in the base case (₹750 cost per order vs ~₹390 kept per ₹400 order). Treat ads as a capped test and scale only ad sets proven under ₹350 per order.", "International paid ads lose money in every scenario at ~$13 per order; grow abroad through organic, diaspora creators and referrals.", "February (Valentine's week) can be 2–3.5× a normal month; most of it lands in 1–14 Feb, so content and ads must be ready by 1 Feb.", "Viral Reels are excluded from base. One 50k+ view Reel can add 10–25 orders in a week.", "Mother's Day and Father's Day lifts assume parent templates exist; without them those months are ~10% lower.", "If you register for GST, India prices include 18% GST, which cuts the amount you keep per order by ~15%. UK/EU buyers need VAT handling (consider a merchant-of-record service).", "Numbers are estimates from public benchmarks, not Pebble data. Replace them with your real numbers after week 2 (UTM links on every Reel)."]};
+
 const pb = { started: false, loaded: false, loading: false, missing: false, error: '', orders: [], campaigns: [], posts: [], products: [], dash: null,
   sub: null, reconnect: false, fresh: new Set(), openId: null, charts: {}, renderT: 0, dashT: 0, demoPinged: false, dragId: null,
   view: (function () { try { return localStorage.getItem('sos_pb_view') || 'overview'; } catch (e) { return 'overview'; } })(),
@@ -6113,7 +6315,8 @@ function pbStart() {
   if (pb.started || !currentUser || !userCan('pebble')) return;
   pb.started = true;
   pbLoad();
-  setInterval(() => { if (pb.loaded) { pbUpdateBadge(); if (pbActive() && pb.view === 'overview') pbRenderOverview(); if (pb.openId) pbRenderDue(); } }, 60000);
+  setInterval(() => { if (pb.loaded) { pbUpdateBadge(); if (pbActive() && pb.view === 'overview') pbRenderOverview(); if (pb.openId) pbRenderDue(); }
+    if (pl.loaded) { plUpdateBadge(); if (pbActive() && pb.view === 'launch') plRender(); } }, 60000);
 }
 function pbOnOpen() { if (!pb.started) pbStart(); pbRender(); }
 function pbActive() { const p = pbEl('tab-pebble'); return !!p && p.classList.contains('active'); }
@@ -6134,6 +6337,7 @@ async function pbLoad() {
     if (demoMode) {   // Demo Mode: sample data only, nothing is read from or written to the network
       Object.assign(pb, pbDemoData(), { missing: false, loaded: true });
       pbDemoPing();
+      plLoad();
     } else if (!sb) {
       pb.error = 'The database connection could not load. Check your internet connection and refresh.';
     } else {
@@ -6143,6 +6347,7 @@ async function pbLoad() {
       if (!prods.error && prods.data && prods.data.length) pb.products = prods.data;
       pbSubscribe();
       pbFetchDash();
+      plLoad();   // launch plan: its own tables (10-pebble-launch.sql), so a missing file only affects the Launch tab
     }
   } catch (e) {
     if (pbIsMissing(e)) pb.missing = true;
@@ -6211,11 +6416,14 @@ function pbRender() {
       <div style="margin-top:16px"><button class="btn-add" onclick="pbReload()">Try again</button></div></div>`;
   else if (!pb.loaded) msg = '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:40px">Loading Pebble Gifts…</div>';
   state.innerHTML = msg;
-  ['overview', 'orders', 'ads', 'posts'].forEach(v => { pbEl('pb-v-' + v).style.display = !msg && pb.view === v ? '' : 'none'; });
+  if (!['overview', 'launch', 'orders', 'ads', 'posts', 'forecast'].includes(pb.view)) pb.view = 'overview';
+  ['overview', 'launch', 'orders', 'ads', 'posts', 'forecast'].forEach(v => { pbEl('pb-v-' + v).style.display = !msg && pb.view === v ? '' : 'none'; });
   if (msg) return;
   if (pb.view === 'overview') pbRenderOverview();
+  else if (pb.view === 'launch') plRender();
   else if (pb.view === 'orders') pbRenderOrders();
   else if (pb.view === 'ads') pbRenderAds();
+  else if (pb.view === 'forecast') pfRender();
   else pbRenderPosts();
   if (pb.openId) pbRenderDrawer();
 }
@@ -6918,6 +7126,311 @@ function pbDemoPing() {
     pbNewOrder(o);
     pbRender();
   }, 12000);
+}
+// ── 5. Launch roadmap (30-day checklist) ──
+// Loaded separately from the rest of Pebble so the other tabs keep working before 10-pebble-launch.sql is run.
+const pl = { loaded: false, loading: false, missing: false, error: '', tasks: [], start: PB_LAUNCH_START, sub: null, reconnect: false,
+  open: new Set(), renderT: 0, owner: 'all', cat: 'all', showDone: true, scenario: 'base' };
+(function () { try { const p = JSON.parse(localStorage.getItem('sos_pl_prefs') || '{}'); ['owner', 'cat', 'showDone', 'scenario'].forEach(k => { if (k in p) pl[k] = p[k]; }); } catch (e) {} })();
+function plSavePrefs() { try { localStorage.setItem('sos_pl_prefs', JSON.stringify({ owner: pl.owner, cat: pl.cat, showDone: pl.showDone, scenario: pl.scenario })); } catch (e) {} }
+const PL_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], PL_MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function plIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function plParse(iso) { const [y, m, d] = String(iso).split('-').map(Number); return new Date(y, m - 1, d); }
+function plDayDate(day) { const d = plParse(pl.start); d.setDate(d.getDate() + day - 1); return d; }
+function plFmt(d) { return PL_WD[d.getDay()] + ' ' + d.getDate() + ' ' + PL_MO[d.getMonth()]; }
+function plToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function plTodayN() { return Math.round((plToday() - plParse(pl.start)) / 864e5) + 1; }
+function plWeek(day) { return Math.min(5, Math.floor((day - 1) / 7) + 1); }
+function plSort(a, b) { return (a.day - b.day) || (num(a.sort) - num(b.sort)) || String(a.created_at || '').localeCompare(String(b.created_at || '')); }
+function plDue(t) { return !t.done && plDayDate(t.day) <= plToday(); }   // today's and overdue open tasks
+function plUpdateBadge() { const t = pbEl('pl-tab-n'); if (!t) return; const n = pl.loaded ? pl.tasks.filter(plDue).length : 0; t.textContent = n; t.style.display = n ? '' : 'none'; }
+function plSchedule() { plUpdateBadge(); clearTimeout(pl.renderT); pl.renderT = setTimeout(() => { if (pbActive() && pb.view === 'launch') plRender(); }, 120); }
+
+async function plLoad() {
+  if (pl.loading) return;
+  pl.loading = true; pl.error = '';
+  try {
+    if (demoMode) Object.assign(pl, plDemoData(), { loaded: true, missing: false });   // sample plan only, no network
+    else if (!sb) pl.error = 'The database connection could not load. Check your internet connection and refresh.';
+    else {
+      const [t, s] = await Promise.all([
+        sb.from('pebble_launch_tasks').select('*').order('day').order('sort').order('created_at'),
+        sb.from('pebble_settings').select('key, value').eq('key', 'launch_start')]);
+      if (t.error) throw t.error;
+      if (s.error) throw s.error;
+      pl.tasks = t.data || [];
+      const v = s.data && s.data[0] && s.data[0].value;
+      if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) pl.start = v;
+      Object.assign(pl, { loaded: true, missing: false });
+      plSubscribe();
+    }
+  } catch (e) {
+    if (pbIsMissing(e)) pl.missing = true; else pl.error = pbErrText(e);
+  }
+  pl.loading = false;
+  plSchedule();
+}
+function plReload() { pl.loaded = false; plRender(); plLoad(); }
+function plSubscribe() {
+  if (pl.sub || !sb || demoMode) return;
+  pl.sub = sb.channel('storyos-pebble-launch')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'pebble_launch_tasks' }, p => {
+      if (p.eventType === 'DELETE') { const id = p.old && p.old.id; pl.tasks = pl.tasks.filter(x => String(x.id) !== String(id)); }
+      else if (p.new && p.new.id) { const i = pl.tasks.findIndex(x => String(x.id) === String(p.new.id)); if (i >= 0) pl.tasks[i] = p.new; else pl.tasks.push(p.new); }
+      plSchedule();
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'pebble_settings' }, p => {
+      const r = p.new; if (r && r.key === 'launch_start' && typeof r.value === 'string') { pl.start = r.value; plSchedule(); }
+    })
+    .subscribe(st => {
+      if (st === 'SUBSCRIBED') { if (pl.reconnect) { pl.reconnect = false; pl.loaded = false; plLoad(); } }
+      else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') pl.reconnect = true;
+    });
+}
+
+function plRender() {
+  const state = pbEl('pl-state'), body = pbEl('pl-body');
+  let msg = '';
+  if (pl.missing) msg = `<div class="empty-state"><div class="empty-icon">🗓️</div><div class="empty-title">The launch plan isn't switched on yet</div>
+      <div class="empty-desc">Run 10-pebble-launch.sql in Supabase (SQL Editor → paste the file → Run). It creates the checklist with the full 30-day plan.</div>
+      <div class="code-tag">tools/supabase/10-pebble-launch.sql</div><div style="margin-top:16px"><button class="btn-add" onclick="plReload()">Check again</button></div></div>`;
+  else if (pl.error) msg = `<div class="empty-state"><div class="empty-icon">⚠️</div><div class="empty-title">Couldn't load the launch plan</div><div class="empty-desc">${esc(pl.error)}</div>
+      <div style="margin-top:16px"><button class="btn-add" onclick="plReload()">Try again</button></div></div>`;
+  else if (!pl.loaded) msg = '<div style="color:var(--text-dim);font-size:13px;text-align:center;padding:40px">Loading the launch plan…</div>';
+  state.innerHTML = msg; body.style.display = msg ? 'none' : '';
+  if (msg) return;
+
+  // header: progress ring + where we are today
+  const all = pl.tasks, done = all.filter(t => t.done).length, total = all.length, frac = total ? done / total : 0, C = 2 * Math.PI * 44;
+  pbEl('pl-ring').innerHTML = `<svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--tint-2)" stroke-width="9"/>
+    <circle cx="52" cy="52" r="44" fill="none" stroke="${frac === 1 ? 'var(--green)' : 'var(--terra)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}"/></svg>
+    <div class="pl-ring-n"><b>${Math.round(frac * 100)}%</b><span>${done} of ${total} done</span></div>`;
+  const n = plTodayN(), overdue = all.filter(t => !t.done && plDayDate(t.day) < plToday()).length;
+  let head, sub;
+  if (n < 1) { head = `Launch starts in ${1 - n} day${1 - n === 1 ? '' : 's'}`; sub = `Day 1 is ${plFmt(plDayDate(1))}. Get a head start on Day 1 below.`; }
+  else if (n > 30) { head = 'The 30 days are over'; sub = `Day 30 was ${plFmt(plDayDate(30))}.` + (total - done ? ` ${total - done} task${total - done === 1 ? '' : 's'} still open.` : ' Every task is done. Well done!'); }
+  else {
+    const td = all.filter(t => t.day === n), wk = PB_LAUNCH_WEEKS.find(w => n >= w.from && n <= w.to);
+    head = `Today is Day ${n}`;
+    sub = `${plFmt(plToday())} · ${esc(wk ? wk.title : '')} · ${td.filter(t => t.done).length} of ${td.length} done today`;
+  }
+  if (overdue) sub += ` · <span class="pb-urgent">${overdue} overdue from earlier days</span>`;
+  pbEl('pl-today').textContent = head;
+  pbEl('pl-today-sub').innerHTML = sub;
+  const si = pbEl('pl-start'); if (si && document.activeElement !== si) si.value = pl.start;
+  pbEl('pl-showdone').checked = pl.showDone;
+
+  // filter chips
+  const match = (t, ignore) => (ignore === 'owner' || pl.owner === 'all' || t.owner === pl.owner) && (ignore === 'cat' || pl.cat === 'all' || t.category === pl.cat);
+  const chip = (kind, v, label, cnt) => `<button class="filter-btn${pl[kind] === v ? ' active' : ''}" onclick="pl.${kind}='${v}';plSavePrefs();plRender()">${esc(label)}<span class="pb-chip-n">${cnt}</span></button>`;
+  const open = t => !t.done;
+  pbEl('pl-owner-chips').innerHTML = chip('owner', 'all', 'All', all.filter(t => match(t, 'owner') && open(t)).length) +
+    PB_LAUNCH_OWNERS.filter(o => o !== 'Team' || all.some(t => t.owner === 'Team')).map(o => chip('owner', o, o, all.filter(t => t.owner === o && match(t, 'owner') && open(t)).length)).join('');
+  pbEl('pl-cat-chips').innerHTML = chip('cat', 'all', 'All', all.filter(t => match(t, 'cat') && open(t)).length) +
+    PB_LAUNCH_CATS.filter(c => all.some(t => t.category === c)).map(c => chip('cat', c, c, all.filter(t => t.category === c && match(t, 'cat') && open(t)).length)).join('');
+
+  // weeks → days → tasks
+  const filtering = pl.owner !== 'all' || pl.cat !== 'all', today = plToday();
+  pbEl('pl-weeks').innerHTML = PB_LAUNCH_WEEKS.map(w => {
+    const wt = all.filter(t => t.day >= w.from && t.day <= w.to && match(t)), wd = wt.filter(t => t.done).length;
+    const days = [];
+    for (let d = w.from; d <= w.to; d++) {
+      const ts = all.filter(t => t.day === d && match(t)).sort(plSort);
+      if (!ts.length && filtering) continue;
+      const vis = ts.filter(t => pl.showDone || !t.done), date = plDayDate(d), left = ts.filter(open).length;
+      const isToday = +date === +today, isOver = date < today && left > 0, allDone = ts.length > 0 && !left;
+      const flag = isToday ? '<span class="pl-day-flag today">Today</span>' : isOver ? `<span class="pl-day-flag overdue">${left} overdue</span>` : allDone ? '<span class="pl-day-flag done">Done</span>' : '';
+      days.push(`<div class="pl-day${isToday ? ' today' : ''}${isOver ? ' overdue' : ''}${allDone ? ' alldone' : ''}" id="pl-day-${d}">
+        <div class="pl-day-head"><div class="pl-day-title">Day ${d} <span>· ${plFmt(date)}</span></div>${flag}<button type="button" class="pl-day-add" onclick="plOpenTask(null, ${d})" aria-label="Add a task to day ${d}">+ Add</button></div>
+        ${!ts.length ? '<div class="pl-allhidden">Nothing planned.</div>' : !vis.length ? `<div class="pl-allhidden">All ${ts.length} done ✓</div>` : vis.map(plTaskHtml).join('')}
+      </div>`);
+    }
+    const pctW = wt.length ? Math.round(wd / wt.length * 100) : 0;
+    const range = plFmt(plDayDate(w.from)) + ' – ' + plFmt(plDayDate(w.to));
+    return `<section class="pl-week"><div class="pl-week-head"><div class="pl-week-title">${esc(w.title)}<small>Days ${w.from}–${w.to} · ${range}</small></div>
+        <div class="pl-week-n">${wd} of ${wt.length} done</div></div>
+      <div class="pl-bar${wt.length && wd === wt.length ? ' done' : ''}"><i style="width:${pctW}%"></i></div>
+      ${days.length ? `<div class="pl-days">${days.join('')}</div>` : '<div class="pl-empty-week">No tasks match these filters this week.</div>'}</section>`;
+  }).join('');
+  plUpdateBadge();
+}
+function plTaskHtml(t) {
+  const id = esc(t.id), o = String(t.owner || '').toLowerCase();
+  const doneLine = t.done ? 'Done' + (t.done_by ? ' by ' + esc(t.done_by) : '') + (t.done_at ? ' · ' + esc(pbFmt(t.done_at)) : '') : '';
+  return `<div class="pl-task${t.done ? ' done' : ''}${pl.open.has(String(t.id)) ? ' open' : ''}" id="plt-${id}">
+    <div class="pl-task-row"><input type="checkbox" class="pl-check"${t.done ? ' checked' : ''} onchange="plToggle('${id}', this.checked)" aria-label="Done: ${esc(t.title)}">
+      <div class="pl-task-main">
+        <button type="button" class="pl-task-title" onclick="plToggleOpen('${id}')" aria-expanded="${pl.open.has(String(t.id))}">${esc(t.title)}</button>
+        <div class="pl-tags"><span class="pl-owner o-${esc(o)}">${esc(t.owner || '')}</span><span class="pl-cat">${esc(t.category || '')}</span>${t.notes ? '<span class="pl-has-note">✎ note</span>' : ''}</div>
+        <div class="pl-more">${t.details ? `<p>${esc(t.details)}</p>` : ''}${t.notes ? `<p class="pl-note"><b>Notes:</b> ${esc(t.notes)}</p>` : ''}
+          <div class="pl-more-foot"><span>${doneLine}</span><button type="button" class="pb-btn sm" onclick="plOpenTask('${id}')">Edit</button></div></div>
+      </div></div></div>`;
+}
+function plToggleOpen(id) {
+  id = String(id); if (pl.open.has(id)) pl.open.delete(id); else pl.open.add(id);
+  const el = pbEl('plt-' + id); if (el) { el.classList.toggle('open', pl.open.has(id)); const b = el.querySelector('.pl-task-title'); if (b) b.setAttribute('aria-expanded', pl.open.has(id)); }
+}
+// Ticking saves straight away (optimistic); realtime brings everyone else's ticks in.
+async function plToggle(id, on) {
+  const t = pbFind(pl.tasks, id); if (!t) return;
+  const prev = { done: t.done, done_at: t.done_at, done_by: t.done_by };
+  const patch = on ? { done: true, done_at: new Date().toISOString(), done_by: actorName() } : { done: false, done_at: null, done_by: null };
+  Object.assign(t, patch); plRender();
+  if (demoMode) return;
+  const { data, error } = await sb.from('pebble_launch_tasks').update(patch).eq('id', t.id).select();
+  if (error || !data || !data.length) {
+    Object.assign(t, prev); plRender();
+    pbToast('Not saved', error ? pbErrText(error) : 'That task wasn\'t found, or your access doesn\'t include Pebble Gifts.', null, 'err');
+    return;
+  }
+  Object.assign(t, data[0]); plUpdateBadge();
+}
+async function plSetStart(v) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '') || v === pl.start) return;
+  const prev = pl.start; pl.start = v; plRender();
+  if (!demoMode) {
+    const { error } = await sb.from('pebble_settings').upsert({ key: 'launch_start', value: v }, { onConflict: 'key' }).select();
+    if (error) { pl.start = prev; plRender(); pbToast('Start date not saved', pbErrText(error), null, 'err'); return; }
+    logActivity('Tasks', actorName() + ' moved the Pebble launch plan start to ' + pbDate(v));
+  }
+  pbToast('Start date saved', 'Day 1 is now ' + plFmt(plDayDate(1)) + ', Day 30 is ' + plFmt(plDayDate(30)) + '.');
+}
+function plOpenTask(id, day) {
+  const t = id ? pbFind(pl.tasks, id) : { day: day || Math.min(30, Math.max(1, plTodayN())), owner: 'Saloni', category: pl.cat !== 'all' ? pl.cat : 'Setup' };
+  if (!t) return;
+  const days = {}; for (let d = 1; d <= 30; d++) days[d] = 'Day ' + d + ' · ' + plFmt(plDayDate(d));
+  const opts = a => { const o = {}; a.forEach(x => { o[x] = x; }); return o; };
+  pbModal(id ? 'Edit task' : 'Add task', `<div class="pb-form-grid">
+      ${pbInput('plf-title', 'Task', t.title, { full: true, max: 200, ph: 'e.g. Post the first Reel' })}
+      ${pbInput('plf-day', 'Day', t.day, { options: days })}
+      ${pbInput('plf-owner', 'Owner', t.owner, { options: opts(PB_LAUNCH_OWNERS) })}
+      ${pbInput('plf-cat', 'Category', t.category, { options: opts(PB_LAUNCH_CATS), blank: 'None' })}
+      <div class="form-group"><label class="form-label">&nbsp;</label><label class="pb-inl" style="padding-top:10px"><input type="checkbox" id="plf-done"${t.done ? ' checked' : ''}> Done</label></div>
+      ${pbInput('plf-details', 'Details', t.details, { full: true, area: true, max: 2000, ph: 'How to do it, links, what "done" means…' })}
+      ${pbInput('plf-notes', 'Notes', t.notes, { full: true, area: true, max: 2000, ph: 'Progress, decisions, who to chase…' })}
+    </div>`,
+    `<button class="btn-secondary" onclick="pbCloseModal()">Cancel</button>${id ? `<button class="btn-danger" onclick="plDeleteTask('${esc(id)}')">Delete</button>` : ''}<button class="btn-primary" style="flex:1;margin-top:0" onclick="plSaveTask(${id ? `'${esc(id)}'` : 'null'})">Save</button>`);
+}
+async function plSaveTask(id) {
+  const title = pbVal('plf-title');
+  if (!title) { pbModalMsg('Write what the task is.', true); return; }
+  const old = id ? pbFind(pl.tasks, id) : null, isDone = pbEl('plf-done').checked;
+  const row = { title, day: Math.min(30, Math.max(1, parseInt(pbVal('plf-day'), 10) || 1)), owner: pbVal('plf-owner') || 'Saloni', category: pbVal('plf-cat') || null,
+    details: pbVal('plf-details') || null, notes: pbVal('plf-notes') || null, done: isDone };
+  if (!old || !!old.done !== isDone) Object.assign(row, isDone ? { done_at: new Date().toISOString(), done_by: actorName() } : { done_at: null, done_by: null });
+  if (!old || old.day !== row.day) row.sort = Math.max(0, ...pl.tasks.filter(t => t.day === row.day && t !== old).map(t => num(t.sort))) + 1;
+  if (demoMode) {
+    if (old) Object.assign(old, row, { updated_at: new Date().toISOString() });
+    else pl.tasks.push(Object.assign({ id: 'demo-lt-' + Date.now(), created_at: new Date().toISOString() }, row));
+  } else {
+    const q = old ? sb.from('pebble_launch_tasks').update(row).eq('id', old.id) : sb.from('pebble_launch_tasks').insert(row);
+    const { data, error } = await q.select();
+    if (error) { pbModalMsg(error.code === '23505' ? 'Day ' + row.day + ' already has a task with this exact title.' : 'Not saved: ' + pbErrText(error), true); return; }
+    if (!data || !data.length) { pbModalMsg('Not saved: your access doesn\'t include Pebble Gifts.', true); return; }
+    const i = pl.tasks.findIndex(x => String(x.id) === String(data[0].id));
+    if (i >= 0) pl.tasks[i] = data[0]; else pl.tasks.push(data[0]);
+  }
+  pbCloseModal(); plRender();
+  pbToast(old ? 'Task updated' : 'Task added', 'Day ' + row.day + ' · ' + title);
+}
+async function plDeleteTask(id) {
+  const t = pbFind(pl.tasks, id); if (!t) return;
+  const ok = await pbConfirm('Delete this task?', `<b>${esc(t.title)}</b> (Day ${t.day}) will be removed for everyone. This can't be undone.`, 'Delete', true);
+  if (!ok) return;
+  if (!demoMode) {
+    const { data, error } = await sb.from('pebble_launch_tasks').delete().eq('id', t.id).select();
+    if (error || !data || !data.length) { pbModalMsg('Not deleted: ' + (error ? pbErrText(error) : 'not found or no access.'), true); return; }
+  }
+  pl.tasks = pl.tasks.filter(x => x !== t);
+  pbCloseModal(); plRender();
+}
+// Demo Mode: the same 30-day plan, started 8 days ago (so it's Day 9), with most of the first week ticked off
+// and two Week 1 tasks left open to show the overdue marker. Nothing is read from or written to the network.
+function plDemoData() {
+  const s = plToday(); s.setDate(s.getDate() - 8);
+  const start = plIso(s), at = (day, h) => { const d = plParse(start); d.setDate(d.getDate() + day - 1); d.setHours(h, 20); return d.toISOString(); };
+  const open = new Set(['Get the CA or a lawyer to review the policies', 'Switch Razorpay to live keys once KYC is approved']);
+  const notes = {
+    'Buy pebblegifts.in (and pebblegifts.com if it is free)': '.in bought on Cloudflare for 2 years. .com is parked by someone else: skip for now.',
+    'Sign up on Razorpay and submit KYC': 'Submitted Mon. Razorpay asked for a clearer cancelled cheque, re-uploaded Wed.',
+    'Get the CA or a lawyer to review the policies': 'CA busy until the 22nd. Asked Neha\'s lawyer friend instead, waiting for a reply.',
+    'Switch Razorpay to live keys once KYC is approved': 'KYC still under review. Chase them on Monday.',
+  };
+  const per = {};
+  const tasks = PB_LAUNCH_SEED.map(([day, owner, category, title, details], i) => {
+    per[day] = (per[day] || 0) + 1;
+    const done = (day < 8 && !open.has(title)) || (day === 8 && per[day] === 1);
+    return { id: 'demo-lt-' + i, day, week: plWeek(day), owner, category, title, details, notes: notes[title] || null, done, sort: per[day],
+      done_at: done ? at(day, 11 + (i % 8)) : null, done_by: done ? (owner === 'Claude' ? 'Claude' : 'Saloni Garg') : null, created_at: at(1, 9), updated_at: at(1, 9) };
+  });
+  return { tasks, start };
+}
+
+// ── 6. Forecast (6 months, India + international) ──
+function pfRender() {
+  const out = pbEl('pf-body'), F = PB_FORECAST;
+  if (!F || !Array.isArray(F.months) || !F.months.length) {
+    if (pb.charts.fc) { pb.charts.fc.destroy(); pb.charts.fc = null; }
+    out.innerHTML = `<div class="empty-state"><div class="empty-icon">📈</div><div class="empty-title">Forecast is being prepared</div>
+      <div class="empty-desc">A 6-month forecast for India and international customers (orders, revenue, ad and influencer spend, fees and profit, in low / base / high scenarios) is being put together from market research. It will appear here as soon as it's ready.</div></div>`;
+    return;
+  }
+  const scs = Array.isArray(F.scenarios) && F.scenarios.length ? F.scenarios : ['low', 'base', 'high'];
+  if (!scs.includes(pl.scenario)) pl.scenario = scs.includes('base') ? 'base' : scs[0];
+  const sc = pl.scenario, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const v = (o, k) => { const x = (o || {})[k]; return x == null ? 0 : typeof x === 'object' ? num(x[sc]) : num(x); };
+  const KEYS = ['orders', 'revenue', 'adSpend', 'influencerSpend', 'fees', 'profit'];
+  const tot = mk => { const t = F.totals && F.totals[mk], r = {}; KEYS.forEach(k => { r[k] = t && t[k] != null ? v(t, k) : F.months.reduce((s, m) => s + v(m[mk], k), 0); }); return r; };
+  const TI = tot('india'), TX = tot('intl');
+  TI.spend = TI.adSpend + TI.influencerSpend; TX.spend = TX.adSpend + TX.influencerSpend;
+  const money = n => (n < 0 ? '−' : '') + rupees(Math.abs(n)), cls = n => n < 0 ? ' class="pf-neg"' : '';
+  const stat = (label, k, fmt, sub) => `<div class="pf-stat"><div class="stat-label">${label}</div><div class="stat-value"${cls(TI[k] + TX[k])}>${fmt(TI[k] + TX[k])}</div>
+    <div class="pf-split"><div><span>India</span><b${cls(TI[k])}>${fmt(TI[k])}</b></div><div><span>International</span><b${cls(TX[k])}>${fmt(TX[k])}</b></div></div>${sub ? `<div class="stat-sub">${sub}</div>` : ''}</div>`;
+  const first = F.months[0].label || F.months[0].key, last = F.months[F.months.length - 1].label || F.months[F.months.length - 1].key;
+  const srcLink = s => { if (!s) return '—'; if (/^https?:\/\//.test(s)) return `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>`;
+    const m = (F.sources || []).find(x => x.title === s || (x.title && String(s).includes(x.title))); return m && m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s); };
+  const cell = x => x == null || x === '' ? '—' : esc(typeof x === 'object' ? (x[sc] != null ? x[sc] : JSON.stringify(x)) : x);
+  const row = (o, first) => `<td class="num${first ? ' mkt-start' : ''}">${pbInt(v(o, 'orders'))}</td><td class="num">${money(v(o, 'revenue'))}</td><td class="num">${money(v(o, 'adSpend') + v(o, 'influencerSpend'))}</td><td class="num"${cls(v(o, 'profit'))}>${money(v(o, 'profit'))}</td>`;
+  out.innerHTML = `
+    <div class="pf-top"><div class="view-switcher" role="group" aria-label="Scenario">${scs.map(s => `<button class="view-switch-btn${s === sc ? ' active' : ''}" onclick="pl.scenario='${esc(s)}';plSavePrefs();pfRender()">${esc(cap(s))}</button>`).join('')}</div>
+      <div class="pf-meta">${esc(first)} – ${esc(last)}${F.generatedAt ? ' · prepared ' + esc(pbDate(F.generatedAt)) : ''}</div></div>
+    ${F.currencyNote ? `<div class="pb-note-line">${esc(F.currencyNote)}</div>` : ''}
+    <div class="pf-stats">
+      ${stat('6-month revenue', 'revenue', money)}
+      ${stat('Orders', 'orders', pbInt)}
+      ${stat('Ad + influencer spend', 'spend', money, 'Ads ' + money(TI.adSpend + TX.adSpend) + ' · influencers ' + money(TI.influencerSpend + TX.influencerSpend))}
+      ${stat('Profit', 'profit', money, 'After ads, influencers and payment fees (' + money(TI.fees + TX.fees) + ')')}
+    </div>
+    <div class="chart-card"><div class="card-title">Revenue by month</div><div class="home-card-sub">${esc(cap(sc))} scenario · India and international stacked, with the gifting moments that drive each month</div>
+      <div class="chart-wrap"><canvas id="pf-canvas"></canvas></div>
+      <div class="pf-events">${F.months.map(m => `<div class="pf-ev"><b>${esc(m.label || m.key)}</b>${(m.events || []).length ? (m.events || []).map(esc).join(' · ') : '—'}</div>`).join('')}</div></div>
+    <div class="card"><div class="card-title">Month by month <span class="badge badge-terra">${esc(cap(sc))}</span></div>
+      <div class="orders-table-scroll"><table class="orders-table pf-table"><thead>
+        <tr><th rowspan="2">Month</th><th class="grp mkt-start" colspan="4">India</th><th class="grp mkt-start" colspan="4">International</th></tr>
+        <tr><th class="num mkt-start">Orders</th><th class="num">Revenue</th><th class="num">Ads + infl.</th><th class="num">Profit</th><th class="num mkt-start">Orders</th><th class="num">Revenue</th><th class="num">Ads + infl.</th><th class="num">Profit</th></tr></thead><tbody>
+        ${F.months.map(m => `<tr><td><b style="font-weight:600">${esc(m.label || m.key)}</b></td>${row(m.india, 1)}${row(m.intl, 1)}</tr>`).join('')}
+        <tr class="pb-total"><td>6 months</td>${row(TI, 1)}${row(TX, 1)}</tr></tbody></table></div></div>
+    ${(F.assumptions || []).length ? `<div class="card"><div class="card-title">Assumptions</div><div class="orders-table-scroll"><table class="orders-table pf-table"><thead><tr><th>Assumption</th><th>India</th><th>International</th><th>Source</th></tr></thead><tbody>
+        ${F.assumptions.map(a => `<tr><td class="wrap"><b style="font-weight:600">${esc(a.label || '')}</b></td><td class="wrap">${cell(a.india)}</td><td class="wrap">${cell(a.intl)}</td><td class="wrap pf-src">${srcLink(a.source)}</td></tr>`).join('')}
+      </tbody></table></div></div>` : ''}
+    ${(F.sources || []).length ? `<div class="card"><div class="card-title">Sources</div><ol class="pf-caveats pf-src">${F.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>` : esc(s.title || '')}</li>`).join('')}</ol></div>` : ''}
+    ${(F.caveats || []).length ? `<div class="card"><div class="card-title">Caveats</div><ul class="pf-caveats">${F.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}`;
+  if (window.Chart) {
+    const short = s => String(s || '').length > 16 ? String(s).slice(0, 15) + '…' : String(s || '');
+    const narrow = window.innerWidth < 640;   // phones: month only (the events are listed under the chart)
+    pb.charts.fc = renderChart('pf-canvas', pb.charts.fc, {
+      type: 'bar',
+      data: { labels: F.months.map(m => narrow ? String(m.label || m.key).split(' ')[0] : [m.label || m.key, short((m.events || [])[0])]), datasets: [
+        { label: 'India', data: F.months.map(m => v(m.india, 'revenue')), backgroundColor: CHART_COLORS[0], borderRadius: 4, stack: 'r' },
+        { label: 'International', data: F.months.map(m => v(m.intl, 'revenue')), backgroundColor: CHART_COLORS[1], borderRadius: 4, stack: 'r' }] },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } },
+          tooltip: { callbacks: { title: it => { const m = F.months[it[0].dataIndex]; return (m.label || m.key) + ((m.events || []).length ? ' · ' + m.events.join(', ') : ''); },
+            label: it => ' ' + it.dataset.label + ': ' + rupees(it.raw), footer: it => 'Total: ' + rupees(it.reduce((s, x) => s + num(x.raw), 0)) } } },
+        scales: { x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: false, font: { size: 10.5 } } },
+          y: { stacked: true, beginAtZero: true, ticks: { callback: x => rupees(x) } } } },
+    });
+  }
 }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
