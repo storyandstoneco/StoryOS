@@ -1006,6 +1006,8 @@
     @media (max-width: 768px) { .home-recent-row { grid-template-columns: 1fr; } .hb-row { grid-template-columns: minmax(0, 110px) 1fr auto; } }
 
     /* ── PEBBLE GIFTS (sister brand: gift websites at pebblegifts.in) ── */
+    .nav-btn[data-tab="planner"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4'/%3E%3C/svg%3E"); }
+    .nav-btn[data-tab="ideas"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z'/%3E%3Cpath d='M15 3v5a1 1 0 0 0 1 1h5M7 12h6M7 16h8'/%3E%3C/svg%3E"); }
     .nav-btn[data-tab="pebble"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E"); }
     .pb-tabs { overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
     .pb-tabs::-webkit-scrollbar { display: none; }
@@ -1256,6 +1258,78 @@
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+<style>
+/* ── Founder’s Space ── */
+.fs-btn { border: 1px solid var(--border-strong); background: #fff; color: var(--text); border-radius: 99px; padding: 7px 14px; font: 500 13px "Jost", sans-serif; cursor: pointer; }
+.fs-btn:hover { background: var(--tint); } .fs-btn.pri { background: var(--terra); border-color: var(--terra); color: #fff; } .fs-btn.pri:hover { background: var(--terra-dark); }
+.fs-mnav .fs-btn { min-width: 36px; }
+.fs-dim { color: var(--text-mid); }
+.fs-setup h3 { margin: 0 0 8px; } .fs-setup code { background: var(--tint); padding: 1px 6px; border-radius: 6px; }
+.fs-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.fs-mnav { display: flex; align-items: center; gap: 8px; } .fs-mnav h2 { margin: 0 6px; font-size: 28px; min-width: 220px; text-align: center; color: var(--navy); }
+.fs-stats { display: flex; align-items: center; gap: 14px; } .fs-stats b { font: 600 26px 'Playfair Display', serif; color: var(--terra); } .fs-stats b small { font-size: 15px; color: var(--text-mid); }
+.fs-stats span { display: block; font-size: 12px; color: var(--text-mid); margin-top: -4px; }
+.fs-bar { width: 160px; height: 8px; border-radius: 8px; background: var(--tint-2); overflow: hidden; } .fs-bar i { display: block; height: 100%; background: var(--green); border-radius: 8px; transition: width .4s; }
+.fs-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.fs-chip { border: 1px solid var(--border-strong); background: #fff; border-radius: 99px; padding: 6px 14px; font: 500 13px 'Jost', sans-serif; color: var(--text); cursor: pointer; }
+.fs-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fs-chip.ss::before, .fs-chip.pb::before, .fs-chip.both::before, .fs-chip.me::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--dot); }
+:is(.fs-it,.fs-chip).ss { --dot: #72300A; --dotbg: #F6EEE8; } :is(.fs-it,.fs-chip).pb { --dot: #36597D; --dotbg: #E5EDF6; } :is(.fs-it,.fs-chip).both { --dot: #6A4A78; --dotbg: #EFE8F3; } :is(.fs-it,.fs-chip).me { --dot: #2F6B4F; --dotbg: #E5F1EA; }
+.fs-demo { font-size: 12px; color: var(--amber); background: var(--amber-bg); padding: 4px 10px; border-radius: 99px; }
+.fs-overdue { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--red-bg); color: var(--red); border-radius: var(--r-sm); padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.fs-wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; } .fs-wk span { font: 600 11px 'Jost', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); padding-left: 8px; }
+.fs-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.fs-day { background: #fff; border: 1px solid var(--border); border-radius: 12px; min-height: 150px; padding: 8px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, background .15s; }
+.fs-day.wknd { background: #FDFBF9; } .fs-day.out { opacity: .45; } .fs-day.today { border: 2px solid var(--terra); box-shadow: 0 6px 18px -10px rgba(114,48,10,.5); }
+.fs-day.drop { background: var(--tint); border-color: var(--terra); border-style: dashed; }
+.fs-dh { display: flex; align-items: center; gap: 6px; } .fs-dn { font: 600 17px 'Playfair Display', serif; color: var(--navy); flex: 1; } .fs-dn small { display: none; font: 500 11px 'Jost', sans-serif; color: var(--text-mid); margin-left: 6px; }
+.fs-day.today .fs-dn { color: var(--terra); }
+.fs-cnt { font-size: 11px; font-weight: 600; color: var(--text-mid); background: var(--grey-bg); border-radius: 99px; padding: 1px 7px; } .fs-cnt.all { color: var(--green); background: var(--green-bg); }
+.fs-add { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--tint); color: var(--terra); font-size: 17px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.fs-day:hover .fs-add, .fs-day.today .fs-add { opacity: 1; } @media (hover: none) { .fs-add { opacity: 1; } }
+.fs-items { display: flex; flex-direction: column; gap: 4px; }
+.fs-it { display: flex; align-items: flex-start; gap: 6px; padding: 5px 7px; border-radius: 8px; background: var(--dotbg); border-left: 3px solid var(--dot); font-size: 12.5px; line-height: 1.3; cursor: grab; }
+.fs-it input { margin: 1px 0 0; accent-color: var(--dot); flex: none; cursor: pointer; width: 14px; height: 14px; }
+.fs-it span { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+.fs-it.done { opacity: .55; } .fs-it.done span { text-decoration: line-through; }
+.fs-day.past .fs-it:not(.done) { box-shadow: inset 0 0 0 1px rgba(163,58,43,.35); }
+.fs-new { display: flex; flex-direction: column; gap: 4px; } .fs-new[hidden] { display: none; } .fs-new input, .fs-new select { width: 100%; font: 13px 'Jost', sans-serif; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 8px; }
+.fs-tip { font-size: 12.5px; margin-top: 12px; }
+@media (max-width: 860px) {
+  .fs-wk { display: none; } .fs-grid { grid-template-columns: 1fr; gap: 8px; }
+  .fs-day { min-height: 0; } .fs-day.out { display: none; } .fs-dn small { display: inline; }
+  .fs-mnav h2 { font-size: 22px; min-width: 0; } .fs-it { font-size: 14px; padding: 8px 10px; } .fs-it input { width: 18px; height: 18px; }
+}
+#fs-modal { position: fixed; inset: 0; background: rgba(43,20,6,.45); display: none; align-items: center; justify-content: center; z-index: 400; padding: 16px; }
+#fs-modal.show { display: flex; }
+.fs-mbox { background: #fff; border-radius: var(--r-lg); padding: 22px; width: min(460px, 100%); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 12px; }
+.fs-mbox h3 { margin: 0; } .fs-mbox label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-mid); font-weight: 500; }
+.fs-mbox input, .fs-mbox select, .fs-mbox textarea { font: 14px 'Jost', sans-serif; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); }
+.fs-mbox .fs-ck { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; color: var(--text); }
+.fs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fs-mact { display: flex; gap: 8px; align-items: center; } .fs-mact span { flex: 1; } .fs-del { color: var(--red) !important; }
+#fs-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; z-index: 500; transition: .25s; pointer-events: none; }
+#fs-toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* ideas board */
+.fs-itool { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.fs-newnote { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(0,0,0,.08); font-size: 18px; color: rgba(0,0,0,.45); cursor: pointer; box-shadow: 0 2px 6px -2px rgba(0,0,0,.2); transform: rotate(-3deg); }
+.fs-newnote:nth-child(odd) { transform: rotate(3deg); } .fs-newnote:hover { transform: scale(1.1); }
+.fs-icount { margin-left: auto; font-size: 13px; color: var(--text-mid); }
+.fs-boardwrap { height: calc(100vh - 210px); min-height: 420px; overflow: auto; border-radius: var(--r); border: 1px solid var(--border); background: #FBF8F4; }
+.fs-board { position: relative; width: 2400px; height: 1640px; background-image: radial-gradient(circle, #DDD0C5 1.2px, transparent 1.3px); background-size: 26px 26px; }
+.fs-empty { position: absolute; left: 40px; top: 40px; max-width: 360px; font: italic 17px 'Playfair Display', serif; color: var(--text-mid); }
+.fs-note { position: absolute; width: 220px; min-height: 190px; display: flex; flex-direction: column; border-radius: 3px 3px 14px 3px; box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 10px 18px -10px rgba(43,20,6,.45); transform: rotate(-.8deg); transition: box-shadow .15s, transform .15s; touch-action: none; cursor: grab; }
+.fs-note:nth-child(3n) { transform: rotate(1deg); } .fs-note:nth-child(3n+1) { transform: rotate(-1.5deg); }
+.fs-note.dragging { transform: rotate(0) scale(1.04); box-shadow: 0 24px 40px -16px rgba(43,20,6,.55); cursor: grabbing; }
+.fs-nh { display: flex; align-items: center; gap: 4px; padding: 6px 6px 0 8px; } .fs-grip { color: rgba(0,0,0,.3); font-size: 12px; letter-spacing: -2px; }
+.fs-ntag { flex: 1; min-width: 0; border: 0; background: rgba(255,255,255,.45); border-radius: 6px; font: 500 11px 'Jost', sans-serif; padding: 2px 4px; color: rgba(0,0,0,.6); cursor: pointer; }
+.fs-sw { display: none; gap: 3px; } .fs-note:hover .fs-sw, .fs-note:focus-within .fs-sw { display: flex; }
+.fs-sw i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); cursor: pointer; }
+.fs-nx { border: 0; background: none; font-size: 18px; line-height: 1; color: rgba(0,0,0,.35); cursor: pointer; padding: 0 3px; } .fs-nx:hover { color: var(--red); }
+.fs-note textarea { flex: 1; border: 0; background: transparent; resize: none; padding: 8px 12px 14px; font: 500 15px/1.4 'Jost', sans-serif; color: #2B2118; min-height: 150px; outline: none; cursor: text; touch-action: auto; }
+:is(.fs-note,.fs-newnote,.fs-sw i).yellow { background: #FCEFA6; } :is(.fs-note,.fs-newnote,.fs-sw i).pink { background: #F9CFD6; } :is(.fs-note,.fs-newnote,.fs-sw i).blue { background: #CFE3F5; } :is(.fs-note,.fs-newnote,.fs-sw i).green { background: #D3EBC9; } :is(.fs-note,.fs-newnote,.fs-sw i).lavender { background: #E1D6F2; } :is(.fs-note,.fs-newnote,.fs-sw i).peach { background: #F9D9BF; }
+@media (max-width: 760px) { .fs-boardwrap { height: calc(100vh - 230px); } .fs-sw { display: flex; } }
+</style>
 </head>
 <body>
 
@@ -1337,6 +1411,10 @@
         <div class="nav-group"><div class="nav-group-label">Overview</div>
           <button class="nav-btn active" data-tab="home"    onclick="showTab('home',this)">Home</button>
           <button class="nav-btn"        data-tab="notifications"    onclick="showTab('notifications',this)">Notifications<span class="nav-badge" id="notif-badge"></span></button>
+        </div>
+        <div class="nav-group" id="nav-founder"><div class="nav-group-label">Founder&rsquo;s Space</div>
+          <button class="nav-btn"        data-tab="planner"          onclick="showTab('planner',this)">Launch Planner</button>
+          <button class="nav-btn"        data-tab="ideas"            onclick="showTab('ideas',this)">Ideas Board</button>
         </div>
         <div class="nav-group"><div class="nav-group-label">Orders &amp; Money</div>
           <button class="nav-btn"        data-tab="orders"  onclick="showTab('orders',this)">Orders</button>
@@ -1973,6 +2051,8 @@
         </div>
 
         <!-- ── PEBBLE GIFTS (sister brand: gift websites, pebblegifts.in) ── -->
+        <div class="tab-pane" id="tab-planner"><div id="fs-planner"></div></div>
+        <div class="tab-pane" id="tab-ideas"><div id="fs-ideas"></div></div>
         <div class="tab-pane" id="tab-pebble">
           <div class="sub-tabs pb-tabs" id="pb-tabs">
             <button class="sub-tab active" data-v="overview" onclick="pbSetView('overview')">Overview</button>
@@ -2480,7 +2560,7 @@ const TAB_TITLES = {
   tasks:'Tasks', social:'Social Media Calendar',
   products:'Products', b2b:'B2B Outreach', team:'Team',
   'social-insights':'Social Insights', website:'Website Analytics', conversations:'Conversations',
-  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat', pebble:'Pebble Gifts',
+  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat', pebble:'Pebble Gifts', planner:'Launch Planner', ideas:'Ideas Board',
 };
 
 // ── CLOCK ─────────────────────────────────────
@@ -2665,7 +2745,7 @@ function applyPermissions() {
   if (!currentUser) return;
   document.querySelectorAll('.sidebar-nav .nav-btn[data-tab]').forEach(btn => {
     const tab = btn.getAttribute('data-tab');
-    if (tab === 'team-access') { btn.style.display = currentUser.isAdmin ? '' : 'none'; return; }
+    if (tab === 'team-access' || tab === 'planner' || tab === 'ideas') { btn.style.display = currentUser.isAdmin ? '' : 'none'; return; } // Founder's Space is the owner's private area
     if (tab === 'chat') { btn.style.display = ''; return; } // Team Chat is open to every signed-in member
     btn.style.display = (currentUser.isAdmin || currentUser.modules.has(tab)) ? '' : 'none';
   });
@@ -2732,6 +2812,8 @@ function showTab(id, btn) {
   if (id === 'documents') renderDocuments();
   if (id === 'website') renderWebsite();
   if (id === 'pebble') pbOnOpen();
+  if (id === 'planner') fsPlannerOpen();
+  if (id === 'ideas') fsIdeasOpen();
   document.body.classList.toggle('tc-active', id === 'chat');
   if (id === 'chat') tcOnOpen();
   // placeholder: social-insights and conversations have no async init needed
@@ -7793,6 +7875,235 @@ function switchConversations(pane, btn) {
   document.querySelectorAll('#tab-conversations .sub-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
 }
+
+// ── FOUNDER'S SPACE: Launch Planner (big calendar) + Ideas Board (sticky notes) ──
+// Private to whoever is signed in (Supabase RLS: owner_email = my_email()); 15-founder-space.sql.
+// Only admins see it in the sidebar. In Demo Mode it runs on sample data and saves nothing.
+const FS_BIZ = ['Story & Stone', 'Pebble', 'Both', 'Personal'];
+const FS_BIZ_CLS = { 'Story & Stone': 'ss', 'Pebble': 'pb', 'Both': 'both', 'Personal': 'me' };
+const FS_COLORS = ['yellow', 'pink', 'blue', 'green', 'lavender', 'peach'];
+const fs = { loaded: false, loading: false, missing: false, items: [], ideas: [], month: null, filter: 'All', lastBiz: 'Story & Stone', drag: null, zTop: 1 };
+const fsEl = id => document.getElementById(id);
+const fsYmd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const fsToday = () => fsYmd(new Date());
+function fsToast(t) {
+  let el = fsEl('fs-toast'); if (!el) { el = document.createElement('div'); el.id = 'fs-toast'; document.body.appendChild(el); }
+  el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function fsDemoData() {
+  const t = new Date(), d = n => { const x = new Date(t); x.setDate(x.getDate() + n); return fsYmd(x); };
+  let k = 0; const it = (day, title, business, done) => ({ id: 'demo' + (k++), day, title, business, done: !!done, notes: '', sort: k });
+  return {
+    items: [it(d(-3), 'Finalise magazine price list', 'Story & Stone', 1), it(d(-2), 'Shoot product photos for Pebble', 'Pebble', 1), it(d(-1), 'Write Instagram launch captions', 'Both'),
+      it(d(0), 'Call CA about GST registration', 'Both'), it(d(0), 'Test checkout end to end', 'Story & Stone', 1), it(d(0), 'Gym', 'Personal'),
+      it(d(1), 'Order packaging samples', 'Pebble'), it(d(2), 'Send 10 wedding planner emails', 'Story & Stone'), it(d(3), 'Launch reel #1', 'Pebble'),
+      it(d(5), 'Website goes live', 'Story & Stone'), it(d(7), 'Pebble soft launch to friends', 'Pebble'), it(d(10), 'Review first week numbers', 'Both')],
+    ideas: [{ id: 'di1', body: 'Valentine\'s bundle: couple magazine + Pebble gift box', color: 'pink', business: 'Both', x: 40, y: 40, z: 1 },
+      { id: 'di2', body: 'Corporate Diwali hampers with a custom mini-magazine?', color: 'yellow', business: 'Story & Stone', x: 300, y: 70, z: 2 },
+      { id: 'di3', body: 'Reel idea: unboxing in one take, no talking', color: 'blue', business: 'Pebble', x: 560, y: 30, z: 3 },
+      { id: 'di4', body: 'Ask the first 20 customers for a video review → 10% off next order', color: 'green', business: 'Both', x: 170, y: 290, z: 4 }]
+  };
+}
+async function fsLoad(force) {
+  if (fs.loading || (fs.loaded && !force && fs.demoFlag === demoMode)) return;
+  fs.demoFlag = demoMode; fs.loaded = false; fs.missing = false;
+  if (demoMode || !sb) { const d = fsDemoData(); fs.items = d.items; fs.ideas = d.ideas; fs.loaded = true; fs.demo = true; return; }
+  fs.loading = true; fs.demo = false;
+  try {
+    const [a, b] = await Promise.all([
+      sb.from('founder_plan_items').select('*').order('day').order('sort').order('created_at'),
+      sb.from('founder_ideas').select('*').order('z')]);
+    const err = a.error || b.error;
+    if (err) { fs.missing = /does not exist|schema cache|PGRST205|42P01/i.test(err.message + ' ' + (err.code || '')); if (!fs.missing) fsToast('Couldn\'t load your space: ' + err.message); }
+    else { fs.items = a.data || []; fs.ideas = b.data || []; fs.missing = false; fs.loaded = true; }
+  } finally { fs.loading = false; }
+  fs.zTop = Math.max(1, ...fs.ideas.map(n => n.z || 1));
+}
+async function fsSave(table, op, row, id) {
+  if (fs.demo) return { data: Object.assign({ id: 'demo' + Date.now() + Math.random().toString(36).slice(2, 6) }, row) };
+  let q = sb.from(table);
+  q = op === 'insert' ? q.insert(row).select().single() : op === 'update' ? q.update(row).eq('id', id).select().single() : q.delete().eq('id', id);
+  const r = await q; if (r.error) fsToast('Not saved: ' + r.error.message); return r;
+}
+function fsMissingHtml() {
+  return `<div class="card fs-setup"><h3>One step to switch this on</h3><p>Your Founder's Space needs its private tables. In Supabase open <b>SQL Editor → New query</b>, paste <code>15-founder-space.sql</code> and click <b>Run</b>. Then reload StoryOS.</p><p class="fs-dim">Until then you can try it in Demo Mode (Settings → Demo Mode).</p></div>`;
+}
+
+/* ---------- Launch Planner ---------- */
+async function fsPlannerOpen() {
+  if (!fs.month) { const t = new Date(); fs.month = new Date(t.getFullYear(), t.getMonth(), 1); }
+  if (!fs.loaded || fs.demoFlag !== demoMode) { fsEl('fs-planner').innerHTML = '<div class="card fs-dim">Loading your planner…</div>'; await fsLoad(); }
+  fsRenderPlanner();
+}
+function fsMonthShift(n) { if (n === 0) { const t = new Date(); fs.month = new Date(t.getFullYear(), t.getMonth(), 1); } else fs.month = new Date(fs.month.getFullYear(), fs.month.getMonth() + n, 1); fsRenderPlanner(); }
+function fsSetFilter(f) { fs.filter = f; fsRenderPlanner(); }
+const fsShown = i => fs.filter === 'All' || i.business === fs.filter || (i.business === 'Both' && (fs.filter === 'Story & Stone' || fs.filter === 'Pebble'));
+function fsRenderPlanner() {
+  const root = fsEl('fs-planner'); if (!root) return;
+  if (fs.missing) { root.innerHTML = fsMissingHtml(); return; }
+  const m = fs.month, y = m.getFullYear(), mo = m.getMonth(), today = fsToday();
+  const first = new Date(y, mo, 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  const last = new Date(y, mo + 1, 0), cells = Math.ceil(((first.getDay() + 6) % 7 + last.getDate()) / 7) * 7;
+  const monthKey = y + '-' + String(mo + 1).padStart(2, '0');
+  const inMonth = fs.items.filter(i => i.day.startsWith(monthKey) && fsShown(i));
+  const done = inMonth.filter(i => i.done).length;
+  const overdue = fs.items.filter(i => !i.done && i.day < today && fsShown(i));
+  const byDay = {}; fs.items.filter(fsShown).forEach(i => (byDay[i.day] = byDay[i.day] || []).push(i));
+  const chip = b => `<button class="fs-chip ${fs.filter === b ? 'on' : ''} ${FS_BIZ_CLS[b] || ''}" onclick="fsSetFilter('${b}')">${b === 'All' ? 'Everything' : esc(b)}</button>`;
+  let grid = '';
+  for (let k = 0; k < cells; k++) {
+    const d = new Date(start); d.setDate(start.getDate() + k); const key = fsYmd(d), list = (byDay[key] || []).slice().sort((a, b) => (a.done - b.done) || (a.sort - b.sort));
+    const cls = ['fs-day', d.getMonth() !== mo ? 'out' : '', key === today ? 'today' : '', key < today ? 'past' : '', (d.getDay() === 0 || d.getDay() === 6) ? 'wknd' : ''].join(' ');
+    const all = list.length, dn = list.filter(i => i.done).length;
+    grid += `<div class="${cls}" data-day="${key}" ondragover="fsDragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="fsDrop(event,'${key}')">
+      <div class="fs-dh"><span class="fs-dn">${d.getDate()}<small>${d.toLocaleDateString('en-IN', { weekday: 'short' })}${d.getDate() === 1 || k === 0 ? ' · ' + d.toLocaleDateString('en-IN', { month: 'short' }) : ''}</small></span>${all ? `<span class="fs-cnt ${dn === all ? 'all' : ''}">${dn}/${all}</span>` : ''}<button class="fs-add" title="Add to this day" onclick="fsAddOpen('${key}')">+</button></div>
+      <div class="fs-items">${list.map(i => `<div class="fs-it ${i.done ? 'done' : ''} ${FS_BIZ_CLS[i.business]}" draggable="true" ondragstart="fsDragStart(event,'${i.id}')">
+        <input type="checkbox" ${i.done ? 'checked' : ''} onchange="fsToggle('${i.id}', this.checked)" aria-label="Done">
+        <span onclick="fsEdit('${i.id}')" title="${esc(i.notes || 'Click to edit')}">${esc(i.title)}</span></div>`).join('')}</div>
+      <div class="fs-new" data-new="${key}" hidden><input placeholder="What needs doing?" maxlength="500" onkeydown="fsAddKey(event,'${key}')"><select>${FS_BIZ.map(b => `<option ${b === (fs.filter !== 'All' ? fs.filter : fs.lastBiz) ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+    </div>`;
+  }
+  root.innerHTML = `
+    <div class="fs-head">
+      <div class="fs-mnav"><button class="fs-btn" onclick="fsMonthShift(-1)" aria-label="Previous month">‹</button><h2>${m.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</h2><button class="fs-btn" onclick="fsMonthShift(1)" aria-label="Next month">›</button><button class="fs-btn" onclick="fsMonthShift(0)">Today</button></div>
+      <div class="fs-stats"><div><b>${done}<small>/${inMonth.length}</small></b><span>done this month</span></div><div class="fs-bar"><i style="width:${inMonth.length ? done / inMonth.length * 100 : 0}%"></i></div></div>
+    </div>
+    <div class="fs-chips">${['All', ...FS_BIZ].map(chip).join('')}${fs.demo ? '<span class="fs-demo">Demo: changes aren\'t saved</span>' : ''}</div>
+    ${overdue.length ? `<div class="fs-overdue"><span>⏰ <b>${overdue.length}</b> thing${overdue.length > 1 ? 's' : ''} from earlier days ${overdue.length > 1 ? 'aren\'t' : 'isn\'t'} done yet</span><button class="fs-btn" onclick="fsMoveOverdue()">Move ${overdue.length > 1 ? 'all' : 'it'} to today</button></div>` : ''}
+    <div class="fs-wk">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span>${w}</span>`).join('')}</div>
+    <div class="fs-grid">${grid}</div>
+    <p class="fs-dim fs-tip">Tap <b>+</b> on a day to add, tick to mark done, tap a task to edit it, drag a task to another day to move it.</p>`;
+}
+function fsAddOpen(day) {
+  document.querySelectorAll('.fs-new').forEach(n => { if (n.dataset.new !== day) n.hidden = true; });
+  const box = document.querySelector(`.fs-new[data-new="${day}"]`); if (!box) return;
+  box.hidden = false; box.querySelector('input').focus();
+}
+async function fsAddKey(ev, day) {
+  if (ev.key === 'Escape') { ev.target.parentElement.hidden = true; return; }
+  if (ev.key !== 'Enter') return;
+  const title = ev.target.value.trim(); if (!title) return;
+  const business = ev.target.parentElement.querySelector('select').value; fs.lastBiz = business;
+  const sort = fs.items.filter(i => i.day === day).length;
+  ev.target.value = '';
+  const r = await fsSave('founder_plan_items', 'insert', { day, title, business, sort, done: false });
+  if (r.data) { fs.items.push(Object.assign({ notes: '', done: false }, r.data)); fsRenderPlanner(); fsAddOpen(day); }
+}
+async function fsToggle(id, on) {
+  const i = fs.items.find(x => String(x.id) === id); if (!i) return;
+  i.done = on; fsRenderPlanner();
+  const r = await fsSave('founder_plan_items', 'update', { done: on }, id);
+  if (r.error) { i.done = !on; fsRenderPlanner(); }
+  else if (on) { const left = fs.items.filter(x => x.day === i.day && !x.done).length; if (!left) fsToast('Everything for that day is done 🎉'); }
+}
+function fsDragStart(ev, id) { fs.drag = id; ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', id); } catch (e) { } }
+function fsDragOver(ev) { if (!fs.drag) return; ev.preventDefault(); ev.currentTarget.classList.add('drop'); }
+async function fsDrop(ev, day) {
+  ev.preventDefault(); ev.currentTarget.classList.remove('drop');
+  const i = fs.items.find(x => String(x.id) === fs.drag); fs.drag = null; if (!i || i.day === day) return;
+  const was = i.day; i.day = day; fsRenderPlanner();
+  const r = await fsSave('founder_plan_items', 'update', { day }, i.id); if (r.error) { i.day = was; fsRenderPlanner(); }
+}
+async function fsMoveOverdue() {
+  const t = fsToday(), list = fs.items.filter(i => !i.done && i.day < t && fsShown(i));
+  list.forEach(i => i.day = t); fsRenderPlanner();
+  if (!fs.demo) { const { error } = await sb.from('founder_plan_items').update({ day: t }).in('id', list.map(i => i.id)); if (error) { fsToast('Not saved: ' + error.message); fs.loaded = false; fsPlannerOpen(); return; } }
+  fsToast(`Moved ${list.length} to today`);
+}
+function fsEdit(id) {
+  const i = fs.items.find(x => String(x.id) === id); if (!i) return;
+  const mo = fsEl('fs-modal');
+  mo.innerHTML = `<div class="fs-mbox" role="dialog" aria-label="Edit task"><h3>Edit</h3>
+    <label>Task<input id="fs-e-title" maxlength="500" value="${esc(i.title)}"></label>
+    <div class="fs-2"><label>Day<input type="date" id="fs-e-day" value="${i.day}"></label><label>For<select id="fs-e-biz">${FS_BIZ.map(b => `<option ${b === i.business ? 'selected' : ''}>${b}</option>`).join('')}</select></label></div>
+    <label>Notes<textarea id="fs-e-notes" rows="4" maxlength="4000" placeholder="Links, details, who to call…">${esc(i.notes || '')}</textarea></label>
+    <label class="fs-ck"><input type="checkbox" id="fs-e-done" ${i.done ? 'checked' : ''}> Done</label>
+    <div class="fs-mact"><button class="fs-btn fs-del" onclick="fsDelete('${id}')">Delete</button><span></span><button class="fs-btn" onclick="fsCloseModal()">Cancel</button><button class="fs-btn pri" onclick="fsEditSave('${id}')">Save</button></div></div>`;
+  mo.classList.add('show'); fsEl('fs-e-title').focus();
+}
+function fsCloseModal() { fsEl('fs-modal').classList.remove('show'); }
+async function fsEditSave(id) {
+  const i = fs.items.find(x => String(x.id) === id); if (!i) return;
+  const row = { title: fsEl('fs-e-title').value.trim(), day: fsEl('fs-e-day').value, business: fsEl('fs-e-biz').value, notes: fsEl('fs-e-notes').value.trim() || null, done: fsEl('fs-e-done').checked };
+  if (!row.title || !row.day) return fsToast('A task needs a title and a day');
+  const r = await fsSave('founder_plan_items', 'update', row, id); if (r.error) return;
+  Object.assign(i, row); fsCloseModal(); fsRenderPlanner();
+}
+async function fsDelete(id) {
+  if (!confirm('Delete this task?')) return;
+  const r = await fsSave('founder_plan_items', 'delete', null, id); if (r.error) return;
+  fs.items = fs.items.filter(x => String(x.id) !== id); fsCloseModal(); fsRenderPlanner();
+}
+
+/* ---------- Ideas Board ---------- */
+async function fsIdeasOpen() {
+  if (!fs.loaded || fs.demoFlag !== demoMode) { fsEl('fs-ideas').innerHTML = '<div class="card fs-dim">Loading your board…</div>'; await fsLoad(); }
+  fsRenderIdeas();
+}
+function fsNoteHtml(n) {
+  return `<div class="fs-note ${n.color}" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px;z-index:${n.z || 1}" onpointerdown="fsNoteDown(event,'${n.id}')">
+    <div class="fs-nh"><span class="fs-grip" title="Drag to move">⋮⋮</span>
+      <select class="fs-ntag" onchange="fsNoteSet('${n.id}',{business:this.value||null})" title="Which business?"><option value="">No tag</option>${FS_BIZ.map(b => `<option ${b === n.business ? 'selected' : ''}>${b}</option>`).join('')}</select>
+      <span class="fs-sw">${FS_COLORS.map(c => `<i class="${c}" title="${c}" onclick="fsNoteSet('${n.id}',{color:'${c}'})"></i>`).join('')}</span>
+      <button class="fs-nx" title="Delete note" onclick="fsNoteDelete('${n.id}')">×</button></div>
+    <textarea placeholder="Write an idea…" maxlength="4000" oninput="fsNoteType('${n.id}',this.value)">${esc(n.body || '')}</textarea></div>`;
+}
+function fsRenderIdeas() {
+  const root = fsEl('fs-ideas'); if (!root) return;
+  if (fs.missing) { root.innerHTML = fsMissingHtml(); return; }
+  root.innerHTML = `<div class="fs-itool"><span class="fs-dim">New note</span>${FS_COLORS.map(c => `<button class="fs-newnote ${c}" title="Add a ${c} note" onclick="fsNoteAdd('${c}')">+</button>`).join('')}
+      <span class="fs-icount">${fs.ideas.length} idea${fs.ideas.length === 1 ? '' : 's'}</span><button class="fs-btn" onclick="fsTidy()">Tidy up</button>${fs.demo ? '<span class="fs-demo">Demo: changes aren\'t saved</span>' : ''}</div>
+    <div class="fs-boardwrap" id="fs-boardwrap"><div class="fs-board" id="fs-board">${fs.ideas.map(fsNoteHtml).join('')}
+      ${fs.ideas.length ? '' : '<div class="fs-empty">Your board is empty. Add a sticky note above and start dumping ideas, then drag them into groups.</div>'}</div></div>`;
+}
+async function fsNoteAdd(color) {
+  const w = fsEl('fs-boardwrap'), x = Math.round(w.scrollLeft + Math.min(w.clientWidth - 240, 60 + Math.random() * 200)), y = Math.round(w.scrollTop + 40 + Math.random() * 120);
+  const r = await fsSave('founder_ideas', 'insert', { body: '', color, x: Math.max(10, x), y, z: ++fs.zTop });
+  if (!r.data) return;
+  fs.ideas.push(r.data); fsRenderIdeas();
+  const ta = document.querySelector(`.fs-note[data-id="${r.data.id}"] textarea`); if (ta) ta.focus();
+}
+const fsTypeT = {};
+function fsNoteType(id, v) {
+  const n = fs.ideas.find(x => String(x.id) === id); if (!n) return; n.body = v;
+  clearTimeout(fsTypeT[id]); fsTypeT[id] = setTimeout(() => fsSave('founder_ideas', 'update', { body: v }, id), 600);
+}
+async function fsNoteSet(id, patch) {
+  const n = fs.ideas.find(x => String(x.id) === id); if (!n) return; Object.assign(n, patch);
+  const el = document.querySelector(`.fs-note[data-id="${id}"]`); if (el && patch.color) { FS_COLORS.forEach(c => el.classList.remove(c)); el.classList.add(patch.color); }
+  await fsSave('founder_ideas', 'update', patch, id);
+}
+async function fsNoteDelete(id) {
+  const n = fs.ideas.find(x => String(x.id) === id); if (!n) return;
+  if (n.body.trim() && !confirm('Delete this note?')) return;
+  const r = await fsSave('founder_ideas', 'delete', null, id); if (r.error) return;
+  fs.ideas = fs.ideas.filter(x => String(x.id) !== id); fsRenderIdeas();
+}
+function fsNoteDown(ev, id) {
+  if (ev.target.closest('textarea,select,button,.fs-sw')) {
+    const n = fs.ideas.find(x => String(x.id) === id), el = ev.currentTarget;
+    if (n && (n.z || 0) < fs.zTop) { n.z = ++fs.zTop; el.style.zIndex = n.z; fsSave('founder_ideas', 'update', { z: n.z }, id); }
+    return;
+  }
+  const el = ev.currentTarget, n = fs.ideas.find(x => String(x.id) === id); if (!n) return;
+  ev.preventDefault(); el.setPointerCapture(ev.pointerId);
+  n.z = ++fs.zTop; el.style.zIndex = n.z; el.classList.add('dragging');
+  const sx = ev.clientX, sy = ev.clientY, ox = n.x, oy = n.y;
+  const move = e => { n.x = Math.max(0, Math.min(2160, Math.round(ox + e.clientX - sx))); n.y = Math.max(0, Math.min(1400, Math.round(oy + e.clientY - sy))); el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; };
+  const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('dragging'); fsSave('founder_ideas', 'update', { x: n.x, y: n.y, z: n.z }, id); };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+async function fsTidy() {
+  const w = fsEl('fs-boardwrap'), cols = Math.max(1, Math.floor((w.clientWidth - 20) / 250));
+  const order = FS_BIZ.concat([null]);
+  const list = fs.ideas.slice().sort((a, b) => order.indexOf(a.business || null) - order.indexOf(b.business || null) || (a.z - b.z));
+  list.forEach((n, k) => { n.x = 20 + (k % cols) * 250; n.y = 20 + Math.floor(k / cols) * 230; });
+  fsRenderIdeas();
+  if (!fs.demo) await Promise.all(list.map(n => sb.from('founder_ideas').update({ x: n.x, y: n.y }).eq('id', n.id)));
+  fsToast('Tidied up, grouped by business');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fsEl('fs-modal') && fsEl('fs-modal').classList.contains('show')) fsCloseModal(); });
 </script>
+<div id="fs-modal" onclick="if(event.target===this)fsCloseModal()"></div>
 </body>
 </html>
