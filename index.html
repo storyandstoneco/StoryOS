@@ -1008,6 +1008,7 @@
     /* ── PEBBLE GIFTS (sister brand: gift websites at pebblegifts.in) ── */
     .nav-btn[data-tab="planner"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4'/%3E%3C/svg%3E"); }
     .nav-btn[data-tab="ideas"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z'/%3E%3Cpath d='M15 3v5a1 1 0 0 0 1 1h5M7 12h6M7 16h8'/%3E%3C/svg%3E"); }
+    .nav-btn[data-tab="products-plan"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z'/%3E%3C/svg%3E"); }
     .nav-btn[data-tab="pebble"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E"); }
     .pb-tabs { overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
     .pb-tabs::-webkit-scrollbar { display: none; }
@@ -1330,6 +1331,48 @@
 :is(.fs-note,.fs-newnote,.fs-sw i).yellow { background: #FCEFA6; } :is(.fs-note,.fs-newnote,.fs-sw i).pink { background: #F9CFD6; } :is(.fs-note,.fs-newnote,.fs-sw i).blue { background: #CFE3F5; } :is(.fs-note,.fs-newnote,.fs-sw i).green { background: #D3EBC9; } :is(.fs-note,.fs-newnote,.fs-sw i).lavender { background: #E1D6F2; } :is(.fs-note,.fs-newnote,.fs-sw i).peach { background: #F9D9BF; }
 @media (max-width: 760px) { .fs-boardwrap { height: calc(100vh - 230px); } .fs-sw { display: flex; } }
 </style>
+<style>
+/* ── Founder's Space: Product Planner ── */
+.fp-h { margin: 0; font-size: 28px; color: var(--navy); } .fp-sub { margin: 2px 0 0; font-size: 13.5px; max-width: 560px; }
+.fp-top { display: flex; align-items: center; gap: 18px; } .fp-num b { display: block; font: 600 24px/1 'Playfair Display', serif; color: var(--terra); } .fp-num span { font-size: 12px; color: var(--text-mid); }
+.fp-board { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; scroll-snap-type: x proximity; }
+.fp-col { flex: none; width: 236px; background: #F3EEE9; border-radius: var(--r); padding: 10px; min-height: 320px; scroll-snap-align: start; transition: background .15s; }
+.fp-col.drop { background: var(--tint-2); outline: 2px dashed var(--terra); } .fp-col.parked { background: #EFEDEB; }
+.fp-colh { display: flex; align-items: center; gap: 7px; } .fp-colh span { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; flex: none; }
+.fp-colh b { font: 600 14px 'Jost', sans-serif; flex: 1; } .fp-colh em { font-style: normal; font-size: 12px; color: var(--text-mid); background: #fff; border-radius: 99px; padding: 0 8px; }
+.fp-cold { font-size: 11.5px; color: var(--text-mid); margin: 4px 0 10px; line-height: 1.35; min-height: 31px; }
+.fp-card { background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; box-shadow: var(--shadow-sm); border-top: 3px solid var(--dot); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.fp-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.fp-card.ss { --dot: #72300A; } .fp-card.pb { --dot: #36597D; } .fp-card.both { --dot: #6A4A78; } .fp-card.me { --dot: #2F6B4F; }
+.fp-ctop { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; } .fp-biz { color: var(--dot); font-weight: 600; }
+.fp-date { color: var(--text-mid); } .fp-date.late { color: var(--red); font-weight: 600; }
+.fp-card b { display: block; font: 600 14px/1.3 'Jost', sans-serif; margin: 4px 0 8px; }
+.fp-prog { height: 5px; border-radius: 5px; background: var(--tint-2); overflow: hidden; } .fp-prog i { display: block; height: 100%; background: var(--dot); }
+.fp-cfoot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-mid); margin-top: 5px; }
+.fp-addc { width: 100%; border: 1.5px dashed var(--border-strong); background: transparent; border-radius: 12px; padding: 10px; color: var(--text-mid); font: 500 13px 'Jost', sans-serif; cursor: pointer; } .fp-addc:hover { background: #fff; color: var(--terra); }
+.fp-mbox { width: min(860px, 100%); max-height: calc(100vh - 32px); overflow: auto; gap: 10px; }
+.fp-dh { display: flex; gap: 8px; align-items: center; } .fp-name { flex: 1; font: 600 22px 'Playfair Display', serif !important; border: 0 !important; padding: 4px 0 !important; color: var(--navy) !important; }
+.fp-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; } .fp-meta label { min-width: 150px; }
+.fp-pct { margin-left: auto; text-align: right; } .fp-pct b { display: block; font: 600 26px/1 'Playfair Display', serif; color: var(--terra); } .fp-pct span { font-size: 12px; color: var(--text-mid); }
+.fp-desc { width: 100%; min-height: 58px; flex: none; }
+@media (max-width: 700px) { .fp-name { font-size: 19px !important; } .fp-meta label { min-width: 0; flex: 1 1 140px; } }
+.fp-body { display: grid; grid-template-columns: 210px 1fr; gap: 16px; margin-top: 4px; }
+.fp-steps { display: flex; flex-direction: column; gap: 3px; }
+.fp-step { display: flex; align-items: center; gap: 9px; border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 10px; cursor: pointer; font: 500 13px 'Jost', sans-serif; color: var(--text); }
+.fp-step i { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: grid; place-items: center; font-style: normal; font-size: 11px; flex: none; color: var(--text-mid); }
+.fp-step span small { display: block; font-size: 11px; color: var(--text-mid); }
+.fp-step.full i { background: var(--green); border-color: var(--green); color: #fff; } .fp-step.cur i { border-color: var(--terra); border-width: 2px; color: var(--terra); }
+.fp-step.on { background: var(--tint); } .fp-step:hover { background: var(--tint); }
+.fp-stage h3 { margin: 0; font-size: 20px; } .fp-stage > p { margin: 2px 0 10px; font-size: 13px; }
+.fp-list { display: flex; flex-direction: column; gap: 4px; }
+.fp-li { flex-direction: row !important; align-items: center; gap: 10px !important; padding: 9px 10px; border-radius: 10px; background: #FBF9F7; font-size: 14px !important; color: var(--text) !important; cursor: pointer; }
+.fp-li input { width: 17px; height: 17px; accent-color: var(--green); padding: 0 !important; flex: none; } .fp-li span { flex: 1; } .fp-li.done span { text-decoration: line-through; color: var(--text-mid); }
+.fp-rm { border: 0; background: none; color: var(--text-dim); font-size: 17px; cursor: pointer; } .fp-rm:hover { color: var(--red); }
+.fp-own { width: 100%; margin-top: 6px; border-style: dashed !important; }
+.fp-nl { margin-top: 12px; }
+@media (max-width: 700px) { .fp-body { grid-template-columns: 1fr; } .fp-steps { flex-direction: row; overflow-x: auto; } .fp-step { flex: none; } .fp-step span small { display: none; } .fp-top { width: 100%; justify-content: space-between; } }
+.fs-plan { border: 0; background: rgba(255,255,255,.55); border-radius: 6px; font: 600 10.5px 'Jost', sans-serif; padding: 2px 6px; color: rgba(0,0,0,.6); cursor: pointer; white-space: nowrap; } .fs-plan:hover { background: #fff; color: var(--terra); }
+</style>
 </head>
 <body>
 
@@ -1415,6 +1458,7 @@
         <div class="nav-group" id="nav-founder"><div class="nav-group-label">Founder&rsquo;s Space</div>
           <button class="nav-btn"        data-tab="planner"          onclick="showTab('planner',this)">Launch Planner</button>
           <button class="nav-btn"        data-tab="ideas"            onclick="showTab('ideas',this)">Ideas Board</button>
+          <button class="nav-btn"        data-tab="products-plan"    onclick="showTab('products-plan',this)">Product Planner</button>
         </div>
         <div class="nav-group"><div class="nav-group-label">Orders &amp; Money</div>
           <button class="nav-btn"        data-tab="orders"  onclick="showTab('orders',this)">Orders</button>
@@ -2053,6 +2097,7 @@
         <!-- ── PEBBLE GIFTS (sister brand: gift websites, pebblegifts.in) ── -->
         <div class="tab-pane" id="tab-planner"><div id="fs-planner"></div></div>
         <div class="tab-pane" id="tab-ideas"><div id="fs-ideas"></div></div>
+        <div class="tab-pane" id="tab-products-plan"><div id="fs-products"></div></div>
         <div class="tab-pane" id="tab-pebble">
           <div class="sub-tabs pb-tabs" id="pb-tabs">
             <button class="sub-tab active" data-v="overview" onclick="pbSetView('overview')">Overview</button>
@@ -2560,7 +2605,7 @@ const TAB_TITLES = {
   tasks:'Tasks', social:'Social Media Calendar',
   products:'Products', b2b:'B2B Outreach', team:'Team',
   'social-insights':'Social Insights', website:'Website Analytics', conversations:'Conversations',
-  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat', pebble:'Pebble Gifts', planner:'Launch Planner', ideas:'Ideas Board',
+  'team-access':'Team Access', notifications:'Notifications', documents:'Documents', chat:'Team Chat', pebble:'Pebble Gifts', planner:'Launch Planner', ideas:'Ideas Board', 'products-plan':'Product Planner',
 };
 
 // ── CLOCK ─────────────────────────────────────
@@ -2745,7 +2790,7 @@ function applyPermissions() {
   if (!currentUser) return;
   document.querySelectorAll('.sidebar-nav .nav-btn[data-tab]').forEach(btn => {
     const tab = btn.getAttribute('data-tab');
-    if (tab === 'team-access' || tab === 'planner' || tab === 'ideas') { btn.style.display = currentUser.isAdmin ? '' : 'none'; return; } // Founder's Space is the owner's private area
+    if (tab === 'team-access' || tab === 'planner' || tab === 'ideas' || tab === 'products-plan') { btn.style.display = currentUser.isAdmin ? '' : 'none'; return; } // Founder's Space is the owner's private area
     if (tab === 'chat') { btn.style.display = ''; return; } // Team Chat is open to every signed-in member
     btn.style.display = (currentUser.isAdmin || currentUser.modules.has(tab)) ? '' : 'none';
   });
@@ -2814,6 +2859,7 @@ function showTab(id, btn) {
   if (id === 'pebble') pbOnOpen();
   if (id === 'planner') fsPlannerOpen();
   if (id === 'ideas') fsIdeasOpen();
+  if (id === 'products-plan') fpOpen();
   document.body.classList.toggle('tc-active', id === 'chat');
   if (id === 'chat') tcOnOpen();
   // placeholder: social-insights and conversations have no async init needed
@@ -8045,7 +8091,7 @@ function fsNoteHtml(n) {
     <div class="fs-nh"><span class="fs-grip" title="Drag to move">⋮⋮</span>
       <select class="fs-ntag" onchange="fsNoteSet('${n.id}',{business:this.value||null})" title="Which business?"><option value="">No tag</option>${FS_BIZ.map(b => `<option ${b === n.business ? 'selected' : ''}>${b}</option>`).join('')}</select>
       <span class="fs-sw">${FS_COLORS.map(c => `<i class="${c}" title="${c}" onclick="fsNoteSet('${n.id}',{color:'${c}'})"></i>`).join('')}</span>
-      <button class="fs-nx" title="Delete note" onclick="fsNoteDelete('${n.id}')">×</button></div>
+      <button class="fs-plan" title="Turn this idea into a product in the Product Planner" onclick="fsNoteToProduct('${n.id}')">Plan it →</button><button class="fs-nx" title="Delete note" onclick="fsNoteDelete('${n.id}')">×</button></div>
     <textarea placeholder="Write an idea…" maxlength="4000" oninput="fsNoteType('${n.id}',this.value)">${esc(n.body || '')}</textarea></div>`;
 }
 function fsRenderIdeas() {
@@ -8103,6 +8149,144 @@ async function fsTidy() {
   fsToast('Tidied up, grouped by business');
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && fsEl('fs-modal') && fsEl('fs-modal').classList.contains('show')) fsCloseModal(); });
+
+// ── FOUNDER'S SPACE: Product Planner (idea → launch, stage by stage) ──
+// founder_products (17-founder-products.sql), private like the rest of Founder's Space. The checklist template
+// lives here; the row stores ticks (checks), your own items (extra) and notes per stage.
+const FP_STAGES = [
+  { k: 'idea', t: 'Idea', d: 'What is it, who is it for, and why would they buy it?', items: ['Describe the product in one line', 'Who it\'s for: occasion, buyer, recipient', 'Why now: season, trend or customers asking', 'Rough price in mind'] },
+  { k: 'research', t: 'Research', d: 'Market research and competitor analysis. Is there demand?', items: ['Define the target audience', 'Find 3–5 competitors: compare price, quality, delivery time', 'What makes ours different (USP)', 'Validate demand: ask 10 people, run a poll or take pre-orders'] },
+  { k: 'costing', t: 'Costing & pricing', d: 'Know your numbers before you spend money.', items: ['Material / printing cost per unit', 'Packaging cost per unit', 'Shipping + payment gateway fees', 'GST and other taxes', 'Set the price and check the margin (aim for 50%+)', 'Minimum order quantity (MOQ) and the cash it ties up'] },
+  { k: 'prototype', t: 'Prototype & test', d: 'Digital first, then a physical test copy, then real people try it.', items: ['Digital mock-up / design', 'First physical sample', 'Test with 3–5 real people and collect feedback', 'Fix the issues and make a final sample', 'Photograph the final sample'] },
+  { k: 'sourcing', t: 'Vendors & bulk', d: 'Manufacturers, quotes, quality and the first batch.', items: ['Shortlist 2–3 vendors and get quotes', 'Order vendor samples and check quality', 'Agree price, lead time and MOQ', 'Keep a backup vendor', 'Prepare in bulk: place the first batch order'] },
+  { k: 'packaging', t: 'Packaging & branding', d: 'How it arrives and how it feels to open.', items: ['Choose the packaging material', 'Branded inserts, thank-you card, labels', 'Drop test: does it survive shipping?', 'Unboxing photo / video'] },
+  { k: 'ops', t: 'Operations', d: 'How one order gets made, every time.', items: ['Write the SOP for making one order', 'Order form: details and photos the customer sends', 'Automation: n8n / Canva pipeline', 'Turnaround time promised to customers', 'Stock: where it\'s kept and when to reorder'] },
+  { k: 'listing', t: 'Listing & legal', d: 'Ready to sell on the website.', items: ['Product photos and a short video', 'Product page: price, options, FAQs', 'Policies: shipping, damage, returns', 'Legal check: GST, labelling, design copyright', 'Add it to StoryOS → Products'] },
+  { k: 'launch', t: 'Launch', d: 'Get it in front of people.', items: ['Fix the launch date', 'Soft launch to friends and family', 'Launch content: posts, reels, stories', 'Launch offer', 'Tell existing customers'] },
+  { k: 'review', t: 'Review', d: '30 days after launch: is it working?', items: ['Collect reviews and feedback', 'Sales vs target after 30 days', 'What to improve in version 2', 'Decide: scale up, change or stop'] }
+];
+const FP_KEYS = FP_STAGES.map(s => s.k);
+const fp = { loaded: false, loading: false, missing: false, list: [], filter: 'All', open: null, openStage: null, drag: null, demoFlag: null };
+function fpDemo() {
+  const mk = (name, business, stage, upto, extra) => {
+    const checks = {}; FP_STAGES.slice(0, FP_KEYS.indexOf(stage) + 1).forEach((s, si) => s.items.forEach((_, i) => { if (si < FP_KEYS.indexOf(stage) || i < upto) checks[s.k + ':' + i] = true; }));
+    return Object.assign({ id: 'dp' + Math.random().toString(36).slice(2, 8), name, business, stage, checks, extra: {}, notes: {}, description: '', target_date: null }, extra || {});
+  };
+  const t = new Date(); t.setDate(t.getDate() + 20);
+  return [mk('Pebble: Proposal occasion page', 'Pebble', 'prototype', 2, { target_date: fsYmd(t) }), mk('Date Night Kit', 'Story & Stone', 'sourcing', 1, { notes: { sourcing: 'Printer A quoted ₹420/kit at 50 MOQ' } }),
+    mk('Pebble: Netflix-style page', 'Pebble', 'research', 1), mk('Corporate Diwali mini-magazine', 'Story & Stone', 'idea', 2), mk('Couple Magazine', 'Story & Stone', 'launch', 3), mk('Pebble: Virtual Date', 'Pebble', 'costing', 0)];
+}
+async function fpLoad() {
+  if (fp.loading || (fp.loaded && fp.demoFlag === demoMode)) return;
+  fp.demoFlag = demoMode; fp.loaded = false; fp.missing = false;
+  if (demoMode || !sb) { fp.list = fpDemo(); fp.loaded = true; fp.demo = true; return; }
+  fp.loading = true; fp.demo = false;
+  try {
+    const { data, error } = await sb.from('founder_products').select('*').order('sort').order('created_at');
+    if (error) { fp.missing = /does not exist|schema cache|PGRST205|42P01/i.test(error.message + ' ' + (error.code || '')); if (!fp.missing) fsToast('Couldn\'t load products: ' + error.message); }
+    else { fp.list = data || []; fp.loaded = true; }
+  } finally { fp.loading = false; }
+}
+async function fpSave(op, row, id) {
+  if (fp.demo) return { data: Object.assign({ id: 'dp' + Date.now() + Math.random().toString(36).slice(2, 5), checks: {}, extra: {}, notes: {} }, row) };
+  let q = sb.from('founder_products');
+  q = op === 'insert' ? q.insert(row).select().single() : op === 'update' ? q.update(row).eq('id', id).select().single() : q.delete().eq('id', id);
+  const r = await q; if (r.error) fsToast('Not saved: ' + r.error.message); return r;
+}
+function fpStageItems(p, s) { return s.items.map((t, i) => ({ t, done: !!(p.checks || {})[s.k + ':' + i], key: s.k + ':' + i })).concat(((p.extra || {})[s.k] || []).map((x, i) => ({ t: x.t, done: !!x.done, xi: i, own: true }))); }
+function fpStats(p, sk) {
+  const stages = sk ? FP_STAGES.filter(s => s.k === sk) : FP_STAGES; let d = 0, n = 0;
+  stages.forEach(s => fpStageItems(p, s).forEach(x => { n++; if (x.done) d++; })); return { d, n, pct: n ? Math.round(d / n * 100) : 0 };
+}
+const fpStageOf = k => FP_STAGES.find(s => s.k === k) || { k: 'parked', t: 'Parked', items: [] };
+
+async function fpOpen() {
+  if (!fp.loaded || fp.demoFlag !== demoMode) { fsEl('fs-products').innerHTML = '<div class="card fs-dim">Loading your products…</div>'; await fpLoad(); }
+  fpRender();
+}
+function fpSetFilter(f) { fp.filter = f; fpRender(); }
+function fpRender() {
+  const root = fsEl('fs-products'); if (!root) return;
+  if (fp.missing) { root.innerHTML = fsMissingHtml().replace('15-founder-space.sql', '17-founder-products.sql'); return; }
+  const shown = fp.list.filter(p => fp.filter === 'All' || p.business === fp.filter || (p.business === 'Both' && fp.filter !== 'Personal'));
+  const live = shown.filter(p => p.stage === 'launch' || p.stage === 'review').length, active = shown.filter(p => p.stage !== 'parked').length;
+  const today = fsToday(), cols = FP_STAGES.concat([{ k: 'parked', t: 'Parked', d: 'On hold for now' }]);
+  const card = p => {
+    const st = fpStats(p), ss = fpStats(p, p.stage), late = p.target_date && p.target_date < today && p.stage !== 'review';
+    return `<div class="fp-card ${FS_BIZ_CLS[p.business]}" draggable="true" ondragstart="fp.drag='${p.id}'" onclick="fpDetail('${p.id}')">
+      <div class="fp-ctop"><span class="fp-biz">${esc(p.business)}</span>${p.target_date ? `<span class="fp-date ${late ? 'late' : ''}">${late ? 'Late · ' : ''}${new Date(p.target_date + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>` : ''}</div>
+      <b>${esc(p.name)}</b>
+      <div class="fp-prog"><i style="width:${st.pct}%"></i></div>
+      <div class="fp-cfoot"><span>${st.pct}% overall</span>${p.stage !== 'parked' ? `<span>This stage ${ss.d}/${ss.n}</span>` : ''}</div></div>`;
+  };
+  root.innerHTML = `
+    <div class="fs-head"><div><h2 class="fp-h">Product Planner</h2><p class="fs-dim fp-sub">Every product idea, from first thought to launch. Click a card to work through its checklist, or drag it to the next stage.</p></div>
+      <div class="fp-top"><div class="fp-num"><b>${active}</b><span>in the pipeline</span></div><div class="fp-num"><b>${live}</b><span>launching / live</span></div><button class="fs-btn pri" onclick="fpNew()">+ New product idea</button></div></div>
+    <div class="fs-chips">${['All', ...FS_BIZ].map(b => `<button class="fs-chip ${fp.filter === b ? 'on' : ''} ${FS_BIZ_CLS[b] || ''}" onclick="fpSetFilter('${b}')">${b === 'All' ? 'Everything' : esc(b)}</button>`).join('')}${fp.demo ? '<span class="fs-demo">Demo: changes aren\'t saved</span>' : ''}</div>
+    <div class="fp-board">${cols.map((s, i) => { const list = shown.filter(p => p.stage === s.k); return `<div class="fp-col ${s.k === 'parked' ? 'parked' : ''}" ondragover="event.preventDefault();this.classList.add('drop')" ondragleave="this.classList.remove('drop')" ondrop="fpDrop(event,'${s.k}')">
+      <div class="fp-colh"><span>${s.k === 'parked' ? '⏸' : i + 1}</span><b>${s.t}</b><em>${list.length}</em></div><p class="fp-cold">${s.d || ''}</p>
+      ${list.map(card).join('')}${s.k === 'idea' ? '<button class="fp-addc" onclick="fpNew()">+ Add an idea</button>' : ''}</div>`; }).join('')}</div>`;
+}
+async function fpDrop(ev, k) {
+  ev.preventDefault(); ev.currentTarget.classList.remove('drop');
+  const p = fp.list.find(x => String(x.id) === fp.drag); fp.drag = null; if (!p || p.stage === k) return;
+  const was = p.stage; p.stage = k; fpRender();
+  const r = await fpSave('update', { stage: k }, p.id); if (r.error) { p.stage = was; fpRender(); } else fsToast(`${p.name} → ${fpStageOf(k).t}`);
+}
+async function fpNew(fromIdea) {
+  const name = fromIdea ? fromIdea.name : (prompt('Name of the product idea') || '').trim(); if (!name) return;
+  const row = { name: name.slice(0, 200), business: fromIdea ? fromIdea.business : (FS_BIZ.includes(fp.filter) ? fp.filter : 'Story & Stone'), description: fromIdea ? fromIdea.description : null, stage: 'idea', sort: fp.list.length };
+  const r = await fpSave('insert', row); if (!r.data) return;
+  fp.list.push(Object.assign({ checks: {}, extra: {}, notes: {} }, r.data)); fpRender(); fpDetail(String(r.data.id));
+}
+function fpDetail(id, stageK) {
+  const p = fp.list.find(x => String(x.id) === id); if (!p) return;
+  fp.open = id; fp.openStage = stageK || (p.stage === 'parked' ? 'idea' : p.stage);
+  const st = fpStats(p), cur = FP_STAGES.find(s => s.k === fp.openStage), items = fpStageItems(p, cur), si = FP_KEYS.indexOf(p.stage);
+  const mo = fsEl('fs-modal');
+  mo.innerHTML = `<div class="fs-mbox fp-mbox" role="dialog" aria-label="${esc(p.name)}">
+    <div class="fp-dh"><input class="fp-name" value="${esc(p.name)}" maxlength="200" onchange="fpSet('${id}',{name:this.value.trim()||'Untitled'})">
+      <button class="fs-nx" onclick="fsCloseModal();fpRender()" aria-label="Close">×</button></div>
+    <div class="fp-meta"><label>For<select onchange="fpSet('${id}',{business:this.value})">${FS_BIZ.map(b => `<option ${b === p.business ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+      <label>Target launch<input type="date" value="${p.target_date || ''}" onchange="fpSet('${id}',{target_date:this.value||null})"></label>
+      <label>Stage<select onchange="fpSet('${id}',{stage:this.value},true)">${FP_STAGES.concat([{ k: 'parked', t: 'Parked (on hold)' }]).map(s => `<option value="${s.k}" ${s.k === p.stage ? 'selected' : ''}>${s.t}</option>`).join('')}</select></label>
+      <div class="fp-pct"><b>${st.pct}%</b><span>${st.d} of ${st.n} done</span></div></div>
+    <textarea class="fp-desc" rows="2" maxlength="4000" placeholder="The idea in a few lines…" onchange="fpSet('${id}',{description:this.value.trim()||null})">${esc(p.description || '')}</textarea>
+    <div class="fp-body"><div class="fp-steps">${FP_STAGES.map((s, i) => { const x = fpStats(p, s.k); return `<button class="fp-step ${s.k === fp.openStage ? 'on' : ''} ${s.k === p.stage ? 'cur' : ''} ${x.d === x.n ? 'full' : ''}" onclick="fpDetail('${id}','${s.k}')"><i>${x.d === x.n ? '✓' : i + 1}</i><span>${s.t}<small>${x.d}/${x.n}${s.k === p.stage ? ' · now' : ''}</small></span></button>`; }).join('')}</div>
+      <div class="fp-stage"><h3>${cur.t}</h3><p class="fs-dim">${cur.d}</p>
+        <div class="fp-list">${items.map(x => `<label class="fp-li ${x.done ? 'done' : ''}"><input type="checkbox" ${x.done ? 'checked' : ''} onchange="${x.own ? `fpOwnTick('${id}','${cur.k}',${x.xi},this.checked)` : `fpTick('${id}','${x.key}',this.checked)`}"><span>${esc(x.t)}</span>${x.own ? `<button class="fp-rm" title="Remove" onclick="event.preventDefault();fpOwnRemove('${id}','${cur.k}',${x.xi})">×</button>` : ''}</label>`).join('')}</div>
+        <input class="fp-own" placeholder="+ Add your own step and press Enter" maxlength="200" onkeydown="if(event.key==='Enter'&&this.value.trim()){fpOwnAdd('${id}','${cur.k}',this.value.trim())}">
+        <label class="fp-nl">Notes for this stage<textarea rows="3" maxlength="3000" placeholder="Quotes, links, vendor numbers, feedback…" onchange="fpNote('${id}','${cur.k}',this.value)">${esc((p.notes || {})[cur.k] || '')}</textarea></label>
+        <div class="fs-mact"><button class="fs-btn fs-del" onclick="fpDelete('${id}')">Delete product</button><span></span>
+          ${si >= 0 && si < FP_STAGES.length - 1 && cur.k === p.stage ? `<button class="fs-btn pri" onclick="fpSet('${id}',{stage:'${FP_KEYS[si + 1]}'},true)">Move to ${FP_STAGES[si + 1].t} →</button>` : ''}</div></div></div></div>`;
+  mo.classList.add('show');
+}
+async function fpSet(id, patch, reopenAtStage) {
+  const p = fp.list.find(x => String(x.id) === id); if (!p) return;
+  const before = Object.assign({}, p); Object.assign(p, patch);
+  const r = await fpSave('update', patch, id); if (r.error) { Object.assign(p, before); }
+  if (patch.stage) fsToast(`${p.name} → ${fpStageOf(patch.stage).t}`);
+  fpRender(); if (fsEl('fs-modal').classList.contains('show')) fpDetail(id, reopenAtStage && patch.stage !== 'parked' ? patch.stage : fp.openStage);
+}
+function fpTick(id, key, on) { const p = fp.list.find(x => String(x.id) === id); if (!p) return; const c = Object.assign({}, p.checks || {}); if (on) c[key] = true; else delete c[key]; fpSet(id, { checks: c }); }
+function fpOwnTick(id, sk, i, on) { const p = fp.list.find(x => String(x.id) === id); if (!p) return; const e = JSON.parse(JSON.stringify(p.extra || {})); if (e[sk] && e[sk][i]) e[sk][i].done = on; fpSet(id, { extra: e }); }
+function fpOwnAdd(id, sk, t) { const p = fp.list.find(x => String(x.id) === id); if (!p) return; const e = JSON.parse(JSON.stringify(p.extra || {})); (e[sk] = e[sk] || []).push({ t, done: false }); fpSet(id, { extra: e }).then(() => { const i = document.querySelector('.fp-own'); if (i) i.focus(); }); }
+function fpOwnRemove(id, sk, i) { const p = fp.list.find(x => String(x.id) === id); if (!p) return; const e = JSON.parse(JSON.stringify(p.extra || {})); if (e[sk]) e[sk].splice(i, 1); fpSet(id, { extra: e }); }
+function fpNote(id, sk, v) { const p = fp.list.find(x => String(x.id) === id); if (!p) return; const n = Object.assign({}, p.notes || {}); if (v.trim()) n[sk] = v.trim(); else delete n[sk]; fpSet(id, { notes: n }); }
+async function fpDelete(id) {
+  if (!confirm('Delete this product and its checklist?')) return;
+  const r = await fpSave('delete', null, id); if (r.error) return;
+  fp.list = fp.list.filter(x => String(x.id) !== id); fsCloseModal(); fpRender();
+}
+// Ideas Board → Product Planner
+async function fsNoteToProduct(id) {
+  const n = fs.ideas.find(x => String(x.id) === id); if (!n || !n.body.trim()) return fsToast('Write the idea on the note first');
+  if (!fp.loaded || fp.demoFlag !== demoMode) await fpLoad();
+  if (fp.missing) return fsToast('Run 17-founder-products.sql in Supabase first');
+  const first = n.body.trim().split('\n')[0];
+  showTab('products-plan', document.querySelector('.nav-btn[data-tab="products-plan"]'));
+  await fpNew({ name: first.slice(0, 120), business: n.business || 'Both', description: n.body.trim() });
+}
 </script>
 <div id="fs-modal" onclick="if(event.target===this)fsCloseModal()"></div>
 </body>
