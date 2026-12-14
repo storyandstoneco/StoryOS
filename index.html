@@ -1373,6 +1373,58 @@
 @media (max-width: 700px) { .fp-body { grid-template-columns: 1fr; } .fp-steps { flex-direction: row; overflow-x: auto; } .fp-step { flex: none; } .fp-step span small { display: none; } .fp-top { width: 100%; justify-content: space-between; } }
 .fs-plan { border: 0; background: rgba(255,255,255,.55); border-radius: 6px; font: 600 10.5px 'Jost', sans-serif; padding: 2px 6px; color: rgba(0,0,0,.6); cursor: pointer; white-space: nowrap; } .fs-plan:hover { background: #fff; color: var(--terra); }
 </style>
+<style>
+/* ── Launch Planner → Checklist ── */
+.fs-view { display: inline-flex; background: var(--grey-bg); border-radius: 99px; padding: 3px; }
+.fs-view button { border: 0; background: none; border-radius: 99px; padding: 7px 14px; font: 500 13px 'Jost', sans-serif; color: var(--text-mid); cursor: pointer; }
+.fs-view button.on { background: #fff; color: var(--navy); box-shadow: var(--shadow-sm); }
+.fc-undated { font-size: 13px; color: var(--text-mid); margin: -4px 0 10px; } .fc-undated a { color: var(--terra); }
+.fc-sum { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.fc-pill { font-size: 12.5px; padding: 4px 11px; border-radius: 99px; background: var(--grey-bg); color: var(--grey); } .fc-pill b { margin-left: 3px; }
+.fc-pill.doing { background: var(--blue-bg); color: var(--blue); } .fc-pill.waiting { background: var(--amber-bg); color: var(--amber); } .fc-pill.done { background: var(--green-bg); color: var(--green); }
+.fc-show { margin-left: auto; font-size: 13px; color: var(--text-mid); } .fc-show select { font: 13px 'Jost', sans-serif; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border-strong); }
+.fc-card { padding: 0; overflow-x: auto; }
+.fc-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+.fc-table th { text-align: left; font: 600 11px 'Jost', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); padding: 12px 10px; border-bottom: 1px solid var(--border); }
+.fc-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.fc-table input, .fc-table select { font: 14px 'Jost', sans-serif; color: var(--text); border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 7px 8px; width: 100%; }
+.fc-table input:hover, .fc-table select:hover { border-color: var(--border); } .fc-table input:focus, .fc-table select:focus { border-color: var(--terra); background: #fff; outline: none; }
+.fc-new td { background: #FBF9F7; } .fc-new input, .fc-new select { background: #fff; border-color: var(--border); }
+.fc-plus { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--terra); font-size: 18px; }
+.fc-addb { padding: 7px 12px; }
+.fc-table .fc-st { font-weight: 600; font-size: 12.5px; border-radius: 99px; padding: 6px 10px; background: var(--grey-bg); color: var(--grey); cursor: pointer; }
+.fc-table .fc-st.doing { background: var(--blue-bg); color: var(--blue); } .fc-table .fc-st.waiting { background: var(--amber-bg); color: var(--amber); } .fc-table .fc-st.done { background: var(--green-bg); color: var(--green); }
+.fc-row.done .fc-title { text-decoration: line-through; color: var(--text-mid); }
+.fc-table .fc-title { font-weight: 500; } .fc-note { font-size: 12px; color: var(--text-mid); padding: 0 9px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 520px; }
+.fc-table .fc-biz { font-weight: 500; } .fc-table .fc-biz.ss { color: #72300A; } .fc-table .fc-biz.pb { color: #36597D; } .fc-table .fc-biz.both { color: #6A4A78; } .fc-table .fc-biz.me { color: #2F6B4F; }
+.fc-table .fc-day.late { color: var(--red); font-weight: 600; }
+.fc-more { border: 0; background: none; font-size: 20px; color: var(--text-mid); cursor: pointer; border-radius: 8px; width: 32px; height: 32px; } .fc-more:hover { background: var(--tint); }
+.fc-empty { text-align: center; color: var(--text-mid); font: italic 15px 'Playfair Display', serif; padding: 30px !important; }
+@media (max-width: 760px) {
+  .fc-table, .fc-table tbody, .fc-table tr, .fc-table td { display: block; min-width: 0; } .fc-table thead { display: none; }
+  .fc-table tr { display: grid; grid-template-columns: auto 1fr 36px; grid-template-areas: "pr st more" "title title title" "biz day day"; gap: 4px 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); align-items: center; }
+  .fc-table td { border: 0; padding: 0; }
+  .fc-table tr > td:nth-child(1) { grid-area: pr; } .fc-table tr > td:nth-child(2) { grid-area: st; } .fc-table tr > td:nth-child(3) { grid-area: title; }
+  .fc-table tr > td:nth-child(4) { grid-area: biz; } .fc-table tr > td:nth-child(5) { grid-area: day; } .fc-table tr > td:nth-child(6) { grid-area: more; }
+  .fc-table tr.fc-new { grid-template-columns: 1fr 1fr; grid-template-areas: "title title" "biz day" "more more"; }
+  .fc-new > td:nth-child(1), .fc-new > td:nth-child(2) { display: none; } .fc-addb { width: 100%; }
+  .fc-table .fc-title { font-size: 15px; padding-left: 4px; } .fc-table .fc-st { width: auto; } .fc-table tr > td:nth-child(2) { justify-self: start; }
+  .fc-table tr > td.fc-empty { grid-column: 1 / -1; }
+  .fc-ar { flex-direction: row; gap: 4px; } .fc-ar button { font-size: 13px; padding: 2px 6px; }
+}
+</style>
+<style>
+/* priority controls */
+.fc-pr { white-space: nowrap; } .fc-pr > * { vertical-align: middle; }
+.fc-grip { color: var(--text-dim); font-size: 11px; letter-spacing: -2px; cursor: grab; margin-right: 4px; }
+.fc-n { display: inline-block; min-width: 16px; font: 600 12px 'Jost', sans-serif; color: var(--text-mid); }
+.fc-ar, .fs-ar { display: inline-flex; flex-direction: column; margin-left: 2px; }
+.fc-ar button, .fs-ar button { border: 0; background: none; padding: 0 3px; font-size: 9px; line-height: 1.1; color: var(--text-dim); cursor: pointer; }
+.fc-ar button:hover, .fs-ar button:hover { color: var(--terra); } .fc-ar button:disabled { opacity: .25; cursor: default; }
+.fc-row.dragging { opacity: .4; } .fc-row.dropline td { box-shadow: inset 0 2px 0 var(--terra); }
+.fs-ar { font-style: normal; opacity: 0; transition: opacity .15s; flex: none; } .fs-it:hover .fs-ar { opacity: 1; }
+@media (hover: none) { .fs-ar { opacity: .7; } }
+</style>
 </head>
 <body>
 
@@ -7953,7 +8005,7 @@ function fsDemoData() {
 async function fsLoad(force) {
   if (fs.loading || (fs.loaded && !force && fs.demoFlag === demoMode)) return;
   fs.demoFlag = demoMode; fs.loaded = false; fs.missing = false;
-  if (demoMode || !sb) { const d = fsDemoData(); fs.items = d.items; fs.ideas = d.ideas; fs.loaded = true; fs.demo = true; return; }
+  if (demoMode || !sb) { const d = fsDemoData(); fs.items = d.items; fs.ideas = d.ideas; fs.loaded = true; fs.demo = true; fs.hasStatus = true; fs.items.forEach((i, k) => i.status = i.done ? 'done' : (k % 4 === 1 ? 'doing' : k % 5 === 2 ? 'waiting' : 'todo')); fs.items.push({ id: 'demoU1', day: null, title: 'Get GST number', business: 'Both', done: false, status: 'waiting', notes: 'CA said 5–7 working days', sort: 99 }, { id: 'demoU2', day: null, title: 'Decide Pebble logo', business: 'Pebble', done: false, status: 'doing', notes: '', sort: 100 }); return; }
   fs.loading = true; fs.demo = false;
   try {
     const [a, b] = await Promise.all([
@@ -7961,7 +8013,7 @@ async function fsLoad(force) {
       sb.from('founder_ideas').select('*').order('z')]);
     const err = a.error || b.error;
     if (err) { fs.missing = /does not exist|schema cache|PGRST205|42P01/i.test(err.message + ' ' + (err.code || '')); if (!fs.missing) fsToast('Couldn\'t load your space: ' + err.message); }
-    else { fs.items = a.data || []; fs.ideas = b.data || []; fs.missing = false; fs.loaded = true; }
+    else { fs.items = a.data || []; fs.ideas = b.data || []; fs.needRank = true; fs.missing = false; fs.loaded = true; fs.hasStatus = !!fs.items.length && 'status' in fs.items[0]; if (!fs.items.length) { const c = await sb.from('founder_plan_items').select('status').limit(1); fs.hasStatus = !c.error; } }
   } finally { fs.loading = false; }
   fs.zTop = Math.max(1, ...fs.ideas.map(n => n.z || 1));
 }
@@ -7979,6 +8031,7 @@ function fsMissingHtml() {
 async function fsPlannerOpen() {
   if (!fs.month) { const t = new Date(); fs.month = new Date(t.getFullYear(), t.getMonth(), 1); }
   if (!fs.loaded || fs.demoFlag !== demoMode) { fsEl('fs-planner').innerHTML = '<div class="card fs-dim">Loading your planner…</div>'; await fsLoad(); }
+  await fsRankOnce();
   fsRenderPlanner();
 }
 function fsMonthShift(n) { if (n === 0) { const t = new Date(); fs.month = new Date(t.getFullYear(), t.getMonth(), 1); } else fs.month = new Date(fs.month.getFullYear(), fs.month.getMonth() + n, 1); fsRenderPlanner(); }
@@ -7987,14 +8040,17 @@ const fsShown = i => fs.filter === 'All' || i.business === fs.filter || (i.busin
 function fsRenderPlanner() {
   const root = fsEl('fs-planner'); if (!root) return;
   if (fs.missing) { root.innerHTML = fsMissingHtml(); return; }
+  if (fs.view === undefined) { try { fs.view = localStorage.getItem('sos_fs_view') || 'cal'; } catch (e) { fs.view = 'cal'; } }
+  if (fs.view === 'list') return fsRenderChecklist();
   const m = fs.month, y = m.getFullYear(), mo = m.getMonth(), today = fsToday();
   const first = new Date(y, mo, 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
   const last = new Date(y, mo + 1, 0), cells = Math.ceil(((first.getDay() + 6) % 7 + last.getDate()) / 7) * 7;
   const monthKey = y + '-' + String(mo + 1).padStart(2, '0');
-  const inMonth = fs.items.filter(i => i.day.startsWith(monthKey) && fsShown(i));
+  const inMonth = fs.items.filter(i => i.day && i.day.startsWith(monthKey) && fsShown(i));
   const done = inMonth.filter(i => i.done).length;
-  const overdue = fs.items.filter(i => !i.done && i.day < today && fsShown(i));
-  const byDay = {}; fs.items.filter(fsShown).forEach(i => (byDay[i.day] = byDay[i.day] || []).push(i));
+  const overdue = fs.items.filter(i => !i.done && i.day && i.day < today && fsShown(i));
+  const undated = fs.items.filter(i => !i.day && !i.done && fsShown(i)).length;
+  const byDay = {}; fs.items.filter(i => i.day && fsShown(i)).forEach(i => (byDay[i.day] = byDay[i.day] || []).push(i));
   const chip = b => `<button class="fs-chip ${fs.filter === b ? 'on' : ''} ${FS_BIZ_CLS[b] || ''}" onclick="fsSetFilter('${b}')">${b === 'All' ? 'Everything' : esc(b)}</button>`;
   let grid = '';
   for (let k = 0; k < cells; k++) {
@@ -8003,19 +8059,21 @@ function fsRenderPlanner() {
     const all = list.length, dn = list.filter(i => i.done).length;
     grid += `<div class="${cls}" data-day="${key}" ondragover="fsDragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="fsDrop(event,'${key}')">
       <div class="fs-dh"><span class="fs-dn">${d.getDate()}<small>${d.toLocaleDateString('en-IN', { weekday: 'short' })}${d.getDate() === 1 || k === 0 ? ' · ' + d.toLocaleDateString('en-IN', { month: 'short' }) : ''}</small></span>${all ? `<span class="fs-cnt ${dn === all ? 'all' : ''}">${dn}/${all}</span>` : ''}<button class="fs-add" title="Add to this day" onclick="fsAddOpen('${key}')">+</button></div>
-      <div class="fs-items">${list.map(i => `<div class="fs-it ${i.done ? 'done' : ''} ${FS_BIZ_CLS[i.business]}" draggable="true" ondragstart="fsDragStart(event,'${i.id}')">
+      <div class="fs-items">${list.map(i => `<div class="fs-it ${i.done ? 'done' : ''} ${FS_BIZ_CLS[i.business]}" draggable="true" ondragstart="fsDragStart(event,'${i.id}')" ondrop="fsDropOnItem(event,'${i.id}')">
         <input type="checkbox" ${i.done ? 'checked' : ''} onchange="fsToggle('${i.id}', this.checked)" aria-label="Done">
-        <span onclick="fsEdit('${i.id}')" title="${esc(i.notes || 'Click to edit')}">${esc(i.title)}</span></div>`).join('')}</div>
+        <span onclick="fsEdit('${i.id}')" title="${esc(i.notes || 'Click to edit')}">${esc(i.title)}</span>${list.length > 1 && !i.done ? `<em class="fs-ar"><button title="Move up" onclick="fsMove('${i.id}',-1,'day')">▲</button><button title="Move down" onclick="fsMove('${i.id}',1,'day')">▼</button></em>` : ''}</div>`).join('')}</div>
       <div class="fs-new" data-new="${key}" hidden><input placeholder="What needs doing?" maxlength="500" onkeydown="fsAddKey(event,'${key}')"><select>${FS_BIZ.map(b => `<option ${b === (fs.filter !== 'All' ? fs.filter : fs.lastBiz) ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
     </div>`;
   }
   root.innerHTML = `
     <div class="fs-head">
       <div class="fs-mnav"><button class="fs-btn" onclick="fsMonthShift(-1)" aria-label="Previous month">‹</button><h2>${m.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</h2><button class="fs-btn" onclick="fsMonthShift(1)" aria-label="Next month">›</button><button class="fs-btn" onclick="fsMonthShift(0)">Today</button></div>
+      ${fsViewToggle()}
       <div class="fs-stats"><div><b>${done}<small>/${inMonth.length}</small></b><span>done this month</span></div><div class="fs-bar"><i style="width:${inMonth.length ? done / inMonth.length * 100 : 0}%"></i></div></div>
     </div>
     <div class="fs-chips">${['All', ...FS_BIZ].map(chip).join('')}${fs.demo ? '<span class="fs-demo">Demo: changes aren\'t saved</span>' : ''}</div>
     ${overdue.length ? `<div class="fs-overdue"><span>⏰ <b>${overdue.length}</b> thing${overdue.length > 1 ? 's' : ''} from earlier days ${overdue.length > 1 ? 'aren\'t' : 'isn\'t'} done yet</span><button class="fs-btn" onclick="fsMoveOverdue()">Move ${overdue.length > 1 ? 'all' : 'it'} to today</button></div>` : ''}
+    ${undated ? `<div class="fc-undated">☑ ${undated} task${undated > 1 ? 's' : ''} with no date: <a href="#" onclick="fsSetView('list');return false">see them in the Checklist</a></div>` : ''}
     <div class="fs-wk">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span>${w}</span>`).join('')}</div>
     <div class="fs-grid">${grid}</div>
     <p class="fs-dim fs-tip">Tap <b>+</b> on a day to add, tick to mark done, tap a task to edit it, drag a task to another day to move it.</p>`;
@@ -8030,16 +8088,16 @@ async function fsAddKey(ev, day) {
   if (ev.key !== 'Enter') return;
   const title = ev.target.value.trim(); if (!title) return;
   const business = ev.target.parentElement.querySelector('select').value; fs.lastBiz = business;
-  const sort = fs.items.filter(i => i.day === day).length;
+  const sort = fsNextSort();
   ev.target.value = '';
   const r = await fsSave('founder_plan_items', 'insert', { day, title, business, sort, done: false });
   if (r.data) { fs.items.push(Object.assign({ notes: '', done: false }, r.data)); fsRenderPlanner(); fsAddOpen(day); }
 }
 async function fsToggle(id, on) {
   const i = fs.items.find(x => String(x.id) === id); if (!i) return;
-  i.done = on; fsRenderPlanner();
-  const r = await fsSave('founder_plan_items', 'update', { done: on }, id);
-  if (r.error) { i.done = !on; fsRenderPlanner(); }
+  const wasS = i.status; i.done = on; i.status = on ? 'done' : (wasS === 'done' || !wasS ? 'todo' : wasS); fsRenderPlanner();
+  const r = await fsSave('founder_plan_items', 'update', fs.hasStatus ? { done: on, status: i.status } : { done: on }, id);
+  if (r.error) { i.done = !on; i.status = wasS; fsRenderPlanner(); }
   else if (on) { const left = fs.items.filter(x => x.day === i.day && !x.done).length; if (!left) fsToast('Everything for that day is done 🎉'); }
 }
 function fsDragStart(ev, id) { fs.drag = id; ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', id); } catch (e) { } }
@@ -8051,7 +8109,7 @@ async function fsDrop(ev, day) {
   const r = await fsSave('founder_plan_items', 'update', { day }, i.id); if (r.error) { i.day = was; fsRenderPlanner(); }
 }
 async function fsMoveOverdue() {
-  const t = fsToday(), list = fs.items.filter(i => !i.done && i.day < t && fsShown(i));
+  const t = fsToday(); const list = fs.items.filter(i => !i.done && i.day && i.day < t && fsShown(i));
   list.forEach(i => i.day = t); fsRenderPlanner();
   if (!fs.demo) { const { error } = await sb.from('founder_plan_items').update({ day: t }).in('id', list.map(i => i.id)); if (error) { fsToast('Not saved: ' + error.message); fs.loaded = false; fsPlannerOpen(); return; } }
   fsToast(`Moved ${list.length} to today`);
@@ -8070,8 +8128,10 @@ function fsEdit(id) {
 function fsCloseModal() { fsEl('fs-modal').classList.remove('show'); }
 async function fsEditSave(id) {
   const i = fs.items.find(x => String(x.id) === id); if (!i) return;
-  const row = { title: fsEl('fs-e-title').value.trim(), day: fsEl('fs-e-day').value, business: fsEl('fs-e-biz').value, notes: fsEl('fs-e-notes').value.trim() || null, done: fsEl('fs-e-done').checked };
-  if (!row.title || !row.day) return fsToast('A task needs a title and a day');
+  const row = { title: fsEl('fs-e-title').value.trim(), day: fsEl('fs-e-day').value || null, business: fsEl('fs-e-biz').value, notes: fsEl('fs-e-notes').value.trim() || null, done: fsEl('fs-e-done').checked };
+  if (fs.hasStatus) row.status = row.done ? 'done' : (fsStatusOf(i) === 'done' ? 'todo' : fsStatusOf(i));
+  if (!row.title) return fsToast('A task needs a title');
+  if (!row.day && !fs.hasStatus) return fsToast('Run 18-founder-checklist.sql in Supabase to allow tasks without a date');
   const r = await fsSave('founder_plan_items', 'update', row, id); if (r.error) return;
   Object.assign(i, row); fsCloseModal(); fsRenderPlanner();
 }
@@ -8286,6 +8346,119 @@ async function fsNoteToProduct(id) {
   const first = n.body.trim().split('\n')[0];
   showTab('products-plan', document.querySelector('.nav-btn[data-tab="products-plan"]'));
   await fpNew({ name: first.slice(0, 120), business: n.business || 'Both', description: n.body.trim() });
+}
+
+/* ---------- Launch Planner → Checklist (table view of the same tasks, with a status) ---------- */
+const FS_STATUS = [['todo', 'Not started'], ['doing', 'In progress'], ['waiting', 'Waiting'], ['done', 'Done']];
+const fsStatusOf = i => i.status || (i.done ? 'done' : 'todo');
+function fsSetView(v) { fs.view = v; try { localStorage.setItem('sos_fs_view', v); } catch (e) { } fsRenderPlanner(); }
+function fsViewToggle() {
+  return `<div class="fs-view"><button class="${fs.view !== 'list' ? 'on' : ''}" onclick="fsSetView('cal')">📅 Calendar</button><button class="${fs.view === 'list' ? 'on' : ''}" onclick="fsSetView('list')">☑ Checklist</button></div>`;
+}
+function fsSetListFilter(f) { fs.listFilter = f; fsRenderChecklist(); }
+function fsRenderChecklist() {
+  const root = fsEl('fs-planner'); if (!root) return;
+  const today = fsToday(), lf = fs.listFilter || 'open';
+  const base = fs.items.filter(fsShown);
+  const list = base.filter(i => lf === 'all' || (lf === 'done' ? fsStatusOf(i) === 'done' : fsStatusOf(i) !== 'done'))
+    .sort(fsListCmp);
+  const cnt = k => base.filter(i => fsStatusOf(i) === k).length, total = base.length, dn = cnt('done');
+  const fmt = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+  root.innerHTML = `
+    <div class="fs-head"><div class="fs-mnav"><h2 class="fp-h">What's left to do</h2></div>
+      ${fsViewToggle()}
+      <div class="fs-stats"><div><b>${dn}<small>/${total}</small></b><span>done</span></div><div class="fs-bar"><i style="width:${total ? dn / total * 100 : 0}%"></i></div></div></div>
+    <div class="fs-chips">${['All', ...FS_BIZ].map(b => `<button class="fs-chip ${fs.filter === b ? 'on' : ''} ${FS_BIZ_CLS[b] || ''}" onclick="fs.filter='${b}';fsRenderChecklist()">${b === 'All' ? 'Everything' : esc(b)}</button>`).join('')}${fs.demo ? '<span class="fs-demo">Demo: changes aren\'t saved</span>' : ''}</div>
+    <div class="fc-sum">${FS_STATUS.map(([k, l]) => `<span class="fc-pill ${k}">${l} <b>${cnt(k)}</b></span>`).join('')}
+      <span class="fc-show">Show <select onchange="fsSetListFilter(this.value)"><option value="open" ${lf === 'open' ? 'selected' : ''}>What's left</option><option value="done" ${lf === 'done' ? 'selected' : ''}>Done</option><option value="all" ${lf === 'all' ? 'selected' : ''}>Everything</option></select></span></div>
+    <div class="card fc-card"><table class="fc-table">
+      <thead><tr><th style="width:58px" title="Drag or use the arrows to set priority">#</th><th style="width:150px">Status</th><th>Task</th><th style="width:150px">For</th><th style="width:150px">Due</th><th style="width:44px"></th></tr></thead>
+      <tbody>
+        <tr class="fc-new"><td></td><td><span class="fc-plus">+</span></td><td><input id="fc-new-title" placeholder="Add something you need to do and press Enter" maxlength="500" onkeydown="if(event.key==='Enter')fsListAdd()"></td>
+          <td><select id="fc-new-biz">${FS_BIZ.map(b => `<option ${b === (FS_BIZ.includes(fs.filter) ? fs.filter : fs.lastBiz) ? 'selected' : ''}>${b}</option>`).join('')}</select></td>
+          <td><input type="date" id="fc-new-day" title="Optional: adds it to the calendar too"></td><td><button class="fs-btn pri fc-addb" onclick="fsListAdd()">Add</button></td></tr>
+        ${list.map((i, n) => { const s = fsStatusOf(i), late = i.day && i.day < today && s !== 'done'; return `<tr class="fc-row ${s}" draggable="true" ondragstart="fs.dragRow='${i.id}';this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" ondragover="if(fs.dragRow){event.preventDefault();this.classList.add('dropline')}" ondragleave="this.classList.remove('dropline')" ondrop="fsRowDrop(event,'${i.id}')">
+          <td class="fc-pr">${s === 'done' ? '' : `<span class="fc-grip" title="Drag to reorder">⋮⋮</span><span class="fc-n">${n + 1}</span><span class="fc-ar"><button title="Higher priority" onclick="fsMove('${i.id}',-1,'list')" ${n === 0 ? 'disabled' : ''}>▲</button><button title="Lower priority" onclick="fsMove('${i.id}',1,'list')">▼</button></span>`}</td>
+          <td><select class="fc-st ${s}" onchange="fsListSet('${i.id}',{status:this.value})">${FS_STATUS.map(([k, l]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+          <td><input class="fc-title" value="${esc(i.title)}" maxlength="500" onchange="if(this.value.trim())fsListSet('${i.id}',{title:this.value.trim()})">${i.notes ? `<div class="fc-note">${esc(i.notes)}</div>` : ''}</td>
+          <td><select class="fc-biz ${FS_BIZ_CLS[i.business]}" onchange="fsListSet('${i.id}',{business:this.value})">${FS_BIZ.map(b => `<option ${b === i.business ? 'selected' : ''}>${b}</option>`).join('')}</select></td>
+          <td><input type="date" class="fc-day ${late ? 'late' : ''}" value="${i.day || ''}" title="${late ? 'Overdue' : fmt(i.day)}" onchange="fsListSet('${i.id}',{day:this.value||null})"></td>
+          <td><button class="fc-more" title="Notes, delete" onclick="fsEdit('${i.id}')">⋯</button></td></tr>`; }).join('')}
+        ${list.length ? '' : `<tr><td colspan="6" class="fc-empty">${lf === 'done' ? 'Nothing marked done yet.' : 'Nothing left. Add your next to-do above.'}</td></tr>`}
+      </tbody></table></div>
+    <p class="fs-dim fs-tip">Same tasks as the calendar: a task with a due date shows on that day too. Leave the date empty for things with no deadline.</p>`;
+}
+async function fsListAdd() {
+  const t = fsEl('fc-new-title'), title = t.value.trim(); if (!title) return t.focus();
+  const business = fsEl('fc-new-biz').value, day = fsEl('fc-new-day').value || null; fs.lastBiz = business;
+  if (!day && !fs.hasStatus) return fsToast('Pick a due date, or run 18-founder-checklist.sql to allow tasks without one');
+  const row = { title, business, day, done: false, sort: fsNextSort() }; if (fs.hasStatus) row.status = 'todo';
+  const r = await fsSave('founder_plan_items', 'insert', row);
+  if (r.data) { fs.items.push(Object.assign({ notes: '', done: false, status: 'todo' }, r.data)); fsRenderChecklist(); fsEl('fc-new-title').focus(); }
+}
+async function fsListSet(id, patch) {
+  const i = fs.items.find(x => String(x.id) === id); if (!i) return;
+  if ('status' in patch) { patch.done = patch.status === 'done'; if (!fs.hasStatus && patch.status !== 'done' && patch.status !== 'todo') { fsToast('Run 18-founder-checklist.sql in Supabase to use In progress / Waiting'); return fsRenderChecklist(); } if (!fs.hasStatus) delete patch.status; }
+  if ('day' in patch && !patch.day && !fs.hasStatus) { fsToast('Run 18-founder-checklist.sql to allow tasks without a date'); return fsRenderChecklist(); }
+  const before = Object.assign({}, i); Object.assign(i, patch);
+  const r = await fsSave('founder_plan_items', 'update', patch, id);
+  if (r.error) Object.assign(i, before); else if (r.data && !fs.demo) Object.assign(i, r.data);
+  if (patch.status === 'done') fsToast('Done ✓');
+  fsRenderChecklist();
+}
+
+/* ---------- priority: move up / down (checklist + within a day on the calendar) ---------- */
+function fsListCmp(a, b) {
+  return (fsStatusOf(a) === 'done') - (fsStatusOf(b) === 'done') || (a.sort || 0) - (b.sort || 0) || ((a.day || '9999') < (b.day || '9999') ? -1 : (a.day || '9999') > (b.day || '9999') ? 1 : 0);
+}
+const fsNextSort = () => (fs.items.length ? Math.max(...fs.items.map(i => i.sort || 0)) : 0) + 10;
+// Older tasks were numbered per day (1, 2, 3 on each day). Give every task its own priority number once,
+// keeping today's order: by date, then the order within the day.
+async function fsRankOnce() {
+  if (!fs.needRank) return; fs.needRank = false;
+  const sorts = fs.items.map(i => i.sort || 0);
+  if (new Set(sorts).size === sorts.length) return;
+  const ord = fs.items.slice().sort((a, b) => ((a.day || '9999') < (b.day || '9999') ? -1 : (a.day || '9999') > (b.day || '9999') ? 1 : 0) || (a.sort || 0) - (b.sort || 0) || String(a.created_at).localeCompare(String(b.created_at)));
+  const changed = []; ord.forEach((i, k) => { const v = (k + 1) * 10; if (i.sort !== v) { i.sort = v; changed.push(i); } });
+  if (!fs.demo && changed.length) await Promise.all(changed.map(i => sb.from('founder_plan_items').update({ sort: i.sort }).eq('id', i.id)));
+}
+async function fsSaveSorts(list) {
+  if (fs.demo) return;
+  const res = await Promise.all(list.map(i => sb.from('founder_plan_items').update({ sort: i.sort }).eq('id', i.id)));
+  const bad = res.find(r => r.error); if (bad) fsToast('Order not saved: ' + bad.error.message);
+}
+function fsGroup(i, scope) {
+  if (scope === 'day') return fs.items.filter(x => x.day === i.day && fsShown(x)).sort((a, b) => (a.done - b.done) || (a.sort - b.sort));
+  const lf = fs.listFilter || 'open';
+  return fs.items.filter(fsShown).filter(x => lf === 'all' || (lf === 'done' ? fsStatusOf(x) === 'done' : fsStatusOf(x) !== 'done')).sort(fsListCmp);
+}
+// Re-number a group after moving one task to position `to`, keeping the group's own slots (so other days/tasks don't shift)
+async function fsReorder(group, from, to) {
+  if (to < 0 || to >= group.length || from === to) return;
+  const slots = group.map(x => x.sort || 0).sort((a, b) => a - b);
+  if (new Set(slots).size !== slots.length) for (let k = 1; k < slots.length; k++) if (slots[k] <= slots[k - 1]) slots[k] = slots[k - 1] + 1;
+  const ord = group.slice(); const [m] = ord.splice(from, 1); ord.splice(to, 0, m);
+  const changed = []; ord.forEach((x, k) => { if (x.sort !== slots[k]) { x.sort = slots[k]; changed.push(x); } });
+  fs.view === 'list' ? fsRenderChecklist() : fsRenderPlanner();
+  await fsSaveSorts(changed);
+}
+function fsMove(id, dir, scope) {
+  const i = fs.items.find(x => String(x.id) === id); if (!i) return;
+  const g = fsGroup(i, scope), k = g.indexOf(i); fsReorder(g, k, k + dir);
+}
+function fsRowDrop(ev, targetId) {
+  ev.preventDefault(); ev.currentTarget.classList.remove('dropline');
+  const id = fs.dragRow; fs.dragRow = null; if (!id || id === targetId) return;
+  const i = fs.items.find(x => String(x.id) === id), t = fs.items.find(x => String(x.id) === targetId); if (!i || !t) return;
+  const g = fsGroup(i, 'list'); fsReorder(g, g.indexOf(i), g.indexOf(t));
+}
+// Calendar: dropping a task onto another task on the same day reorders; onto another day moves it there
+async function fsDropOnItem(ev, targetId) {
+  const i = fs.items.find(x => String(x.id) === fs.drag), t = fs.items.find(x => String(x.id) === targetId);
+  if (!i || !t || i === t || i.day !== t.day) return;     // different day: let the day cell handle it
+  ev.preventDefault(); ev.stopPropagation(); fs.drag = null;
+  document.querySelectorAll('.fs-day.drop').forEach(d => d.classList.remove('drop'));
+  const g = fsGroup(i, 'day'); fsReorder(g, g.indexOf(i), g.indexOf(t));
 }
 </script>
 <div id="fs-modal" onclick="if(event.target===this)fsCloseModal()"></div>
