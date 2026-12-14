@@ -1426,6 +1426,28 @@
 @media (hover: none) { .fs-ar { opacity: .7; } }
 </style>
 <style>.fc-acts { white-space: nowrap; } .fc-off { font-size: 18px; } .fc-off:hover { color: var(--red); } @media (max-width: 760px) { .fc-table tr > td.fc-acts { display: flex; } }</style>
+<style>
+/* subtasks + tick boxes */
+.fc-tl { display: flex; align-items: center; gap: 6px; }
+.fc-tl .fc-title { flex: 1; min-width: 0; }
+.fc-ck { width: 17px !important; height: 17px; flex: none; accent-color: var(--green); cursor: pointer; padding: 0 !important; margin: 0 2px 0 4px; }
+.fc-subn { flex: none; font-size: 11.5px; font-weight: 600; color: var(--text-mid); background: var(--grey-bg); border-radius: 99px; padding: 1px 8px; } .fc-subn.all { color: var(--green); background: var(--green-bg); }
+.fc-subadd { flex: none; border: 0; background: none; color: var(--text-dim); font: 500 12px 'Jost', sans-serif; cursor: pointer; padding: 4px 6px; border-radius: 6px; opacity: 0; transition: opacity .15s; }
+.fc-row:hover .fc-subadd, .fc-subadd:focus { opacity: 1; } .fc-subadd:hover { color: var(--terra); background: var(--tint); }
+@media (hover: none) { .fc-subadd { opacity: 1; } }
+.fc-subs { padding-left: 30px; display: flex; flex-direction: column; }
+.fc-sub { display: flex; align-items: center; gap: 6px; border-left: 2px solid var(--border); padding-left: 8px; }
+.fc-sub input[type=checkbox] { width: 14px !important; height: 14px; flex: none; accent-color: var(--green); padding: 0 !important; cursor: pointer; }
+.fc-table .fc-subt, .fs-mbox .fc-subt { flex: 1; font-size: 13px; padding: 4px 6px; border: 1px solid transparent; background: transparent; border-radius: 6px; }
+.fc-sub.done .fc-subt { text-decoration: line-through; color: var(--text-mid); }
+.fc-subx { border: 0; background: none; color: var(--text-dim); font-size: 15px; cursor: pointer; opacity: 0; } .fc-sub:hover .fc-subx { opacity: 1; } .fc-subx:hover { color: var(--red); }
+@media (hover: none) { .fc-subx { opacity: .6; } }
+.fc-table .fc-subnew, .fs-mbox .fc-subnew { font-size: 13px; padding: 4px 8px; margin: 2px 0 4px 10px; border: 1px dashed var(--border-strong); border-radius: 6px; background: transparent; width: calc(100% - 10px); }
+.fc-row.done .fc-subs { opacity: .6; }
+.fs-subc { font-size: 10.5px; font-weight: 600; color: var(--text-mid); white-space: nowrap; } .fs-subc.all { color: var(--green); }
+.fs-esubs { display: flex; flex-direction: column; gap: 4px; } .fs-elab { font-size: 12px; color: var(--text-mid); font-weight: 500; }
+.fs-mbox .fc-sub input[type=checkbox] { padding: 0; } .fs-mbox .fc-subs, .fs-mbox #fs-e-subs { display: flex; flex-direction: column; }
+</style>
 </head>
 <body>
 
@@ -8006,7 +8028,7 @@ function fsDemoData() {
 async function fsLoad(force) {
   if (fs.loading || (fs.loaded && !force && fs.demoFlag === demoMode)) return;
   fs.demoFlag = demoMode; fs.loaded = false; fs.missing = false;
-  if (demoMode || !sb) { const d = fsDemoData(); fs.items = d.items; fs.ideas = d.ideas; fs.loaded = true; fs.demo = true; fs.hasStatus = true; fs.hasSplit = true; fs.items.forEach((i, k) => i.on_checklist = k % 3 !== 0); fs.items.forEach((i, k) => i.status = i.done ? 'done' : (k % 4 === 1 ? 'doing' : k % 5 === 2 ? 'waiting' : 'todo')); fs.items.push({ id: 'demoU1', day: null, title: 'Get GST number', business: 'Both', done: false, status: 'waiting', notes: 'CA said 5–7 working days', sort: 99 }, { id: 'demoU2', day: null, title: 'Decide Pebble logo', business: 'Pebble', done: false, status: 'doing', notes: '', sort: 100 }); return; }
+  if (demoMode || !sb) { const d = fsDemoData(); fs.items = d.items; fs.ideas = d.ideas; fs.loaded = true; fs.demo = true; fs.hasStatus = true; fs.hasSplit = true; fs.hasSubs = true; fs.items.forEach((i, k) => i.on_checklist = k % 3 !== 0); fs.items[1].subtasks = [{ t: 'Find 3 CA options', done: true }, { t: 'Ask about GST for small online sellers', done: false }, { t: 'Book the call', done: false }]; fs.items.forEach((i, k) => i.status = i.done ? 'done' : (k % 4 === 1 ? 'doing' : k % 5 === 2 ? 'waiting' : 'todo')); fs.items.push({ id: 'demoU1', day: null, title: 'Get GST number', business: 'Both', done: false, status: 'waiting', notes: 'CA said 5–7 working days', sort: 99 }, { id: 'demoU2', day: null, title: 'Decide Pebble logo', business: 'Pebble', done: false, status: 'doing', notes: '', sort: 100 }); return; }
   fs.loading = true; fs.demo = false;
   try {
     const [a, b] = await Promise.all([
@@ -8014,7 +8036,7 @@ async function fsLoad(force) {
       sb.from('founder_ideas').select('*').order('z')]);
     const err = a.error || b.error;
     if (err) { fs.missing = /does not exist|schema cache|PGRST205|42P01/i.test(err.message + ' ' + (err.code || '')); if (!fs.missing) fsToast('Couldn\'t load your space: ' + err.message); }
-    else { fs.items = a.data || []; fs.ideas = b.data || []; fs.needRank = true; fs.missing = false; fs.loaded = true; fs.hasStatus = !!fs.items.length && 'status' in fs.items[0]; fs.hasSplit = !!fs.items.length && 'on_checklist' in fs.items[0]; if (!fs.items.length) { const c = await sb.from('founder_plan_items').select('status').limit(1); fs.hasStatus = !c.error; const c2 = await sb.from('founder_plan_items').select('on_checklist').limit(1); fs.hasSplit = !c2.error; } }
+    else { fs.items = a.data || []; fs.ideas = b.data || []; fs.needRank = true; fs.missing = false; fs.loaded = true; fs.hasStatus = !!fs.items.length && 'status' in fs.items[0]; fs.hasSplit = !!fs.items.length && 'on_checklist' in fs.items[0]; fs.hasSubs = !!fs.items.length && 'subtasks' in fs.items[0]; if (!fs.items.length) { const c = await sb.from('founder_plan_items').select('status').limit(1); fs.hasStatus = !c.error; const c2 = await sb.from('founder_plan_items').select('on_checklist').limit(1); fs.hasSplit = !c2.error; const c3 = await sb.from('founder_plan_items').select('subtasks').limit(1); fs.hasSubs = !c3.error; } }
   } finally { fs.loading = false; }
   fs.zTop = Math.max(1, ...fs.ideas.map(n => n.z || 1));
 }
@@ -8062,7 +8084,7 @@ function fsRenderPlanner() {
       <div class="fs-dh"><span class="fs-dn">${d.getDate()}<small>${d.toLocaleDateString('en-IN', { weekday: 'short' })}${d.getDate() === 1 || k === 0 ? ' · ' + d.toLocaleDateString('en-IN', { month: 'short' }) : ''}</small></span>${all ? `<span class="fs-cnt ${dn === all ? 'all' : ''}">${dn}/${all}</span>` : ''}<button class="fs-add" title="Add to this day" onclick="fsAddOpen('${key}')">+</button></div>
       <div class="fs-items">${list.map(i => `<div class="fs-it ${i.done ? 'done' : ''} ${FS_BIZ_CLS[i.business]}" draggable="true" ondragstart="fsDragStart(event,'${i.id}')" ondrop="fsDropOnItem(event,'${i.id}')">
         <input type="checkbox" ${i.done ? 'checked' : ''} onchange="fsToggle('${i.id}', this.checked)" aria-label="Done">
-        <span onclick="fsEdit('${i.id}')" title="${esc(i.notes || 'Click to edit')}">${esc(i.title)}</span>${list.length > 1 && !i.done ? `<em class="fs-ar"><button title="Move up" onclick="fsMove('${i.id}',-1,'day')">▲</button><button title="Move down" onclick="fsMove('${i.id}',1,'day')">▼</button></em>` : ''}</div>`).join('')}</div>
+        <span onclick="fsEdit('${i.id}')" title="${esc(i.notes || 'Click to edit')}">${esc(i.title)}${fsSubs(i).length ? ` <small class="fs-subc ${fsSubs(i).every(x => x.done) ? 'all' : ''}">☑ ${fsSubs(i).filter(x => x.done).length}/${fsSubs(i).length}</small>` : ''}</span>${list.length > 1 && !i.done ? `<em class="fs-ar"><button title="Move up" onclick="fsMove('${i.id}',-1,'day')">▲</button><button title="Move down" onclick="fsMove('${i.id}',1,'day')">▼</button></em>` : ''}</div>`).join('')}</div>
       <div class="fs-new" data-new="${key}" hidden><input placeholder="What needs doing?" maxlength="500" onkeydown="fsAddKey(event,'${key}')"><select>${FS_BIZ.map(b => `<option ${b === (fs.filter !== 'All' ? fs.filter : fs.lastBiz) ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
     </div>`;
   }
@@ -8122,6 +8144,7 @@ function fsEdit(id) {
   mo.innerHTML = `<div class="fs-mbox" role="dialog" aria-label="Edit task"><h3>Edit</h3>
     <label>Task<input id="fs-e-title" maxlength="500" value="${esc(i.title)}"></label>
     <div class="fs-2"><label>Day<input type="date" id="fs-e-day" value="${i.day}"></label><label>For<select id="fs-e-biz">${FS_BIZ.map(b => `<option ${b === i.business ? 'selected' : ''}>${b}</option>`).join('')}</select></label></div>
+    ${fs.hasSubs ? `<div class="fs-esubs"><span class="fs-elab">Subtasks</span><div id="fs-e-subs">${fsSubsHtml(i, 'm')}</div></div>` : ''}
     <label>Notes<textarea id="fs-e-notes" rows="4" maxlength="4000" placeholder="Links, details, who to call…">${esc(i.notes || '')}</textarea></label>
     <label class="fs-ck"><input type="checkbox" id="fs-e-done" ${i.done ? 'checked' : ''}> Done</label>
     ${fs.hasSplit ? `<label class="fs-ck"><input type="checkbox" id="fs-e-list" ${i.on_checklist !== false ? 'checked' : ''}> Show in the Checklist</label>` : ''}
@@ -8386,13 +8409,13 @@ function fsRenderChecklist() {
         ${list.map((i, n) => { const s = fsStatusOf(i), late = i.day && i.day < today && s !== 'done'; return `<tr class="fc-row ${s}" draggable="true" ondragstart="fs.dragRow='${i.id}';this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" ondragover="if(fs.dragRow){event.preventDefault();this.classList.add('dropline')}" ondragleave="this.classList.remove('dropline')" ondrop="fsRowDrop(event,'${i.id}')">
           <td class="fc-pr">${s === 'done' ? '' : `<span class="fc-grip" title="Drag to reorder">⋮⋮</span><span class="fc-n">${n + 1}</span><span class="fc-ar"><button title="Higher priority" onclick="fsMove('${i.id}',-1,'list')" ${n === 0 ? 'disabled' : ''}>▲</button><button title="Lower priority" onclick="fsMove('${i.id}',1,'list')">▼</button></span>`}</td>
           <td><select class="fc-st ${s}" onchange="fsListSet('${i.id}',{status:this.value})">${FS_STATUS.map(([k, l]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
-          <td><input class="fc-title" value="${esc(i.title)}" maxlength="500" onchange="if(this.value.trim())fsListSet('${i.id}',{title:this.value.trim()})">${i.notes ? `<div class="fc-note">${esc(i.notes)}</div>` : ''}</td>
+          <td>${fsTitleCell(i, s)}</td>
           <td><select class="fc-biz ${FS_BIZ_CLS[i.business]}" onchange="fsListSet('${i.id}',{business:this.value})">${FS_BIZ.map(b => `<option ${b === i.business ? 'selected' : ''}>${b}</option>`).join('')}</select></td>
           <td><input type="date" class="fc-day ${late ? 'late' : ''}" value="${i.day || ''}" title="${late ? 'Overdue' : fmt(i.day)}" onchange="fsListSet('${i.id}',{day:this.value||null})"></td>
           <td class="fc-acts"><button class="fc-more" title="Notes, delete" onclick="fsEdit('${i.id}')">⋯</button>${fs.hasSplit ? `<button class="fc-more fc-off" title="${i.day ? 'Remove from the Checklist (stays on the calendar)' : 'Remove from the Checklist'}" onclick="fsListOff('${i.id}')">×</button>` : ''}</td></tr>`; }).join('')}
         ${list.length ? '' : `<tr><td colspan="6" class="fc-empty">${lf === 'done' ? 'Nothing marked done yet.' : 'Nothing left. Add your next to-do above.'}</td></tr>`}
       </tbody></table></div>
-    <p class="fs-dim fs-tip">Same tasks as the calendar: a task with a due date shows on that day too. Leave the date empty for things with no deadline.</p>`;
+    <p class="fs-dim fs-tip">Tick the box when a task is done, or set its status. <b>+ Subtask</b> breaks a task into smaller steps. Give a task a due date to see it on the calendar too; × removes it from this list only.</p>`;
 }
 async function fsListAdd() {
   const t = fsEl('fc-new-title'), title = t.value.trim(); if (!title) return t.focus();
@@ -8474,6 +8497,42 @@ async function fsListOff(id) {
   const r = await fsSave('founder_plan_items', 'update', { on_checklist: false }, id);
   if (r.error) { i.on_checklist = true; fsRenderChecklist(); } else fsToast('Removed from the Checklist, still on the calendar');
 }
+
+/* ---------- subtasks (Checklist rows, calendar edit box) ---------- */
+const fsSubs = i => Array.isArray(i.subtasks) ? i.subtasks : [];
+function fsTitleCell(i, s) {
+  const subs = fsSubs(i), d = subs.filter(x => x.done).length;
+  return `<div class="fc-tl"><input type="checkbox" class="fc-ck" title="Done" ${s === 'done' ? 'checked' : ''} onchange="fsListSet('${i.id}',{status:this.checked?'done':'todo'})">
+      <input class="fc-title" value="${esc(i.title)}" maxlength="500" onchange="if(this.value.trim())fsListSet('${i.id}',{title:this.value.trim()})">
+      ${subs.length ? `<span class="fc-subn ${d === subs.length ? 'all' : ''}">${d}/${subs.length}</span>` : ''}
+      ${fs.hasSubs ? `<button class="fc-subadd" title="Add a subtask" onclick="fsSubOpen('${i.id}')">+ Subtask</button>` : ''}</div>
+    ${i.notes ? `<div class="fc-note">${esc(i.notes)}</div>` : ''}
+    ${fs.hasSubs ? `<div class="fc-subs" data-subs="${i.id}">${fsSubsHtml(i, 'l')}</div>` : ''}`;
+}
+function fsSubsHtml(i, where) {
+  const subs = fsSubs(i);
+  return subs.map((x, k) => `<div class="fc-sub ${x.done ? 'done' : ''}"><input type="checkbox" ${x.done ? 'checked' : ''} onchange="fsSubTick('${i.id}',${k},this.checked,'${where}')">
+      <input class="fc-subt" value="${esc(x.t)}" maxlength="300" onchange="fsSubEdit('${i.id}',${k},this.value,'${where}')"><button class="fc-subx" title="Remove subtask" onclick="fsSubDel('${i.id}',${k},'${where}')">×</button></div>`).join('')
+    + `<input class="fc-subnew" data-subnew="${i.id}-${where}" placeholder="+ Add a subtask and press Enter" maxlength="300" ${subs.length || where === 'm' ? '' : 'hidden'} onkeydown="if(event.key==='Enter'&&this.value.trim()){fsSubAdd('${i.id}',this.value.trim(),'${where}')}else if(event.key==='Escape'&&!${subs.length}){this.hidden=true}">`;
+}
+function fsSubOpen(id) { const el = document.querySelector(`[data-subnew="${id}-l"]`); if (el) { el.hidden = false; el.focus(); } }
+async function fsSubSave(i, subs, where, focusNew) {
+  const was = fsSubs(i).slice(); i.subtasks = subs;
+  const redraw = () => {
+    if (where === 'm') { const box = fsEl('fs-e-subs'); if (box) box.innerHTML = fsSubsHtml(i, 'm'); if (fs.view !== 'list') fsRenderPlanner(); }
+    else fsRenderChecklist();
+    if (focusNew) { const el = document.querySelector(`[data-subnew="${i.id}-${where}"]`); if (el) { el.hidden = false; el.focus(); } }
+  };
+  redraw();
+  const r = await fsSave('founder_plan_items', 'update', { subtasks: subs }, i.id);
+  if (r.error) { i.subtasks = was; redraw(); }
+  else if (subs.length && subs.every(x => x.done) && fsStatusOf(i) !== 'done') fsToast('All subtasks done. Tick the task when you\'re ready ✓');
+}
+const fsSubItem = id => fs.items.find(x => String(x.id) === id);
+function fsSubAdd(id, t, where) { const i = fsSubItem(id); if (!i) return; if (!fs.hasSubs) return fsToast('Run 20-founder-subtasks.sql in Supabase to use subtasks'); fsSubSave(i, fsSubs(i).concat([{ t, done: false }]), where, true); }
+function fsSubTick(id, k, on, where) { const i = fsSubItem(id); if (!i) return; const a = fsSubs(i).map(x => Object.assign({}, x)); if (a[k]) a[k].done = on; fsSubSave(i, a, where); }
+function fsSubEdit(id, k, v, where) { const i = fsSubItem(id); if (!i) return; const a = fsSubs(i).map(x => Object.assign({}, x)); if (!a[k]) return; if (!v.trim()) return fsSubDel(id, k, where); a[k].t = v.trim(); fsSubSave(i, a, where); }
+function fsSubDel(id, k, where) { const i = fsSubItem(id); if (!i) return; const a = fsSubs(i).slice(); a.splice(k, 1); fsSubSave(i, a, where); }
 </script>
 <div id="fs-modal" onclick="if(event.target===this)fsCloseModal()"></div>
 </body>
