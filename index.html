@@ -6307,7 +6307,7 @@ async function renderGiftGuides() {
   const today = new Date().toISOString().slice(0, 10);
   const up = (ggData.upcoming || []), pub = (ggData.published || []);
   el.innerHTML = `<div class="gg-box">
-    <div class="gg-head"><div><b>Gift Guides</b><span>${esc(ggData.schedule || 'A new article every Monday')} · written for Google search, published automatically</span></div>
+    <div class="gg-head"><div><b>Gift Guides</b><span>${esc(ggData.schedule || 'A new article every Monday')} · written for Google search</span></div>
       <a class="btn-sync" style="text-decoration:none" href="https://storyandstone.in/gift-guides.html" target="_blank" rel="noopener">Open Gift Guides ↗</a></div>
     <div class="gg-cols">
       <div><div class="gg-sub">Coming up (${up.length})</div>${up.map((u, i) => `<div class="gg-row${i === 0 ? ' next' : ''}"><div class="gg-date">${esc(d(u.date))}${u.date <= today ? ' · due' : i === 0 ? ' · next' : ''}</div><div class="gg-title">${esc(u.title)}</div><div class="gg-why">${esc(u.keyword ? 'Search: ' + u.keyword + '. ' : '')}${esc(u.why || '')}</div></div>`).join('') || '<div class="gg-empty">Nothing planned.</div>'}</div>
