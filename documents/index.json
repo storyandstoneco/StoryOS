@@ -137,6 +137,14 @@
       "description": "How to take a Birthday Magazine (Him) order from customer details to a print-ready magazine using the automation: what to collect, the photo checklist, submitting, the review email, the Canva checklist (incl. the manual calendar page) and the age balloons.",
       "updated": "17 Dec 2026",
       "pages": 3
+    },
+    {
+      "file": "sops/SOP-Website-Orders-to-Magazines.pdf",
+      "title": "Website Orders → Magazine Drafts — SOP",
+      "category": "SOPs",
+      "description": "How a paid website order automatically becomes a magazine draft by email (Birthday Her/Him), how to test any magazine without paying using the Build a Website Order form, building again, moving photos in Canva, and which products are automatic.",
+      "updated": "17 Dec 2026",
+      "pages": 2
     }
   ]
 }
